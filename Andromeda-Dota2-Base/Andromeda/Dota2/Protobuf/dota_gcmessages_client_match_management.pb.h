@@ -511,6 +511,7 @@ class CMsgStartFindingMatch final :
     kCustomGameDifficultyMaskFieldNumber = 21,
     kBotDifficultyMaskFieldNumber = 22,
     kBotScriptIndexMaskFieldNumber = 23,
+    kCustomGameDifficultyLevelFieldNumber = 24,
     kMatchlanguagesFieldNumber = 7,
     kMatchgroupsFieldNumber = 2,
     kGameModesFieldNumber = 4,
@@ -751,6 +752,19 @@ class CMsgStartFindingMatch final :
   void _internal_set_bot_script_index_mask(uint32_t value);
   public:
 
+  // optional uint32 custom_game_difficulty_level = 24;
+  bool has_custom_game_difficulty_level() const;
+  private:
+  bool _internal_has_custom_game_difficulty_level() const;
+  public:
+  void clear_custom_game_difficulty_level();
+  uint32_t custom_game_difficulty_level() const;
+  void set_custom_game_difficulty_level(uint32_t value);
+  private:
+  uint32_t _internal_custom_game_difficulty_level() const;
+  void _internal_set_custom_game_difficulty_level(uint32_t value);
+  public:
+
   // optional uint32 matchlanguages = 7 [default = 4294967295];
   bool has_matchlanguages() const;
   private:
@@ -817,6 +831,7 @@ class CMsgStartFindingMatch final :
     uint32_t custom_game_difficulty_mask_;
     uint32_t bot_difficulty_mask_;
     uint32_t bot_script_index_mask_;
+    uint32_t custom_game_difficulty_level_;
     uint32_t matchlanguages_;
     uint32_t matchgroups_;
     uint32_t game_modes_;
@@ -13158,7 +13173,7 @@ inline void CMsgStartFindingMatch::set_allocated_key(std::string* key) {
 
 // optional uint32 matchgroups = 2 [default = 4294967295];
 inline bool CMsgStartFindingMatch::_internal_has_matchgroups() const {
-  bool value = (_impl_._has_bits_[0] & 0x00040000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00080000u) != 0;
   return value;
 }
 inline bool CMsgStartFindingMatch::has_matchgroups() const {
@@ -13166,7 +13181,7 @@ inline bool CMsgStartFindingMatch::has_matchgroups() const {
 }
 inline void CMsgStartFindingMatch::clear_matchgroups() {
   _impl_.matchgroups_ = 4294967295u;
-  _impl_._has_bits_[0] &= ~0x00040000u;
+  _impl_._has_bits_[0] &= ~0x00080000u;
 }
 inline uint32_t CMsgStartFindingMatch::_internal_matchgroups() const {
   return _impl_.matchgroups_;
@@ -13176,7 +13191,7 @@ inline uint32_t CMsgStartFindingMatch::matchgroups() const {
   return _internal_matchgroups();
 }
 inline void CMsgStartFindingMatch::_internal_set_matchgroups(uint32_t value) {
-  _impl_._has_bits_[0] |= 0x00040000u;
+  _impl_._has_bits_[0] |= 0x00080000u;
   _impl_.matchgroups_ = value;
 }
 inline void CMsgStartFindingMatch::set_matchgroups(uint32_t value) {
@@ -13214,7 +13229,7 @@ inline void CMsgStartFindingMatch::set_client_version(uint32_t value) {
 
 // optional uint32 game_modes = 4 [default = 4294967295];
 inline bool CMsgStartFindingMatch::_internal_has_game_modes() const {
-  bool value = (_impl_._has_bits_[0] & 0x00080000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00100000u) != 0;
   return value;
 }
 inline bool CMsgStartFindingMatch::has_game_modes() const {
@@ -13222,7 +13237,7 @@ inline bool CMsgStartFindingMatch::has_game_modes() const {
 }
 inline void CMsgStartFindingMatch::clear_game_modes() {
   _impl_.game_modes_ = 4294967295u;
-  _impl_._has_bits_[0] &= ~0x00080000u;
+  _impl_._has_bits_[0] &= ~0x00100000u;
 }
 inline uint32_t CMsgStartFindingMatch::_internal_game_modes() const {
   return _impl_.game_modes_;
@@ -13232,7 +13247,7 @@ inline uint32_t CMsgStartFindingMatch::game_modes() const {
   return _internal_game_modes();
 }
 inline void CMsgStartFindingMatch::_internal_set_game_modes(uint32_t value) {
-  _impl_._has_bits_[0] |= 0x00080000u;
+  _impl_._has_bits_[0] |= 0x00100000u;
   _impl_.game_modes_ = value;
 }
 inline void CMsgStartFindingMatch::set_game_modes(uint32_t value) {
@@ -13271,7 +13286,7 @@ inline void CMsgStartFindingMatch::set_match_type(::MatchType value) {
 
 // optional uint32 matchlanguages = 7 [default = 4294967295];
 inline bool CMsgStartFindingMatch::_internal_has_matchlanguages() const {
-  bool value = (_impl_._has_bits_[0] & 0x00020000u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00040000u) != 0;
   return value;
 }
 inline bool CMsgStartFindingMatch::has_matchlanguages() const {
@@ -13279,7 +13294,7 @@ inline bool CMsgStartFindingMatch::has_matchlanguages() const {
 }
 inline void CMsgStartFindingMatch::clear_matchlanguages() {
   _impl_.matchlanguages_ = 4294967295u;
-  _impl_._has_bits_[0] &= ~0x00020000u;
+  _impl_._has_bits_[0] &= ~0x00040000u;
 }
 inline uint32_t CMsgStartFindingMatch::_internal_matchlanguages() const {
   return _impl_.matchlanguages_;
@@ -13289,7 +13304,7 @@ inline uint32_t CMsgStartFindingMatch::matchlanguages() const {
   return _internal_matchlanguages();
 }
 inline void CMsgStartFindingMatch::_internal_set_matchlanguages(uint32_t value) {
-  _impl_._has_bits_[0] |= 0x00020000u;
+  _impl_._has_bits_[0] |= 0x00040000u;
   _impl_.matchlanguages_ = value;
 }
 inline void CMsgStartFindingMatch::set_matchlanguages(uint32_t value) {
@@ -13787,6 +13802,34 @@ inline void CMsgStartFindingMatch::_internal_set_bot_script_index_mask(uint32_t 
 inline void CMsgStartFindingMatch::set_bot_script_index_mask(uint32_t value) {
   _internal_set_bot_script_index_mask(value);
   // @@protoc_insertion_point(field_set:CMsgStartFindingMatch.bot_script_index_mask)
+}
+
+// optional uint32 custom_game_difficulty_level = 24;
+inline bool CMsgStartFindingMatch::_internal_has_custom_game_difficulty_level() const {
+  bool value = (_impl_._has_bits_[0] & 0x00020000u) != 0;
+  return value;
+}
+inline bool CMsgStartFindingMatch::has_custom_game_difficulty_level() const {
+  return _internal_has_custom_game_difficulty_level();
+}
+inline void CMsgStartFindingMatch::clear_custom_game_difficulty_level() {
+  _impl_.custom_game_difficulty_level_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00020000u;
+}
+inline uint32_t CMsgStartFindingMatch::_internal_custom_game_difficulty_level() const {
+  return _impl_.custom_game_difficulty_level_;
+}
+inline uint32_t CMsgStartFindingMatch::custom_game_difficulty_level() const {
+  // @@protoc_insertion_point(field_get:CMsgStartFindingMatch.custom_game_difficulty_level)
+  return _internal_custom_game_difficulty_level();
+}
+inline void CMsgStartFindingMatch::_internal_set_custom_game_difficulty_level(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00020000u;
+  _impl_.custom_game_difficulty_level_ = value;
+}
+inline void CMsgStartFindingMatch::set_custom_game_difficulty_level(uint32_t value) {
+  _internal_set_custom_game_difficulty_level(value);
+  // @@protoc_insertion_point(field_set:CMsgStartFindingMatch.custom_game_difficulty_level)
 }
 
 // -------------------------------------------------------------------

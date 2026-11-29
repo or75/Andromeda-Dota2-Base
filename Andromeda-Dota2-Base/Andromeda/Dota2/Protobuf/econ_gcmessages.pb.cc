@@ -594,6 +594,37 @@ struct CMsgUseMultipleItemsDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgUseMultipleItemsDefaultTypeInternal _CMsgUseMultipleItems_default_instance_;
+PROTOBUF_CONSTEXPR CMsgGCUseItemResponse::CMsgGCUseItemResponse(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.response_)*/0
+  , /*decltype(_impl_.defindex_)*/0u} {}
+struct CMsgGCUseItemResponseDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CMsgGCUseItemResponseDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CMsgGCUseItemResponseDefaultTypeInternal() {}
+  union {
+    CMsgGCUseItemResponse _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgGCUseItemResponseDefaultTypeInternal _CMsgGCUseItemResponse_default_instance_;
+PROTOBUF_CONSTEXPR CMsgGCGiftedItems::CMsgGCGiftedItems(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.recipient_account_ids_)*/{}
+  , /*decltype(_impl_.gifter_account_id_)*/0u
+  , /*decltype(_impl_.was_random_person_)*/false} {}
+struct CMsgGCGiftedItemsDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CMsgGCGiftedItemsDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CMsgGCGiftedItemsDefaultTypeInternal() {}
+  union {
+    CMsgGCGiftedItems _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgGCGiftedItemsDefaultTypeInternal _CMsgGCGiftedItems_default_instance_;
 PROTOBUF_CONSTEXPR CGCStoreRechargeRedirect_LineItem::CGCStoreRechargeRedirect_LineItem(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -2239,7 +2270,7 @@ struct CMsgClientToGCRecycleMultipleItemsResponseDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgClientToGCRecycleMultipleItemsResponseDefaultTypeInternal _CMsgClientToGCRecycleMultipleItemsResponse_default_instance_;
-static ::_pb::Metadata file_level_metadata_econ_5fgcmessages_2eproto[143];
+static ::_pb::Metadata file_level_metadata_econ_5fgcmessages_2eproto[145];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_econ_5fgcmessages_2eproto[16];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_econ_5fgcmessages_2eproto = nullptr;
 
@@ -2663,6 +2694,28 @@ const uint32_t TableStruct_econ_5fgcmessages_2eproto::offsets[] PROTOBUF_SECTION
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::CMsgUseMultipleItems, _impl_.item_ids_),
+  PROTOBUF_FIELD_OFFSET(::CMsgGCUseItemResponse, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CMsgGCUseItemResponse, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CMsgGCUseItemResponse, _impl_.response_),
+  PROTOBUF_FIELD_OFFSET(::CMsgGCUseItemResponse, _impl_.defindex_),
+  0,
+  1,
+  PROTOBUF_FIELD_OFFSET(::CMsgGCGiftedItems, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CMsgGCGiftedItems, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CMsgGCGiftedItems, _impl_.gifter_account_id_),
+  PROTOBUF_FIELD_OFFSET(::CMsgGCGiftedItems, _impl_.was_random_person_),
+  PROTOBUF_FIELD_OFFSET(::CMsgGCGiftedItems, _impl_.recipient_account_ids_),
+  0,
+  1,
+  ~0u,
   PROTOBUF_FIELD_OFFSET(::CGCStoreRechargeRedirect_LineItem, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CGCStoreRechargeRedirect_LineItem, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -3880,112 +3933,114 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 384, 396, -1, sizeof(::CMsgUseItem)},
   { 402, 410, -1, sizeof(::CMsgServerUseItem)},
   { 412, -1, -1, sizeof(::CMsgUseMultipleItems)},
-  { 419, 427, -1, sizeof(::CGCStoreRechargeRedirect_LineItem)},
-  { 429, 440, -1, sizeof(::CMsgGCEconSQLWorkItemEmbeddedRollbackData)},
-  { 445, 457, -1, sizeof(::CMsgCraftStatue)},
-  { 463, 470, -1, sizeof(::CMsgRedeemCode)},
-  { 471, 479, -1, sizeof(::CMsgRedeemCodeResponse)},
-  { 481, 492, -1, sizeof(::CMsgDevNewItemRequest)},
-  { 497, 504, -1, sizeof(::CMsgDevNewItemRequestResponse)},
-  { 505, 512, -1, sizeof(::CMsgDevUnlockAllItemStyles)},
-  { 513, 520, -1, sizeof(::CMsgDevUnlockAllItemStylesResponse)},
-  { 521, 528, -1, sizeof(::CMsgGCGetAccountSubscriptionItem)},
-  { 529, 536, -1, sizeof(::CMsgGCGetAccountSubscriptionItemResponse)},
-  { 537, 548, -1, sizeof(::CMsgGCAddGiftItem)},
-  { 553, 562, -1, sizeof(::CMsgClientToGCWrapAndDeliverGift)},
-  { 565, 573, -1, sizeof(::CMsgSQLGCToGCRevokeUntrustedGift)},
-  { 575, 588, -1, sizeof(::CMsgClientToGCWrapAndDeliverGiftResponse)},
-  { 595, 602, -1, sizeof(::CMsgClientToGCUnwrapGift)},
-  { 603, -1, -1, sizeof(::CMsgClientToGCGetGiftPermissions)},
-  { 609, 617, -1, sizeof(::CMsgClientToGCGetGiftPermissionsResponse_FriendPermission)},
-  { 619, 631, -1, sizeof(::CMsgClientToGCGetGiftPermissionsResponse)},
-  { 637, 644, -1, sizeof(::CMsgClientToGCUnpackBundle)},
-  { 645, 654, -1, sizeof(::CMsgClientToGCUnpackBundleResponse)},
-  { 657, 665, -1, sizeof(::CMsgClientToGCPackBundle)},
-  { 667, 675, -1, sizeof(::CMsgClientToGCPackBundleResponse)},
-  { 677, 685, -1, sizeof(::CMsgGCToClientStoreTransactionCompleted)},
-  { 687, -1, -1, sizeof(::CMsgClientToGCEquipItems)},
-  { 694, 701, -1, sizeof(::CMsgClientToGCEquipItemsResponse)},
-  { 702, 710, -1, sizeof(::CMsgClientToGCSetItemStyle)},
-  { 712, 719, -1, sizeof(::CMsgClientToGCSetItemStyleResponse)},
-  { 720, 729, -1, sizeof(::CMsgClientToGCUnlockItemStyle)},
-  { 732, 742, -1, sizeof(::CMsgClientToGCUnlockItemStyleResponse)},
-  { 746, 756, -1, sizeof(::CMsgClientToGCSetItemInventoryCategory)},
-  { 760, 768, -1, sizeof(::CMsgClientToGCUnlockCrate)},
-  { 770, 778, -1, sizeof(::CMsgClientToGCUnlockCrateResponse_Item)},
-  { 780, 788, -1, sizeof(::CMsgClientToGCUnlockCrateResponse)},
-  { 790, 797, -1, sizeof(::CMsgClientToGCRemoveItemAttribute)},
-  { 798, 806, -1, sizeof(::CMsgClientToGCRemoveItemAttributeResponse)},
-  { 808, 817, -1, sizeof(::CMsgClientToGCNameItem)},
-  { 820, 828, -1, sizeof(::CMsgClientToGCNameItemResponse)},
-  { 830, 838, -1, sizeof(::CMsgGCSetItemPosition)},
-  { 840, 856, -1, sizeof(::CAttribute_ItemDynamicRecipeComponent)},
-  { 866, 879, -1, sizeof(::CProtoItemSocket)},
-  { 886, 893, -1, sizeof(::CProtoItemSocket_Empty)},
-  { 894, 902, -1, sizeof(::CProtoItemSocket_Effect)},
-  { 904, 914, -1, sizeof(::CProtoItemSocket_Color)},
-  { 918, 927, -1, sizeof(::CProtoItemSocket_Strange)},
-  { 930, 940, -1, sizeof(::CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY)},
-  { 944, 955, -1, sizeof(::CProtoItemSocket_Spectator)},
-  { 960, 968, -1, sizeof(::CProtoItemSocket_AssetModifier)},
-  { 970, 980, -1, sizeof(::CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY)},
-  { 984, 994, -1, sizeof(::CProtoItemSocket_Autograph)},
-  { 998, 1005, -1, sizeof(::CProtoItemSocket_StaticVisuals)},
-  { 1006, 1013, -1, sizeof(::CAttribute_String)},
-  { 1014, 1024, -1, sizeof(::CWorkshop_GetItemDailyRevenue_Request)},
-  { 1028, 1038, -1, sizeof(::CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue)},
-  { 1042, -1, -1, sizeof(::CWorkshop_GetItemDailyRevenue_Response)},
-  { 1049, 1058, -1, sizeof(::CWorkshop_GetPackageDailyRevenue_Request)},
-  { 1061, 1071, -1, sizeof(::CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue)},
-  { 1075, -1, -1, sizeof(::CWorkshop_GetPackageDailyRevenue_Response)},
-  { 1082, 1090, -1, sizeof(::CMsgSQLGCToGCGrantBackpackSlots)},
-  { 1092, 1099, -1, sizeof(::CMsgClientToGCLookupAccountName)},
-  { 1100, 1108, -1, sizeof(::CMsgClientToGCLookupAccountNameResponse)},
-  { 1110, 1118, -1, sizeof(::CMsgClientToGCCreateStaticRecipe_Item)},
-  { 1120, 1128, -1, sizeof(::CMsgClientToGCCreateStaticRecipe)},
-  { 1130, 1139, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse_OutputItem)},
-  { 1142, 1150, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse_InputError)},
-  { 1152, 1160, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput)},
-  { 1162, 1172, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse)},
-  { 1176, 1191, -1, sizeof(::CMsgProcessTransactionOrder_Item)},
-  { 1200, 1214, -1, sizeof(::CMsgProcessTransactionOrder)},
-  { 1222, 1231, -1, sizeof(::CMsgGCToGCStoreProcessCDKeyTransaction)},
-  { 1234, 1241, -1, sizeof(::CMsgGCToGCStoreProcessCDKeyTransactionResponse)},
-  { 1242, 1249, -1, sizeof(::CMsgGCToGCStoreProcessSettlement)},
-  { 1250, 1257, -1, sizeof(::CMsgGCToGCStoreProcessSettlementResponse)},
-  { 1258, 1269, -1, sizeof(::CMsgGCToGCBroadcastConsoleCommand)},
-  { 1274, 1282, -1, sizeof(::CMsgGCToGCConsoleOutput_OutputLine)},
-  { 1284, 1294, -1, sizeof(::CMsgGCToGCConsoleOutput)},
-  { 1298, 1306, -1, sizeof(::CMsgItemAges_MaxItemIDTimestamp)},
-  { 1308, -1, -1, sizeof(::CMsgItemAges)},
-  { 1315, 1328, -1, sizeof(::CMsgGCToGCInternalTestMsg)},
-  { 1335, 1346, -1, sizeof(::CMsgGCToGCClientServerVersionsUpdated)},
-  { 1351, 1361, -1, sizeof(::CMsgGCToGCBroadcastMessageFromSub)},
-  { 1365, 1373, -1, sizeof(::CMsgGCToClientCurrencyPricePoints_Currency)},
-  { 1375, -1, -1, sizeof(::CMsgGCToClientCurrencyPricePoints)},
-  { 1383, 1391, -1, sizeof(::CMsgBannedWordList)},
-  { 1393, 1401, -1, sizeof(::CMsgGCToGCFlushSteamInventoryCache_Key)},
-  { 1403, -1, -1, sizeof(::CMsgGCToGCFlushSteamInventoryCache)},
-  { 1410, 1418, -1, sizeof(::CMsgGCToGCUpdateSubscriptionItems)},
-  { 1420, 1427, -1, sizeof(::CMsgGCToGCSelfPing)},
-  { 1428, -1, -1, sizeof(::CMsgGCToGCGetInfuxIntervalStats)},
-  { 1434, 1445, -1, sizeof(::CMsgGCToGCGetInfuxIntervalStatsResponse)},
-  { 1450, -1, -1, sizeof(::CMsgGCToGCPurchaseSucceeded)},
-  { 1456, 1463, -1, sizeof(::CMsgClientToGCGetLimitedItemPurchaseQuantity)},
-  { 1464, 1472, -1, sizeof(::CMsgClientToGCGetLimitedItemPurchaseQuantityResponse)},
-  { 1474, 1481, -1, sizeof(::CMsgClientToGCGetInFlightItemCharges)},
-  { 1482, 1490, -1, sizeof(::CMsgClientToGCGetInFlightItemChargesResponse)},
-  { 1492, 1502, -1, sizeof(::CMsgClientToGCPurchaseChargeCostItems_Item)},
-  { 1506, 1514, -1, sizeof(::CMsgClientToGCPurchaseChargeCostItems)},
-  { 1516, 1524, -1, sizeof(::CMsgClientToGCPurchaseChargeCostItemsResponse)},
-  { 1526, 1534, -1, sizeof(::CMsgGCToClientInFlightChargesUpdated_ItemCharges)},
-  { 1536, -1, -1, sizeof(::CMsgGCToClientInFlightChargesUpdated)},
-  { 1543, 1550, -1, sizeof(::CMsgClientToGCCancelUnfinalizedTransactions)},
-  { 1551, 1558, -1, sizeof(::CMsgClientToGCCancelUnfinalizedTransactionsResponse)},
-  { 1559, 1568, -1, sizeof(::CMsgGCToGCUpdateWelcomeMsg)},
-  { 1571, 1580, -1, sizeof(::CMsgClientToGCRecycleMultipleItems_Item)},
-  { 1583, -1, -1, sizeof(::CMsgClientToGCRecycleMultipleItems)},
-  { 1590, -1, -1, sizeof(::CMsgClientToGCRecycleMultipleItemsResponse)},
+  { 419, 427, -1, sizeof(::CMsgGCUseItemResponse)},
+  { 429, 438, -1, sizeof(::CMsgGCGiftedItems)},
+  { 441, 449, -1, sizeof(::CGCStoreRechargeRedirect_LineItem)},
+  { 451, 462, -1, sizeof(::CMsgGCEconSQLWorkItemEmbeddedRollbackData)},
+  { 467, 479, -1, sizeof(::CMsgCraftStatue)},
+  { 485, 492, -1, sizeof(::CMsgRedeemCode)},
+  { 493, 501, -1, sizeof(::CMsgRedeemCodeResponse)},
+  { 503, 514, -1, sizeof(::CMsgDevNewItemRequest)},
+  { 519, 526, -1, sizeof(::CMsgDevNewItemRequestResponse)},
+  { 527, 534, -1, sizeof(::CMsgDevUnlockAllItemStyles)},
+  { 535, 542, -1, sizeof(::CMsgDevUnlockAllItemStylesResponse)},
+  { 543, 550, -1, sizeof(::CMsgGCGetAccountSubscriptionItem)},
+  { 551, 558, -1, sizeof(::CMsgGCGetAccountSubscriptionItemResponse)},
+  { 559, 570, -1, sizeof(::CMsgGCAddGiftItem)},
+  { 575, 584, -1, sizeof(::CMsgClientToGCWrapAndDeliverGift)},
+  { 587, 595, -1, sizeof(::CMsgSQLGCToGCRevokeUntrustedGift)},
+  { 597, 610, -1, sizeof(::CMsgClientToGCWrapAndDeliverGiftResponse)},
+  { 617, 624, -1, sizeof(::CMsgClientToGCUnwrapGift)},
+  { 625, -1, -1, sizeof(::CMsgClientToGCGetGiftPermissions)},
+  { 631, 639, -1, sizeof(::CMsgClientToGCGetGiftPermissionsResponse_FriendPermission)},
+  { 641, 653, -1, sizeof(::CMsgClientToGCGetGiftPermissionsResponse)},
+  { 659, 666, -1, sizeof(::CMsgClientToGCUnpackBundle)},
+  { 667, 676, -1, sizeof(::CMsgClientToGCUnpackBundleResponse)},
+  { 679, 687, -1, sizeof(::CMsgClientToGCPackBundle)},
+  { 689, 697, -1, sizeof(::CMsgClientToGCPackBundleResponse)},
+  { 699, 707, -1, sizeof(::CMsgGCToClientStoreTransactionCompleted)},
+  { 709, -1, -1, sizeof(::CMsgClientToGCEquipItems)},
+  { 716, 723, -1, sizeof(::CMsgClientToGCEquipItemsResponse)},
+  { 724, 732, -1, sizeof(::CMsgClientToGCSetItemStyle)},
+  { 734, 741, -1, sizeof(::CMsgClientToGCSetItemStyleResponse)},
+  { 742, 751, -1, sizeof(::CMsgClientToGCUnlockItemStyle)},
+  { 754, 764, -1, sizeof(::CMsgClientToGCUnlockItemStyleResponse)},
+  { 768, 778, -1, sizeof(::CMsgClientToGCSetItemInventoryCategory)},
+  { 782, 790, -1, sizeof(::CMsgClientToGCUnlockCrate)},
+  { 792, 800, -1, sizeof(::CMsgClientToGCUnlockCrateResponse_Item)},
+  { 802, 810, -1, sizeof(::CMsgClientToGCUnlockCrateResponse)},
+  { 812, 819, -1, sizeof(::CMsgClientToGCRemoveItemAttribute)},
+  { 820, 828, -1, sizeof(::CMsgClientToGCRemoveItemAttributeResponse)},
+  { 830, 839, -1, sizeof(::CMsgClientToGCNameItem)},
+  { 842, 850, -1, sizeof(::CMsgClientToGCNameItemResponse)},
+  { 852, 860, -1, sizeof(::CMsgGCSetItemPosition)},
+  { 862, 878, -1, sizeof(::CAttribute_ItemDynamicRecipeComponent)},
+  { 888, 901, -1, sizeof(::CProtoItemSocket)},
+  { 908, 915, -1, sizeof(::CProtoItemSocket_Empty)},
+  { 916, 924, -1, sizeof(::CProtoItemSocket_Effect)},
+  { 926, 936, -1, sizeof(::CProtoItemSocket_Color)},
+  { 940, 949, -1, sizeof(::CProtoItemSocket_Strange)},
+  { 952, 962, -1, sizeof(::CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY)},
+  { 966, 977, -1, sizeof(::CProtoItemSocket_Spectator)},
+  { 982, 990, -1, sizeof(::CProtoItemSocket_AssetModifier)},
+  { 992, 1002, -1, sizeof(::CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY)},
+  { 1006, 1016, -1, sizeof(::CProtoItemSocket_Autograph)},
+  { 1020, 1027, -1, sizeof(::CProtoItemSocket_StaticVisuals)},
+  { 1028, 1035, -1, sizeof(::CAttribute_String)},
+  { 1036, 1046, -1, sizeof(::CWorkshop_GetItemDailyRevenue_Request)},
+  { 1050, 1060, -1, sizeof(::CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue)},
+  { 1064, -1, -1, sizeof(::CWorkshop_GetItemDailyRevenue_Response)},
+  { 1071, 1080, -1, sizeof(::CWorkshop_GetPackageDailyRevenue_Request)},
+  { 1083, 1093, -1, sizeof(::CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue)},
+  { 1097, -1, -1, sizeof(::CWorkshop_GetPackageDailyRevenue_Response)},
+  { 1104, 1112, -1, sizeof(::CMsgSQLGCToGCGrantBackpackSlots)},
+  { 1114, 1121, -1, sizeof(::CMsgClientToGCLookupAccountName)},
+  { 1122, 1130, -1, sizeof(::CMsgClientToGCLookupAccountNameResponse)},
+  { 1132, 1140, -1, sizeof(::CMsgClientToGCCreateStaticRecipe_Item)},
+  { 1142, 1150, -1, sizeof(::CMsgClientToGCCreateStaticRecipe)},
+  { 1152, 1161, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse_OutputItem)},
+  { 1164, 1172, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse_InputError)},
+  { 1174, 1182, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput)},
+  { 1184, 1194, -1, sizeof(::CMsgClientToGCCreateStaticRecipeResponse)},
+  { 1198, 1213, -1, sizeof(::CMsgProcessTransactionOrder_Item)},
+  { 1222, 1236, -1, sizeof(::CMsgProcessTransactionOrder)},
+  { 1244, 1253, -1, sizeof(::CMsgGCToGCStoreProcessCDKeyTransaction)},
+  { 1256, 1263, -1, sizeof(::CMsgGCToGCStoreProcessCDKeyTransactionResponse)},
+  { 1264, 1271, -1, sizeof(::CMsgGCToGCStoreProcessSettlement)},
+  { 1272, 1279, -1, sizeof(::CMsgGCToGCStoreProcessSettlementResponse)},
+  { 1280, 1291, -1, sizeof(::CMsgGCToGCBroadcastConsoleCommand)},
+  { 1296, 1304, -1, sizeof(::CMsgGCToGCConsoleOutput_OutputLine)},
+  { 1306, 1316, -1, sizeof(::CMsgGCToGCConsoleOutput)},
+  { 1320, 1328, -1, sizeof(::CMsgItemAges_MaxItemIDTimestamp)},
+  { 1330, -1, -1, sizeof(::CMsgItemAges)},
+  { 1337, 1350, -1, sizeof(::CMsgGCToGCInternalTestMsg)},
+  { 1357, 1368, -1, sizeof(::CMsgGCToGCClientServerVersionsUpdated)},
+  { 1373, 1383, -1, sizeof(::CMsgGCToGCBroadcastMessageFromSub)},
+  { 1387, 1395, -1, sizeof(::CMsgGCToClientCurrencyPricePoints_Currency)},
+  { 1397, -1, -1, sizeof(::CMsgGCToClientCurrencyPricePoints)},
+  { 1405, 1413, -1, sizeof(::CMsgBannedWordList)},
+  { 1415, 1423, -1, sizeof(::CMsgGCToGCFlushSteamInventoryCache_Key)},
+  { 1425, -1, -1, sizeof(::CMsgGCToGCFlushSteamInventoryCache)},
+  { 1432, 1440, -1, sizeof(::CMsgGCToGCUpdateSubscriptionItems)},
+  { 1442, 1449, -1, sizeof(::CMsgGCToGCSelfPing)},
+  { 1450, -1, -1, sizeof(::CMsgGCToGCGetInfuxIntervalStats)},
+  { 1456, 1467, -1, sizeof(::CMsgGCToGCGetInfuxIntervalStatsResponse)},
+  { 1472, -1, -1, sizeof(::CMsgGCToGCPurchaseSucceeded)},
+  { 1478, 1485, -1, sizeof(::CMsgClientToGCGetLimitedItemPurchaseQuantity)},
+  { 1486, 1494, -1, sizeof(::CMsgClientToGCGetLimitedItemPurchaseQuantityResponse)},
+  { 1496, 1503, -1, sizeof(::CMsgClientToGCGetInFlightItemCharges)},
+  { 1504, 1512, -1, sizeof(::CMsgClientToGCGetInFlightItemChargesResponse)},
+  { 1514, 1524, -1, sizeof(::CMsgClientToGCPurchaseChargeCostItems_Item)},
+  { 1528, 1536, -1, sizeof(::CMsgClientToGCPurchaseChargeCostItems)},
+  { 1538, 1546, -1, sizeof(::CMsgClientToGCPurchaseChargeCostItemsResponse)},
+  { 1548, 1556, -1, sizeof(::CMsgGCToClientInFlightChargesUpdated_ItemCharges)},
+  { 1558, -1, -1, sizeof(::CMsgGCToClientInFlightChargesUpdated)},
+  { 1565, 1572, -1, sizeof(::CMsgClientToGCCancelUnfinalizedTransactions)},
+  { 1573, 1580, -1, sizeof(::CMsgClientToGCCancelUnfinalizedTransactionsResponse)},
+  { 1581, 1590, -1, sizeof(::CMsgGCToGCUpdateWelcomeMsg)},
+  { 1593, 1602, -1, sizeof(::CMsgClientToGCRecycleMultipleItems_Item)},
+  { 1605, -1, -1, sizeof(::CMsgClientToGCRecycleMultipleItems)},
+  { 1612, -1, -1, sizeof(::CMsgClientToGCRecycleMultipleItemsResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -4026,6 +4081,8 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::_CMsgUseItem_default_instance_._instance,
   &::_CMsgServerUseItem_default_instance_._instance,
   &::_CMsgUseMultipleItems_default_instance_._instance,
+  &::_CMsgGCUseItemResponse_default_instance_._instance,
+  &::_CMsgGCGiftedItems_default_instance_._instance,
   &::_CGCStoreRechargeRedirect_LineItem_default_instance_._instance,
   &::_CMsgGCEconSQLWorkItemEmbeddedRollbackData_default_instance_._instance,
   &::_CMsgCraftStatue_default_instance_._instance,
@@ -4232,534 +4289,540 @@ const char descriptor_table_protodef_econ_5fgcmessages_2eproto[] PROTOBUF_SECTIO
   "erverUseItem\022\034\n\024initiator_account_id\030\001 \001"
   "(\r\022\"\n\014use_item_msg\030\002 \001(\0132\014.CMsgUseItem\"("
   "\n\024CMsgUseMultipleItems\022\020\n\010item_ids\030\001 \003(\004"
-  "\"J\n!CGCStoreRechargeRedirect_LineItem\022\023\n"
-  "\013item_def_id\030\001 \001(\r\022\020\n\010quantity\030\002 \001(\r\"\253\001\n"
-  ")CMsgGCEconSQLWorkItemEmbeddedRollbackDa"
-  "ta\022\022\n\naccount_id\030\001 \001(\r\022\027\n\017deleted_item_i"
-  "d\030\002 \001(\004\022\030\n\020old_audit_action\030\003 \001(\r\022\030\n\020new"
-  "_audit_action\030\004 \001(\r\022\035\n\025expected_audit_ac"
-  "tion\030\005 \001(\r\"\205\001\n\017CMsgCraftStatue\022\016\n\006heroid"
-  "\030\001 \001(\r\022\024\n\014sequencename\030\002 \001(\t\022\r\n\005cycle\030\003 "
-  "\001(\002\022\023\n\013description\030\004 \001(\t\022\030\n\020pedestal_ite"
-  "mdef\030\005 \001(\r\022\016\n\006toolid\030\006 \001(\004\"\036\n\016CMsgRedeem"
-  "Code\022\014\n\004code\030\001 \001(\t\"\255\001\n\026CMsgRedeemCodeRes"
-  "ponse\022\020\n\010response\030\001 \001(\r\022\017\n\007item_id\030\002 \001(\004"
-  "\"p\n\013EResultCode\022\017\n\013k_Succeeded\020\000\022\031\n\025k_Fa"
-  "iled_CodeNotFound\020\001\022\034\n\030k_Failed_CodeAlre"
-  "adyUsed\020\002\022\027\n\023k_Failed_OtherError\020\003\"\207\001\n\025C"
-  "MsgDevNewItemRequest\022\025\n\ritem_def_name\030\003 "
-  "\001(\t\022\026\n\016loot_list_name\030\004 \001(\t\022\025\n\rattr_def_"
-  "name\030\005 \003(\t\022\022\n\nattr_value\030\006 \003(\t\022\024\n\014item_q"
-  "uality\030\007 \001(\r\"\224\002\n\035CMsgDevNewItemRequestRe"
-  "sponse\022J\n\006result\030\001 \001(\0162(.CMsgDevNewItemR"
-  "equestResponse.EResponse:\020k_eInternalErr"
-  "or\"\246\001\n\tEResponse\022\024\n\020k_eInternalError\020\000\022\016"
-  "\n\nk_eSuccess\020\001\022\016\n\nk_eTooBusy\020\002\022\017\n\013k_eDis"
-  "abled\020\003\022\016\n\nk_eTimeout\020\004\022\021\n\rk_eNotAllowed"
-  "\020\005\022\025\n\021k_eUnknownItemDef\020\006\022\030\n\024k_eItemDefN"
-  "otAllowed\020\007\"-\n\032CMsgDevUnlockAllItemStyle"
-  "s\022\017\n\007item_id\030\001 \001(\004\"5\n\"CMsgDevUnlockAllIt"
-  "emStylesResponse\022\017\n\007success\030\001 \001(\010\"6\n CMs"
-  "gGCGetAccountSubscriptionItem\022\022\n\naccount"
-  "_id\030\001 \001(\r\"=\n(CMsgGCGetAccountSubscriptio"
-  "nItemResponse\022\021\n\tdef_index\030\001 \001(\r\"\245\001\n\021CMs"
-  "gGCAddGiftItem\022\031\n\021gifter_account_id\030\001 \001("
-  "\r\022\033\n\023receiver_account_id\030\002 \001(\r\022\"\n\014wrappe"
-  "d_item\030\003 \001(\0132\014.CSOEconItem\022\024\n\014gift_messa"
-  "ge\030\004 \001(\t\022\036\n\026is_wallet_cash_trusted\030\005 \001(\010"
-  "\"e\n CMsgClientToGCWrapAndDeliverGift\022\017\n\007"
-  "item_id\030\001 \001(\004\022\032\n\022give_to_account_id\030\002 \001("
-  "\r\022\024\n\014gift_message\030\003 \001(\t\"L\n CMsgSQLGCToGC"
-  "RevokeUntrustedGift\022\022\n\naccount_id\030\001 \001(\r\022"
-  "\024\n\014sent_item_id\030\004 \001(\004\"\304\002\n(CMsgClientToGC"
-  "WrapAndDeliverGiftResponse\0225\n\010response\030\001"
-  " \001(\0162\017.EGCMsgResponse:\022k_EGCMsgResponseO"
-  "K\022\033\n\023gifting_charge_uses\030\002 \001(\r\022\032\n\022giftin"
-  "g_charge_max\030\003 \001(\005\022\024\n\014gifting_uses\030\004 \001(\r"
-  "\022\023\n\013gifting_max\030\005 \001(\005\022\034\n\024gifting_window_"
-  "hours\030\006 \001(\r\022_\n\021trade_restriction\030\007 \001(\0162\034"
-  ".EGCMsgInitiateTradeResponse:&k_EGCMsgIn"
-  "itiateTradeResponse_Accepted\"+\n\030CMsgClie"
-  "ntToGCUnwrapGift\022\017\n\007item_id\030\001 \001(\004\"\"\n CMs"
-  "gClientToGCGetGiftPermissions\"\347\003\n(CMsgCl"
-  "ientToGCGetGiftPermissionsResponse\022\024\n\014is"
-  "_unlimited\030\001 \001(\010\022\026\n\016has_two_factor\030\003 \001(\010"
-  "\022_\n\021sender_permission\030\006 \001(\0162\034.EGCMsgInit"
-  "iateTradeResponse:&k_EGCMsgInitiateTrade"
-  "Response_Accepted\022\"\n\032friendship_age_requ"
-  "irement\030\007 \001(\r\022-\n%friendship_age_requirem"
-  "ent_two_factor\030\010 \001(\r\022V\n\022friend_permissio"
-  "ns\030\t \003(\0132:.CMsgClientToGCGetGiftPermissi"
-  "onsResponse.FriendPermission\032\200\001\n\020FriendP"
-  "ermission\022\022\n\naccount_id\030\001 \001(\r\022X\n\npermiss"
-  "ion\030\002 \001(\0162\034.EGCMsgInitiateTradeResponse:"
-  "&k_EGCMsgInitiateTradeResponse_Accepted\""
-  "-\n\032CMsgClientToGCUnpackBundle\022\017\n\007item_id"
-  "\030\001 \001(\004\"\375\003\n\"CMsgClientToGCUnpackBundleRes"
-  "ponse\022\031\n\021unpacked_item_ids\030\001 \003(\004\022]\n\010resp"
-  "onse\030\002 \001(\01621.CMsgClientToGCUnpackBundleR"
-  "esponse.EUnpackBundle:\030k_UnpackBundle_Su"
-  "cceeded\022!\n\031unpacked_item_def_indexes\030\003 \003"
-  "(\r\"\271\002\n\rEUnpackBundle\022\034\n\030k_UnpackBundle_S"
-  "ucceeded\020\000\022)\n%k_UnpackBundle_Failed_Item"
-  "IsNotBundle\020\001\0225\n1k_UnpackBundle_Failed_U"
-  "nableToCreateContainedItem\020\002\022&\n\"k_Unpack"
-  "Bundle_Failed_SOCacheError\020\003\022\'\n#k_Unpack"
-  "Bundle_Failed_ItemIsInvalid\020\004\022)\n%k_Unpac"
-  "kBundle_Failed_BadItemQuantity\020\005\022,\n(k_Un"
-  "packBundle_Failed_UnableToDeleteItem\020\006\"K"
-  "\n\030CMsgClientToGCPackBundle\022\020\n\010item_ids\030\001"
-  " \003(\004\022\035\n\025bundle_item_def_index\030\002 \001(\r\"\362\005\n "
-  "CMsgClientToGCPackBundleResponse\022\017\n\007item"
-  "_id\030\001 \001(\004\022W\n\010response\030\002 \001(\0162-.CMsgClient"
-  "ToGCPackBundleResponse.EPackBundle:\026k_Pa"
-  "ckBundle_Succeeded\"\343\004\n\013EPackBundle\022\032\n\026k_"
-  "PackBundle_Succeeded\020\000\022%\n!k_PackBundle_F"
-  "ailed_InternalError\020\001\022\'\n#k_PackBundle_Fa"
-  "iled_ItemIsNotBundle\020\002\022$\n k_PackBundle_F"
-  "ailed_SOCacheError\020\003\022%\n!k_PackBundle_Fai"
-  "led_ItemIsInvalid\020\004\022\'\n#k_PackBundle_Fail"
-  "ed_BadItemQuantity\020\005\022*\n&k_PackBundle_Fai"
-  "led_UnableToDeleteItem\020\006\022,\n(k_PackBundle"
-  "_Failed_BundleCannotBePacked\020\007\022)\n%k_Pack"
-  "Bundle_Failed_ItemIsUntradeable\020\010\022&\n\"k_P"
-  "ackBundle_Failed_ItemIsEquipped\020\t\022#\n\037k_P"
-  "ackBundle_Failed_ItemHasGems\020\n\022(\n$k_Pack"
-  "Bundle_Failed_ItemMixedQuality\020\013\022*\n&k_Pa"
-  "ckBundle_Failed_ItemInvalidQuality\020\014\022(\n$"
-  "k_PackBundle_Failed_ItemIsNonEconomy\020\r\022 "
-  "\n\034k_PackBundle_Failed_Disabled\020\016\"K\n\'CMsg"
-  "GCToClientStoreTransactionCompleted\022\016\n\006t"
-  "xn_id\030\001 \001(\004\022\020\n\010item_ids\030\002 \003(\004\"H\n\030CMsgCli"
-  "entToGCEquipItems\022,\n\006equips\030\001 \003(\0132\034.CMsg"
-  "AdjustItemEquippedState\"\?\n CMsgClientToG"
-  "CEquipItemsResponse\022\033\n\023so_cache_version_"
-  "id\030\001 \001(\006\"G\n\032CMsgClientToGCSetItemStyle\022\017"
-  "\n\007item_id\030\001 \001(\004\022\030\n\013style_index\030\002 \001(\r:\00325"
-  "5\"\336\001\n\"CMsgClientToGCSetItemStyleResponse"
-  "\022U\n\010response\030\001 \001(\0162-.CMsgClientToGCSetIt"
-  "emStyleResponse.ESetStyle:\024k_SetStyle_Su"
-  "cceeded\"a\n\tESetStyle\022\030\n\024k_SetStyle_Succe"
-  "eded\020\000\022\025\n\021k_SetStyle_Failed\020\001\022#\n\037k_SetSt"
-  "yle_Failed_StyleIsLocked\020\002\"n\n\035CMsgClient"
-  "ToGCUnlockItemStyle\022\026\n\016item_to_unlock\030\001 "
-  "\001(\004\022\030\n\013style_index\030\002 \001(\r:\003255\022\033\n\023consuma"
-  "ble_item_ids\030\003 \003(\004\"\254\005\n%CMsgClientToGCUnl"
-  "ockItemStyleResponse\022^\n\010response\030\001 \001(\01623"
-  ".CMsgClientToGCUnlockItemStyleResponse.E"
-  "UnlockStyle:\027k_UnlockStyle_Succeeded\022\017\n\007"
-  "item_id\030\002 \001(\004\022\030\n\013style_index\030\003 \001(\r:\003255\022"
-  "\031\n\014style_prereq\030\004 \001(\r:\003255\"\334\003\n\014EUnlockSt"
-  "yle\022\033\n\027k_UnlockStyle_Succeeded\020\000\022\037\n\033k_Un"
-  "lockStyle_Failed_PreReq\020\001\022#\n\037k_UnlockSty"
-  "le_Failed_CantAfford\020\002\022#\n\037k_UnlockStyle_"
-  "Failed_CantCommit\020\003\022&\n\"k_UnlockStyle_Fai"
-  "led_CantLockCache\020\004\022)\n%k_UnlockStyle_Fai"
-  "led_CantAffordAttrib\020\005\022&\n\"k_UnlockStyle_"
-  "Failed_CantAffordGem\020\006\022*\n&k_UnlockStyle_"
-  "Failed_NoCompendiumLevel\020\007\022(\n$k_UnlockSt"
-  "yle_Failed_AlreadyUnlocked\020\010\022#\n\037k_Unlock"
-  "Style_Failed_OtherError\020\t\022&\n\"k_UnlockSty"
-  "le_Failed_ItemIsInvalid\020\n\022&\n\"k_UnlockSty"
-  "le_Failed_ToolIsInvalid\020\013\"\203\001\n&CMsgClient"
-  "ToGCSetItemInventoryCategory\022\020\n\010item_ids"
-  "\030\001 \003(\004\022\024\n\014set_to_value\030\002 \001(\r\022\031\n\021remove_c"
-  "ategories\030\003 \001(\r\022\026\n\016add_categories\030\004 \001(\r\""
-  "G\n\031CMsgClientToGCUnlockCrate\022\025\n\rcrate_it"
-  "em_id\030\001 \001(\004\022\023\n\013key_item_id\030\002 \001(\004\"\304\001\n!CMs"
-  "gClientToGCUnlockCrateResponse\0223\n\006result"
-  "\030\001 \001(\0162\017.EGCMsgResponse:\022k_EGCMsgRespons"
-  "eOK\022>\n\rgranted_items\030\002 \003(\0132\'.CMsgClientT"
-  "oGCUnlockCrateResponse.Item\032*\n\004Item\022\017\n\007i"
-  "tem_id\030\001 \001(\004\022\021\n\tdef_index\030\002 \001(\r\"4\n!CMsgC"
-  "lientToGCRemoveItemAttribute\022\017\n\007item_id\030"
-  "\001 \001(\004\"\262\003\n)CMsgClientToGCRemoveItemAttrib"
-  "uteResponse\022r\n\010response\030\001 \001(\0162\?.CMsgClie"
-  "ntToGCRemoveItemAttributeResponse.ERemov"
-  "eItemAttribute:\037k_RemoveItemAttribute_Su"
-  "cceeded\022\017\n\007item_id\030\002 \001(\004\"\377\001\n\024ERemoveItem"
-  "Attribute\022#\n\037k_RemoveItemAttribute_Succe"
-  "eded\020\000\022 \n\034k_RemoveItemAttribute_Failed\020\001"
-  "\022.\n*k_RemoveItemAttribute_Failed_ItemIsI"
-  "nvalid\020\002\0229\n5k_RemoveItemAttribute_Failed"
-  "_AttributeCannotBeRemoved\020\003\0225\n1k_RemoveI"
-  "temAttribute_Failed_AttributeDoesntExist"
-  "\020\004\"U\n\026CMsgClientToGCNameItem\022\027\n\017subject_"
-  "item_id\030\001 \001(\004\022\024\n\014tool_item_id\030\002 \001(\004\022\014\n\004n"
-  "ame\030\003 \001(\t\"\262\002\n\036CMsgClientToGCNameItemResp"
-  "onse\022Q\n\010response\030\001 \001(\0162).CMsgClientToGCN"
-  "ameItemResponse.ENameItem:\024k_NameItem_Su"
-  "cceeded\022\017\n\007item_id\030\002 \001(\004\"\253\001\n\tENameItem\022\030"
-  "\n\024k_NameItem_Succeeded\020\000\022\025\n\021k_NameItem_F"
-  "ailed\020\001\022#\n\037k_NameItem_Failed_ToolIsInval"
-  "id\020\002\022#\n\037k_NameItem_Failed_ItemIsInvalid\020"
-  "\003\022#\n\037k_NameItem_Failed_NameIsInvalid\020\004\">"
-  "\n\025CMsgGCSetItemPosition\022\017\n\007item_id\030\001 \001(\004"
-  "\022\024\n\014new_position\030\002 \001(\r\"\212\002\n%CAttribute_It"
-  "emDynamicRecipeComponent\022\020\n\010item_def\030\001 \001"
-  "(\r\022\024\n\014item_quality\030\002 \001(\r\022\022\n\nitem_flags\030\003"
-  " \001(\r\022\031\n\021attributes_string\030\004 \001(\t\022\022\n\nitem_"
-  "count\030\005 \001(\r\022\027\n\017items_fulfilled\030\006 \001(\r\022\023\n\013"
-  "item_rarity\030\007 \001(\r\022\020\n\010lootlist\030\010 \001(\t\022\031\n\021f"
-  "ulfilled_item_id\030\t \001(\004\022\033\n\023associated_ite"
-  "m_def\030\n \001(\r\"\262\001\n\020CProtoItemSocket\022\017\n\007item"
-  "_id\030\001 \001(\004\022\026\n\016attr_def_index\030\002 \001(\r\022\025\n\rreq"
-  "uired_type\030\003 \001(\r\022\025\n\rrequired_hero\030\004 \001(\t\022"
-  "\025\n\rgem_def_index\030\005 \001(\r\022\024\n\014not_tradable\030\006"
-  " \001(\010\022\032\n\022required_item_slot\030\007 \001(\t\";\n\026CPro"
-  "toItemSocket_Empty\022!\n\006socket\030\001 \001(\0132\021.CPr"
-  "otoItemSocket\"L\n\027CProtoItemSocket_Effect"
-  "\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSocket\022\016\n\006e"
-  "ffect\030\002 \001(\r\"e\n\026CProtoItemSocket_Color\022!\n"
-  "\006socket\030\001 \001(\0132\021.CProtoItemSocket\022\013\n\003red\030"
-  "\002 \001(\r\022\r\n\005green\030\003 \001(\r\022\014\n\004blue\030\004 \001(\r\"j\n\030CP"
-  "rotoItemSocket_Strange\022!\n\006socket\030\001 \001(\0132\021"
-  ".CProtoItemSocket\022\024\n\014strange_type\030\002 \001(\r\022"
-  "\025\n\rstrange_value\030\003 \001(\r\"\237\001\n5CProtoItemSoc"
-  "ket_Strange_DESERIALIZE_FROM_STRING_ONLY"
-  "\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSocket\022\024\n\014s"
-  "trange_type\030\002 \001(\r\022\025\n\rstrange_value\030\003 \001(\r"
-  "\022\026\n\016ability_effect\030\004 \001(\r\"\221\001\n\032CProtoItemS"
-  "ocket_Spectator\022!\n\006socket\030\001 \001(\0132\021.CProto"
-  "ItemSocket\022\024\n\014games_viewed\030\002 \001(\r\022\026\n\016corp"
-  "oration_id\030\003 \001(\r\022\021\n\tleague_id\030\004 \001(\r\022\017\n\007t"
-  "eam_id\030\005 \001(\r\"[\n\036CProtoItemSocket_AssetMo"
-  "difier\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSocke"
-  "t\022\026\n\016asset_modifier\030\002 \001(\r\"\247\001\n;CProtoItem"
-  "Socket_AssetModifier_DESERIALIZE_FROM_ST"
-  "RING_ONLY\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSo"
-  "cket\022\026\n\016asset_modifier\030\002 \001(\r\022\025\n\ranim_mod"
-  "ifier\030\003 \001(\r\022\026\n\016ability_effect\030\004 \001(\r\"\201\001\n\032"
-  "CProtoItemSocket_Autograph\022!\n\006socket\030\001 \001"
-  "(\0132\021.CProtoItemSocket\022\021\n\tautograph\030\002 \001(\t"
-  "\022\024\n\014autograph_id\030\003 \001(\r\022\027\n\017autograph_scor"
-  "e\030\004 \001(\r\"C\n\036CProtoItemSocket_StaticVisual"
-  "s\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSocket\"\"\n\021"
-  "CAttribute_String\022\r\n\005value\030\001 \001(\t\"m\n%CWor"
-  "kshop_GetItemDailyRevenue_Request\022\r\n\005app"
-  "id\030\001 \001(\r\022\017\n\007item_id\030\002 \001(\r\022\022\n\ndate_start\030"
-  "\003 \001(\r\022\020\n\010date_end\030\004 \001(\r\"\335\001\n&CWorkshop_Ge"
-  "tItemDailyRevenue_Response\022T\n\017country_re"
-  "venue\030\001 \003(\0132;.CWorkshop_GetItemDailyReve"
-  "nue_Response.CountryDailyRevenue\032]\n\023Coun"
-  "tryDailyRevenue\022\024\n\014country_code\030\001 \001(\t\022\014\n"
-  "\004date\030\002 \001(\r\022\023\n\013revenue_usd\030\003 \001(\003\022\r\n\005unit"
-  "s\030\004 \001(\005\"c\n(CWorkshop_GetPackageDailyReve"
-  "nue_Request\022\021\n\tpackageid\030\001 \001(\r\022\022\n\ndate_s"
-  "tart\030\002 \001(\r\022\020\n\010date_end\030\003 \001(\r\"\343\001\n)CWorksh"
-  "op_GetPackageDailyRevenue_Response\022W\n\017co"
-  "untry_revenue\030\001 \003(\0132>.CWorkshop_GetPacka"
-  "geDailyRevenue_Response.CountryDailyReve"
-  "nue\032]\n\023CountryDailyRevenue\022\024\n\014country_co"
-  "de\030\001 \001(\t\022\014\n\004date\030\002 \001(\r\022\023\n\013revenue_usd\030\003 "
-  "\001(\003\022\r\n\005units\030\004 \001(\005\"H\n\037CMsgSQLGCToGCGrant"
-  "BackpackSlots\022\022\n\naccount_id\030\001 \001(\r\022\021\n\tadd"
-  "_slots\030\002 \001(\r\"5\n\037CMsgClientToGCLookupAcco"
-  "untName\022\022\n\naccount_id\030\001 \001(\r\"S\n\'CMsgClien"
-  "tToGCLookupAccountNameResponse\022\022\n\naccoun"
-  "t_id\030\001 \001(\r\022\024\n\014account_name\030\002 \001(\t\"\235\001\n CMs"
-  "gClientToGCCreateStaticRecipe\0225\n\005items\030\001"
-  " \003(\0132&.CMsgClientToGCCreateStaticRecipe."
-  "Item\022\030\n\020recipe_def_index\030\002 \001(\r\032(\n\004Item\022\017"
-  "\n\007item_id\030\001 \001(\004\022\017\n\007slot_id\030\002 \001(\r\"\230\006\n(CMs"
-  "gClientToGCCreateStaticRecipeResponse\022X\n"
-  "\010response\030\001 \001(\01623.CMsgClientToGCCreateSt"
-  "aticRecipeResponse.EResponse:\021eResponse_"
-  "Success\022J\n\014output_items\030\002 \003(\01324.CMsgClie"
-  "ntToGCCreateStaticRecipeResponse.OutputI"
-  "tem\022J\n\014input_errors\030\003 \003(\01324.CMsgClientTo"
-  "GCCreateStaticRecipeResponse.InputError\022"
-  "V\n\022additional_outputs\030\004 \003(\0132:.CMsgClient"
-  "ToGCCreateStaticRecipeResponse.Additiona"
-  "lOutput\032A\n\nOutputItem\022\021\n\tdef_index\030\001 \001(\r"
-  "\022\017\n\007item_id\030\002 \001(\004\022\017\n\007slot_id\030\003 \001(\r\032t\n\nIn"
-  "putError\022\017\n\007slot_id\030\001 \001(\r\022U\n\005error\030\002 \001(\016"
+  "\"u\n\025CMsgGCUseItemResponse\022J\n\010response\030\001 "
+  "\001(\0162\026.EGCMsgUseItemResponse: k_EGCMsgUse"
+  "ItemResponse_ItemUsed\022\020\n\010defindex\030\002 \001(\r\""
+  "h\n\021CMsgGCGiftedItems\022\031\n\021gifter_account_i"
+  "d\030\001 \001(\r\022\031\n\021was_random_person\030\002 \001(\010\022\035\n\025re"
+  "cipient_account_ids\030\003 \003(\r\"J\n!CGCStoreRec"
+  "hargeRedirect_LineItem\022\023\n\013item_def_id\030\001 "
+  "\001(\r\022\020\n\010quantity\030\002 \001(\r\"\253\001\n)CMsgGCEconSQLW"
+  "orkItemEmbeddedRollbackData\022\022\n\naccount_i"
+  "d\030\001 \001(\r\022\027\n\017deleted_item_id\030\002 \001(\004\022\030\n\020old_"
+  "audit_action\030\003 \001(\r\022\030\n\020new_audit_action\030\004"
+  " \001(\r\022\035\n\025expected_audit_action\030\005 \001(\r\"\205\001\n\017"
+  "CMsgCraftStatue\022\016\n\006heroid\030\001 \001(\r\022\024\n\014seque"
+  "ncename\030\002 \001(\t\022\r\n\005cycle\030\003 \001(\002\022\023\n\013descript"
+  "ion\030\004 \001(\t\022\030\n\020pedestal_itemdef\030\005 \001(\r\022\016\n\006t"
+  "oolid\030\006 \001(\004\"\036\n\016CMsgRedeemCode\022\014\n\004code\030\001 "
+  "\001(\t\"\255\001\n\026CMsgRedeemCodeResponse\022\020\n\010respon"
+  "se\030\001 \001(\r\022\017\n\007item_id\030\002 \001(\004\"p\n\013EResultCode"
+  "\022\017\n\013k_Succeeded\020\000\022\031\n\025k_Failed_CodeNotFou"
+  "nd\020\001\022\034\n\030k_Failed_CodeAlreadyUsed\020\002\022\027\n\023k_"
+  "Failed_OtherError\020\003\"\207\001\n\025CMsgDevNewItemRe"
+  "quest\022\025\n\ritem_def_name\030\003 \001(\t\022\026\n\016loot_lis"
+  "t_name\030\004 \001(\t\022\025\n\rattr_def_name\030\005 \003(\t\022\022\n\na"
+  "ttr_value\030\006 \003(\t\022\024\n\014item_quality\030\007 \001(\r\"\224\002"
+  "\n\035CMsgDevNewItemRequestResponse\022J\n\006resul"
+  "t\030\001 \001(\0162(.CMsgDevNewItemRequestResponse."
+  "EResponse:\020k_eInternalError\"\246\001\n\tERespons"
+  "e\022\024\n\020k_eInternalError\020\000\022\016\n\nk_eSuccess\020\001\022"
+  "\016\n\nk_eTooBusy\020\002\022\017\n\013k_eDisabled\020\003\022\016\n\nk_eT"
+  "imeout\020\004\022\021\n\rk_eNotAllowed\020\005\022\025\n\021k_eUnknow"
+  "nItemDef\020\006\022\030\n\024k_eItemDefNotAllowed\020\007\"-\n\032"
+  "CMsgDevUnlockAllItemStyles\022\017\n\007item_id\030\001 "
+  "\001(\004\"5\n\"CMsgDevUnlockAllItemStylesRespons"
+  "e\022\017\n\007success\030\001 \001(\010\"6\n CMsgGCGetAccountSu"
+  "bscriptionItem\022\022\n\naccount_id\030\001 \001(\r\"=\n(CM"
+  "sgGCGetAccountSubscriptionItemResponse\022\021"
+  "\n\tdef_index\030\001 \001(\r\"\245\001\n\021CMsgGCAddGiftItem\022"
+  "\031\n\021gifter_account_id\030\001 \001(\r\022\033\n\023receiver_a"
+  "ccount_id\030\002 \001(\r\022\"\n\014wrapped_item\030\003 \001(\0132\014."
+  "CSOEconItem\022\024\n\014gift_message\030\004 \001(\t\022\036\n\026is_"
+  "wallet_cash_trusted\030\005 \001(\010\"e\n CMsgClientT"
+  "oGCWrapAndDeliverGift\022\017\n\007item_id\030\001 \001(\004\022\032"
+  "\n\022give_to_account_id\030\002 \001(\r\022\024\n\014gift_messa"
+  "ge\030\003 \001(\t\"L\n CMsgSQLGCToGCRevokeUntrusted"
+  "Gift\022\022\n\naccount_id\030\001 \001(\r\022\024\n\014sent_item_id"
+  "\030\004 \001(\004\"\304\002\n(CMsgClientToGCWrapAndDeliverG"
+  "iftResponse\0225\n\010response\030\001 \001(\0162\017.EGCMsgRe"
+  "sponse:\022k_EGCMsgResponseOK\022\033\n\023gifting_ch"
+  "arge_uses\030\002 \001(\r\022\032\n\022gifting_charge_max\030\003 "
+  "\001(\005\022\024\n\014gifting_uses\030\004 \001(\r\022\023\n\013gifting_max"
+  "\030\005 \001(\005\022\034\n\024gifting_window_hours\030\006 \001(\r\022_\n\021"
+  "trade_restriction\030\007 \001(\0162\034.EGCMsgInitiate"
+  "TradeResponse:&k_EGCMsgInitiateTradeResp"
+  "onse_Accepted\"+\n\030CMsgClientToGCUnwrapGif"
+  "t\022\017\n\007item_id\030\001 \001(\004\"\"\n CMsgClientToGCGetG"
+  "iftPermissions\"\347\003\n(CMsgClientToGCGetGift"
+  "PermissionsResponse\022\024\n\014is_unlimited\030\001 \001("
+  "\010\022\026\n\016has_two_factor\030\003 \001(\010\022_\n\021sender_perm"
+  "ission\030\006 \001(\0162\034.EGCMsgInitiateTradeRespon"
+  "se:&k_EGCMsgInitiateTradeResponse_Accept"
+  "ed\022\"\n\032friendship_age_requirement\030\007 \001(\r\022-"
+  "\n%friendship_age_requirement_two_factor\030"
+  "\010 \001(\r\022V\n\022friend_permissions\030\t \003(\0132:.CMsg"
+  "ClientToGCGetGiftPermissionsResponse.Fri"
+  "endPermission\032\200\001\n\020FriendPermission\022\022\n\nac"
+  "count_id\030\001 \001(\r\022X\n\npermission\030\002 \001(\0162\034.EGC"
+  "MsgInitiateTradeResponse:&k_EGCMsgInitia"
+  "teTradeResponse_Accepted\"-\n\032CMsgClientTo"
+  "GCUnpackBundle\022\017\n\007item_id\030\001 \001(\004\"\375\003\n\"CMsg"
+  "ClientToGCUnpackBundleResponse\022\031\n\021unpack"
+  "ed_item_ids\030\001 \003(\004\022]\n\010response\030\002 \001(\01621.CM"
+  "sgClientToGCUnpackBundleResponse.EUnpack"
+  "Bundle:\030k_UnpackBundle_Succeeded\022!\n\031unpa"
+  "cked_item_def_indexes\030\003 \003(\r\"\271\002\n\rEUnpackB"
+  "undle\022\034\n\030k_UnpackBundle_Succeeded\020\000\022)\n%k"
+  "_UnpackBundle_Failed_ItemIsNotBundle\020\001\0225"
+  "\n1k_UnpackBundle_Failed_UnableToCreateCo"
+  "ntainedItem\020\002\022&\n\"k_UnpackBundle_Failed_S"
+  "OCacheError\020\003\022\'\n#k_UnpackBundle_Failed_I"
+  "temIsInvalid\020\004\022)\n%k_UnpackBundle_Failed_"
+  "BadItemQuantity\020\005\022,\n(k_UnpackBundle_Fail"
+  "ed_UnableToDeleteItem\020\006\"K\n\030CMsgClientToG"
+  "CPackBundle\022\020\n\010item_ids\030\001 \003(\004\022\035\n\025bundle_"
+  "item_def_index\030\002 \001(\r\"\362\005\n CMsgClientToGCP"
+  "ackBundleResponse\022\017\n\007item_id\030\001 \001(\004\022W\n\010re"
+  "sponse\030\002 \001(\0162-.CMsgClientToGCPackBundleR"
+  "esponse.EPackBundle:\026k_PackBundle_Succee"
+  "ded\"\343\004\n\013EPackBundle\022\032\n\026k_PackBundle_Succ"
+  "eeded\020\000\022%\n!k_PackBundle_Failed_InternalE"
+  "rror\020\001\022\'\n#k_PackBundle_Failed_ItemIsNotB"
+  "undle\020\002\022$\n k_PackBundle_Failed_SOCacheEr"
+  "ror\020\003\022%\n!k_PackBundle_Failed_ItemIsInval"
+  "id\020\004\022\'\n#k_PackBundle_Failed_BadItemQuant"
+  "ity\020\005\022*\n&k_PackBundle_Failed_UnableToDel"
+  "eteItem\020\006\022,\n(k_PackBundle_Failed_BundleC"
+  "annotBePacked\020\007\022)\n%k_PackBundle_Failed_I"
+  "temIsUntradeable\020\010\022&\n\"k_PackBundle_Faile"
+  "d_ItemIsEquipped\020\t\022#\n\037k_PackBundle_Faile"
+  "d_ItemHasGems\020\n\022(\n$k_PackBundle_Failed_I"
+  "temMixedQuality\020\013\022*\n&k_PackBundle_Failed"
+  "_ItemInvalidQuality\020\014\022(\n$k_PackBundle_Fa"
+  "iled_ItemIsNonEconomy\020\r\022 \n\034k_PackBundle_"
+  "Failed_Disabled\020\016\"K\n\'CMsgGCToClientStore"
+  "TransactionCompleted\022\016\n\006txn_id\030\001 \001(\004\022\020\n\010"
+  "item_ids\030\002 \003(\004\"H\n\030CMsgClientToGCEquipIte"
+  "ms\022,\n\006equips\030\001 \003(\0132\034.CMsgAdjustItemEquip"
+  "pedState\"\?\n CMsgClientToGCEquipItemsResp"
+  "onse\022\033\n\023so_cache_version_id\030\001 \001(\006\"G\n\032CMs"
+  "gClientToGCSetItemStyle\022\017\n\007item_id\030\001 \001(\004"
+  "\022\030\n\013style_index\030\002 \001(\r:\003255\"\336\001\n\"CMsgClien"
+  "tToGCSetItemStyleResponse\022U\n\010response\030\001 "
+  "\001(\0162-.CMsgClientToGCSetItemStyleResponse"
+  ".ESetStyle:\024k_SetStyle_Succeeded\"a\n\tESet"
+  "Style\022\030\n\024k_SetStyle_Succeeded\020\000\022\025\n\021k_Set"
+  "Style_Failed\020\001\022#\n\037k_SetStyle_Failed_Styl"
+  "eIsLocked\020\002\"n\n\035CMsgClientToGCUnlockItemS"
+  "tyle\022\026\n\016item_to_unlock\030\001 \001(\004\022\030\n\013style_in"
+  "dex\030\002 \001(\r:\003255\022\033\n\023consumable_item_ids\030\003 "
+  "\003(\004\"\254\005\n%CMsgClientToGCUnlockItemStyleRes"
+  "ponse\022^\n\010response\030\001 \001(\01623.CMsgClientToGC"
+  "UnlockItemStyleResponse.EUnlockStyle:\027k_"
+  "UnlockStyle_Succeeded\022\017\n\007item_id\030\002 \001(\004\022\030"
+  "\n\013style_index\030\003 \001(\r:\003255\022\031\n\014style_prereq"
+  "\030\004 \001(\r:\003255\"\334\003\n\014EUnlockStyle\022\033\n\027k_Unlock"
+  "Style_Succeeded\020\000\022\037\n\033k_UnlockStyle_Faile"
+  "d_PreReq\020\001\022#\n\037k_UnlockStyle_Failed_CantA"
+  "fford\020\002\022#\n\037k_UnlockStyle_Failed_CantComm"
+  "it\020\003\022&\n\"k_UnlockStyle_Failed_CantLockCac"
+  "he\020\004\022)\n%k_UnlockStyle_Failed_CantAffordA"
+  "ttrib\020\005\022&\n\"k_UnlockStyle_Failed_CantAffo"
+  "rdGem\020\006\022*\n&k_UnlockStyle_Failed_NoCompen"
+  "diumLevel\020\007\022(\n$k_UnlockStyle_Failed_Alre"
+  "adyUnlocked\020\010\022#\n\037k_UnlockStyle_Failed_Ot"
+  "herError\020\t\022&\n\"k_UnlockStyle_Failed_ItemI"
+  "sInvalid\020\n\022&\n\"k_UnlockStyle_Failed_ToolI"
+  "sInvalid\020\013\"\203\001\n&CMsgClientToGCSetItemInve"
+  "ntoryCategory\022\020\n\010item_ids\030\001 \003(\004\022\024\n\014set_t"
+  "o_value\030\002 \001(\r\022\031\n\021remove_categories\030\003 \001(\r"
+  "\022\026\n\016add_categories\030\004 \001(\r\"G\n\031CMsgClientTo"
+  "GCUnlockCrate\022\025\n\rcrate_item_id\030\001 \001(\004\022\023\n\013"
+  "key_item_id\030\002 \001(\004\"\304\001\n!CMsgClientToGCUnlo"
+  "ckCrateResponse\0223\n\006result\030\001 \001(\0162\017.EGCMsg"
+  "Response:\022k_EGCMsgResponseOK\022>\n\rgranted_"
+  "items\030\002 \003(\0132\'.CMsgClientToGCUnlockCrateR"
+  "esponse.Item\032*\n\004Item\022\017\n\007item_id\030\001 \001(\004\022\021\n"
+  "\tdef_index\030\002 \001(\r\"4\n!CMsgClientToGCRemove"
+  "ItemAttribute\022\017\n\007item_id\030\001 \001(\004\"\262\003\n)CMsgC"
+  "lientToGCRemoveItemAttributeResponse\022r\n\010"
+  "response\030\001 \001(\0162\?.CMsgClientToGCRemoveIte"
+  "mAttributeResponse.ERemoveItemAttribute:"
+  "\037k_RemoveItemAttribute_Succeeded\022\017\n\007item"
+  "_id\030\002 \001(\004\"\377\001\n\024ERemoveItemAttribute\022#\n\037k_"
+  "RemoveItemAttribute_Succeeded\020\000\022 \n\034k_Rem"
+  "oveItemAttribute_Failed\020\001\022.\n*k_RemoveIte"
+  "mAttribute_Failed_ItemIsInvalid\020\002\0229\n5k_R"
+  "emoveItemAttribute_Failed_AttributeCanno"
+  "tBeRemoved\020\003\0225\n1k_RemoveItemAttribute_Fa"
+  "iled_AttributeDoesntExist\020\004\"U\n\026CMsgClien"
+  "tToGCNameItem\022\027\n\017subject_item_id\030\001 \001(\004\022\024"
+  "\n\014tool_item_id\030\002 \001(\004\022\014\n\004name\030\003 \001(\t\"\262\002\n\036C"
+  "MsgClientToGCNameItemResponse\022Q\n\010respons"
+  "e\030\001 \001(\0162).CMsgClientToGCNameItemResponse"
+  ".ENameItem:\024k_NameItem_Succeeded\022\017\n\007item"
+  "_id\030\002 \001(\004\"\253\001\n\tENameItem\022\030\n\024k_NameItem_Su"
+  "cceeded\020\000\022\025\n\021k_NameItem_Failed\020\001\022#\n\037k_Na"
+  "meItem_Failed_ToolIsInvalid\020\002\022#\n\037k_NameI"
+  "tem_Failed_ItemIsInvalid\020\003\022#\n\037k_NameItem"
+  "_Failed_NameIsInvalid\020\004\">\n\025CMsgGCSetItem"
+  "Position\022\017\n\007item_id\030\001 \001(\004\022\024\n\014new_positio"
+  "n\030\002 \001(\r\"\212\002\n%CAttribute_ItemDynamicRecipe"
+  "Component\022\020\n\010item_def\030\001 \001(\r\022\024\n\014item_qual"
+  "ity\030\002 \001(\r\022\022\n\nitem_flags\030\003 \001(\r\022\031\n\021attribu"
+  "tes_string\030\004 \001(\t\022\022\n\nitem_count\030\005 \001(\r\022\027\n\017"
+  "items_fulfilled\030\006 \001(\r\022\023\n\013item_rarity\030\007 \001"
+  "(\r\022\020\n\010lootlist\030\010 \001(\t\022\031\n\021fulfilled_item_i"
+  "d\030\t \001(\004\022\033\n\023associated_item_def\030\n \001(\r\"\262\001\n"
+  "\020CProtoItemSocket\022\017\n\007item_id\030\001 \001(\004\022\026\n\016at"
+  "tr_def_index\030\002 \001(\r\022\025\n\rrequired_type\030\003 \001("
+  "\r\022\025\n\rrequired_hero\030\004 \001(\t\022\025\n\rgem_def_inde"
+  "x\030\005 \001(\r\022\024\n\014not_tradable\030\006 \001(\010\022\032\n\022require"
+  "d_item_slot\030\007 \001(\t\";\n\026CProtoItemSocket_Em"
+  "pty\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSocket\"L"
+  "\n\027CProtoItemSocket_Effect\022!\n\006socket\030\001 \001("
+  "\0132\021.CProtoItemSocket\022\016\n\006effect\030\002 \001(\r\"e\n\026"
+  "CProtoItemSocket_Color\022!\n\006socket\030\001 \001(\0132\021"
+  ".CProtoItemSocket\022\013\n\003red\030\002 \001(\r\022\r\n\005green\030"
+  "\003 \001(\r\022\014\n\004blue\030\004 \001(\r\"j\n\030CProtoItemSocket_"
+  "Strange\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSock"
+  "et\022\024\n\014strange_type\030\002 \001(\r\022\025\n\rstrange_valu"
+  "e\030\003 \001(\r\"\237\001\n5CProtoItemSocket_Strange_DES"
+  "ERIALIZE_FROM_STRING_ONLY\022!\n\006socket\030\001 \001("
+  "\0132\021.CProtoItemSocket\022\024\n\014strange_type\030\002 \001"
+  "(\r\022\025\n\rstrange_value\030\003 \001(\r\022\026\n\016ability_eff"
+  "ect\030\004 \001(\r\"\221\001\n\032CProtoItemSocket_Spectator"
+  "\022!\n\006socket\030\001 \001(\0132\021.CProtoItemSocket\022\024\n\014g"
+  "ames_viewed\030\002 \001(\r\022\026\n\016corporation_id\030\003 \001("
+  "\r\022\021\n\tleague_id\030\004 \001(\r\022\017\n\007team_id\030\005 \001(\r\"[\n"
+  "\036CProtoItemSocket_AssetModifier\022!\n\006socke"
+  "t\030\001 \001(\0132\021.CProtoItemSocket\022\026\n\016asset_modi"
+  "fier\030\002 \001(\r\"\247\001\n;CProtoItemSocket_AssetMod"
+  "ifier_DESERIALIZE_FROM_STRING_ONLY\022!\n\006so"
+  "cket\030\001 \001(\0132\021.CProtoItemSocket\022\026\n\016asset_m"
+  "odifier\030\002 \001(\r\022\025\n\ranim_modifier\030\003 \001(\r\022\026\n\016"
+  "ability_effect\030\004 \001(\r\"\201\001\n\032CProtoItemSocke"
+  "t_Autograph\022!\n\006socket\030\001 \001(\0132\021.CProtoItem"
+  "Socket\022\021\n\tautograph\030\002 \001(\t\022\024\n\014autograph_i"
+  "d\030\003 \001(\r\022\027\n\017autograph_score\030\004 \001(\r\"C\n\036CPro"
+  "toItemSocket_StaticVisuals\022!\n\006socket\030\001 \001"
+  "(\0132\021.CProtoItemSocket\"\"\n\021CAttribute_Stri"
+  "ng\022\r\n\005value\030\001 \001(\t\"m\n%CWorkshop_GetItemDa"
+  "ilyRevenue_Request\022\r\n\005appid\030\001 \001(\r\022\017\n\007ite"
+  "m_id\030\002 \001(\r\022\022\n\ndate_start\030\003 \001(\r\022\020\n\010date_e"
+  "nd\030\004 \001(\r\"\335\001\n&CWorkshop_GetItemDailyReven"
+  "ue_Response\022T\n\017country_revenue\030\001 \003(\0132;.C"
+  "Workshop_GetItemDailyRevenue_Response.Co"
+  "untryDailyRevenue\032]\n\023CountryDailyRevenue"
+  "\022\024\n\014country_code\030\001 \001(\t\022\014\n\004date\030\002 \001(\r\022\023\n\013"
+  "revenue_usd\030\003 \001(\003\022\r\n\005units\030\004 \001(\005\"c\n(CWor"
+  "kshop_GetPackageDailyRevenue_Request\022\021\n\t"
+  "packageid\030\001 \001(\r\022\022\n\ndate_start\030\002 \001(\r\022\020\n\010d"
+  "ate_end\030\003 \001(\r\"\343\001\n)CWorkshop_GetPackageDa"
+  "ilyRevenue_Response\022W\n\017country_revenue\030\001"
+  " \003(\0132>.CWorkshop_GetPackageDailyRevenue_"
+  "Response.CountryDailyRevenue\032]\n\023CountryD"
+  "ailyRevenue\022\024\n\014country_code\030\001 \001(\t\022\014\n\004dat"
+  "e\030\002 \001(\r\022\023\n\013revenue_usd\030\003 \001(\003\022\r\n\005units\030\004 "
+  "\001(\005\"H\n\037CMsgSQLGCToGCGrantBackpackSlots\022\022"
+  "\n\naccount_id\030\001 \001(\r\022\021\n\tadd_slots\030\002 \001(\r\"5\n"
+  "\037CMsgClientToGCLookupAccountName\022\022\n\nacco"
+  "unt_id\030\001 \001(\r\"S\n\'CMsgClientToGCLookupAcco"
+  "untNameResponse\022\022\n\naccount_id\030\001 \001(\r\022\024\n\014a"
+  "ccount_name\030\002 \001(\t\"\235\001\n CMsgClientToGCCrea"
+  "teStaticRecipe\0225\n\005items\030\001 \003(\0132&.CMsgClie"
+  "ntToGCCreateStaticRecipe.Item\022\030\n\020recipe_"
+  "def_index\030\002 \001(\r\032(\n\004Item\022\017\n\007item_id\030\001 \001(\004"
+  "\022\017\n\007slot_id\030\002 \001(\r\"\230\006\n(CMsgClientToGCCrea"
+  "teStaticRecipeResponse\022X\n\010response\030\001 \001(\016"
   "23.CMsgClientToGCCreateStaticRecipeRespo"
-  "nse.EResponse:\021eResponse_Success\0322\n\020Addi"
-  "tionalOutput\022\017\n\007slot_id\030\001 \001(\r\022\r\n\005value\030\002"
-  " \001(\004\"\264\001\n\tEResponse\022\025\n\021eResponse_Success\020"
-  "\000\022\036\n\032eResponse_OfferingDisabled\020\001\022\032\n\026eRe"
-  "sponse_InvalidItems\020\002\022\033\n\027eResponse_Inter"
-  "nalError\020\003\022\033\n\027eResponse_MissingLeague\020\004\022"
-  "\032\n\026eResponse_MissingEvent\020\005\"\300\003\n\033CMsgProc"
-  "essTransactionOrder\022\016\n\006txn_id\030\001 \001(\004\022\024\n\014s"
-  "team_txn_id\030\002 \001(\004\022\020\n\010steam_id\030\004 \001(\006\022\022\n\nt"
-  "ime_stamp\030\005 \001(\r\022\021\n\twatermark\030\006 \001(\004\022\036\n\026pu"
-  "rchase_report_status\030\007 \001(\005\022\020\n\010currency\030\010"
-  " \001(\r\0220\n\005items\030\t \003(\0132!.CMsgProcessTransac"
-  "tionOrder.Item\032\335\001\n\004Item\022\026\n\016item_def_inde"
-  "x\030\001 \001(\r\022\022\n\nitem_price\030\002 \001(\r\022\020\n\010quantity\030"
-  "\003 \001(\r\022\025\n\rcategory_desc\030\004 \001(\t\022\033\n\023store_pu"
-  "rchase_type\030\005 \001(\r\022\033\n\023source_reference_id"
-  "\030\006 \001(\004\022\032\n\022parent_stack_index\030\007 \001(\005\022\025\n\rde"
-  "fault_price\030\010 \001(\010\022\023\n\013price_index\030\013 \001(\005\"{"
-  "\n&CMsgGCToGCStoreProcessCDKeyTransaction"
-  "\022+\n\005order\030\001 \001(\0132\034.CMsgProcessTransaction"
-  "Order\022\023\n\013reason_code\030\002 \001(\r\022\017\n\007partner\030\003 "
-  "\001(\r\"A\n.CMsgGCToGCStoreProcessCDKeyTransa"
-  "ctionResponse\022\017\n\007success\030\001 \001(\010\"O\n CMsgGC"
-  "ToGCStoreProcessSettlement\022+\n\005order\030\001 \001("
-  "\0132\034.CMsgProcessTransactionOrder\";\n(CMsgG"
-  "CToGCStoreProcessSettlementResponse\022\017\n\007s"
-  "uccess\030\001 \001(\010\"\230\001\n!CMsgGCToGCBroadcastCons"
-  "oleCommand\022\023\n\013con_command\030\001 \001(\t\022\025\n\rrepor"
-  "t_output\030\002 \001(\010\022\026\n\nsending_gc\030\003 \001(\005:\002-1\022\030"
-  "\n\020output_initiator\030\004 \001(\t\022\025\n\rsender_sourc"
-  "e\030\005 \001(\t\"\307\001\n\027CMsgGCToGCConsoleOutput\022\021\n\ti"
-  "nitiator\030\001 \001(\t\022\026\n\nsending_gc\030\002 \001(\005:\002-1\0221"
-  "\n\004msgs\030\003 \003(\0132#.CMsgGCToGCConsoleOutput.O"
-  "utputLine\022\036\n\026is_last_for_source_job\030\004 \001("
-  "\010\032.\n\nOutputLine\022\014\n\004text\030\001 \001(\t\022\022\n\nspew_le"
-  "vel\030\002 \001(\r\"\216\001\n\014CMsgItemAges\022@\n\026max_item_i"
-  "d_timestamps\030\001 \003(\0132 .CMsgItemAges.MaxIte"
-  "mIDTimestamp\032<\n\022MaxItemIDTimestamp\022\021\n\tti"
-  "mestamp\030\001 \001(\r\022\023\n\013max_item_id\030\002 \001(\004\"\257\001\n\031C"
-  "MsgGCToGCInternalTestMsg\022\026\n\nsending_gc\030\001"
-  " \001(\005:\002-1\022\021\n\tsender_id\030\002 \001(\006\022\017\n\007context\030\003"
-  " \001(\r\022\022\n\nmessage_id\030\004 \001(\r\022\024\n\014message_body"
-  "\030\005 \001(\014\022\025\n\rjob_id_source\030\006 \001(\006\022\025\n\rjob_id_"
-  "target\030\007 \001(\006\"\300\001\n%CMsgGCToGCClientServerV"
-  "ersionsUpdated\022\"\n\032client_min_allowed_ver"
-  "sion\030\001 \001(\r\022\035\n\025client_active_version\030\002 \001("
-  "\r\022\035\n\025server_active_version\030\003 \001(\r\022\037\n\027serv"
-  "er_deployed_version\030\004 \001(\r\022\024\n\014what_change"
-  "d\030\005 \001(\r\"\203\001\n!CMsgGCToGCBroadcastMessageFr"
-  "omSub\022\016\n\006msg_id\030\001 \001(\r\022\026\n\016serialized_msg\030"
-  "\002 \001(\014\022\033\n\017account_id_list\030\003 \003(\rB\002\020\001\022\031\n\rst"
-  "eam_id_list\030\004 \003(\006B\002\020\001\"\270\001\n!CMsgGCToClient"
-  "CurrencyPricePoints\022\025\n\tprice_key\030\001 \003(\004B\002"
-  "\020\001\022\?\n\ncurrencies\030\002 \003(\0132+.CMsgGCToClientC"
-  "urrencyPricePoints.Currency\032;\n\010Currency\022"
-  "\023\n\013currency_id\030\001 \001(\r\022\032\n\016currency_price\030\002"
-  " \003(\004B\002\020\001\";\n\022CMsgBannedWordList\022\017\n\007versio"
-  "n\030\001 \001(\r\022\024\n\014banned_words\030\002 \003(\t\"\206\001\n\"CMsgGC"
-  "ToGCFlushSteamInventoryCache\0225\n\004keys\030\001 \003"
-  "(\0132\'.CMsgGCToGCFlushSteamInventoryCache."
-  "Key\032)\n\003Key\022\017\n\007steamid\030\001 \001(\004\022\021\n\tcontextid"
-  "\030\002 \001(\004\"N\n!CMsgGCToGCUpdateSubscriptionIt"
-  "ems\022\022\n\naccount_id\030\001 \001(\r\022\025\n\ralways_notify"
-  "\030\002 \001(\010\"\'\n\022CMsgGCToGCSelfPing\022\021\n\tsample_i"
-  "d\030\001 \001(\r\"!\n\037CMsgGCToGCGetInfuxIntervalSta"
-  "ts\"\243\001\n\'CMsgGCToGCGetInfuxIntervalStatsRe"
-  "sponse\022\024\n\010stat_ids\030\001 \003(\007B\002\020\001\022\026\n\nstat_tot"
-  "al\030\002 \003(\004B\002\020\001\022\030\n\014stat_samples\030\003 \003(\rB\002\020\001\022\024"
-  "\n\010stat_max\030\004 \003(\rB\002\020\001\022\032\n\022sample_duration_"
-  "ms\030\005 \001(\r\"\035\n\033CMsgGCToGCPurchaseSucceeded\""
-  "@\n,CMsgClientToGCGetLimitedItemPurchaseQ"
-  "uantity\022\020\n\010item_def\030\001 \001(\r\"\313\002\n4CMsgClient"
-  "ToGCGetLimitedItemPurchaseQuantityRespon"
-  "se\022a\n\006result\030\001 \001(\0162\?.CMsgClientToGCGetLi"
-  "mitedItemPurchaseQuantityResponse.ERespo"
-  "nse:\020k_eInternalError\022\032\n\022quantity_purcha"
-  "sed\030\002 \001(\r\"\223\001\n\tEResponse\022\024\n\020k_eInternalEr"
-  "ror\020\000\022\016\n\nk_eSuccess\020\001\022\016\n\nk_eTooBusy\020\002\022\017\n"
-  "\013k_eDisabled\020\003\022\016\n\nk_eTimeout\020\004\022\025\n\021k_eInv"
-  "alidItemDef\020\005\022\030\n\024k_eItemDefNotLimited\020\006\""
-  "8\n$CMsgClientToGCGetInFlightItemCharges\022"
-  "\020\n\010item_def\030\001 \001(\r\"\237\002\n,CMsgClientToGCGetI"
-  "nFlightItemChargesResponse\022Y\n\006result\030\001 \001"
-  "(\01627.CMsgClientToGCGetInFlightItemCharge"
-  "sResponse.EResponse:\020k_eInternalError\022\031\n"
-  "\021charges_in_flight\030\002 \001(\r\"y\n\tEResponse\022\024\n"
-  "\020k_eInternalError\020\000\022\016\n\nk_eSuccess\020\001\022\016\n\nk"
-  "_eTooBusy\020\002\022\017\n\013k_eDisabled\020\003\022\016\n\nk_eTimeo"
-  "ut\020\004\022\025\n\021k_eInvalidItemDef\020\005\"\331\001\n%CMsgClie"
-  "ntToGCPurchaseChargeCostItems\022:\n\005items\030\001"
-  " \003(\0132+.CMsgClientToGCPurchaseChargeCostI"
-  "tems.Item\022\020\n\010currency\030\002 \001(\r\032b\n\004Item\022\026\n\016i"
-  "tem_def_index\030\001 \001(\r\022\020\n\010quantity\030\002 \001(\r\022\033\n"
-  "\023source_reference_id\030\003 \001(\004\022\023\n\013price_inde"
-  "x\030\004 \001(\005\"\362\002\n-CMsgClientToGCPurchaseCharge"
-  "CostItemsResponse\022Z\n\006result\030\001 \001(\01628.CMsg"
-  "ClientToGCPurchaseChargeCostItemsRespons"
-  "e.EResponse:\020k_eInternalError\022\020\n\010item_id"
-  "s\030\002 \003(\004\"\322\001\n\tEResponse\022\024\n\020k_eInternalErro"
-  "r\020\000\022\016\n\nk_eSuccess\020\001\022\016\n\nk_eTooBusy\020\002\022\017\n\013k"
-  "_eDisabled\020\003\022\016\n\nk_eTimeout\020\004\022\023\n\017k_eInval"
-  "idParam\020\005\022\023\n\017k_eInvalidPrice\020\006\022\032\n\026k_eIns"
-  "ufficientCharges\020\007\022\022\n\016k_eLimitedItem\020\010\022\024"
-  "\n\020k_eMissingPrereq\020\n\"\260\001\n$CMsgGCToClientI"
-  "nFlightChargesUpdated\022L\n\021in_flight_charg"
-  "es\030\002 \003(\01321.CMsgGCToClientInFlightCharges"
-  "Updated.ItemCharges\032:\n\013ItemCharges\022\020\n\010it"
-  "em_def\030\001 \001(\r\022\031\n\021charges_in_flight\030\002 \001(\r\""
-  "=\n+CMsgClientToGCCancelUnfinalizedTransa"
-  "ctions\022\016\n\006unused\030\001 \001(\r\"E\n3CMsgClientToGC"
-  "CancelUnfinalizedTransactionsResponse\022\016\n"
-  "\006result\030\001 \001(\r\"a\n\032CMsgGCToGCUpdateWelcome"
-  "Msg\022\016\n\006server\030\001 \001(\010\022 \n\007new_msg\030\002 \001(\0132\017.C"
-  "ExtraMsgBlock\022\021\n\tbroadcast\030\003 \001(\010\"\241\001\n\"CMs"
-  "gClientToGCRecycleMultipleItems\0227\n\005items"
-  "\030\001 \003(\0132(.CMsgClientToGCRecycleMultipleIt"
-  "ems.Item\032B\n\004Item\022\017\n\007item_id\030\001 \001(\004\022\017\n\007slo"
-  "t_id\030\002 \001(\r\022\030\n\020recipe_def_index\030\003 \001(\r\"j\n*"
-  "CMsgClientToGCRecycleMultipleItemsRespon"
-  "se\022<\n\tresponses\030\001 \003(\0132).CMsgClientToGCCr"
-  "eateStaticRecipeResponse*\341(\n\nEGCItemMsg\022"
-  "\021\n\014k_EMsgGCBase\020\350\007\022\034\n\027k_EMsgGCSetItemPos"
-  "ition\020\351\007\022\037\n\032k_EMsgClientToGCPackBundle\020\352"
-  "\007\022\'\n\"k_EMsgClientToGCPackBundleResponse\020"
-  "\353\007\022\023\n\016k_EMsgGCDelete\020\354\007\022$\n\037k_EMsgGCVerif"
-  "yCacheSubscription\020\355\007\022\035\n\030k_EMsgClientToG"
-  "CNameItem\020\356\007\022\026\n\021k_EMsgGCPaintItem\020\361\007\022\036\n\031"
-  "k_EMsgGCPaintItemResponse\020\362\007\022\031\n\024k_EMsgGC"
-  "NameBaseItem\020\373\007\022!\n\034k_EMsgGCNameBaseItemR"
-  "esponse\020\374\007\022\033\n\026k_EMsgGCUseItemRequest\020\201\010\022"
-  "\034\n\027k_EMsgGCUseItemResponse\020\202\010\022\030\n\023k_EMsgG"
-  "CGiftedItems\020\203\010\022\036\n\031k_EMsgGCUnwrapGiftReq"
-  "uest\020\215\010\022\037\n\032k_EMsgGCUnwrapGiftResponse\020\216\010"
-  "\022\026\n\021k_EMsgGCSortItems\020\221\010\022!\n\034k_EMsgGCBack"
-  "packSortFinished\020\242\010\022$\n\037k_EMsgGCAdjustIte"
-  "mEquippedState\020\243\010\022\035\n\030k_EMsgGCItemAcknowl"
-  "edged\020\246\010\022%\n k_EMsgClientToGCNameItemResp"
-  "onse\020\254\010\022\035\n\030k_EMsgGCApplyStrangePart\020\261\010\022 "
-  "\n\033k_EMsgGCApplyPennantUpgrade\020\264\010\022\035\n\030k_EM"
-  "sgGCSetItemPositions\020\265\010\022\034\n\027k_EMsgGCApply"
-  "EggEssence\020\266\010\022#\n\036k_EMsgGCNameEggEssenceR"
-  "esponse\020\267\010\022\030\n\023k_EMsgGCExtractGems\020\276\010\022\026\n\021"
-  "k_EMsgGCAddSocket\020\277\010\022\034\n\027k_EMsgGCAddItemT"
-  "oSocket\020\300\010\022$\n\037k_EMsgGCAddItemToSocketRes"
-  "ponse\020\301\010\022\036\n\031k_EMsgGCAddSocketResponse\020\302\010"
-  "\022!\n\034k_EMsgGCResetStrangeGemCount\020\303\010\022\036\n\031k"
-  "_EMsgGCRequestCrateItems\020\304\010\022&\n!k_EMsgGCR"
-  "equestCrateItemsResponse\020\305\010\022 \n\033k_EMsgGCE"
-  "xtractGemsResponse\020\306\010\022)\n$k_EMsgGCResetSt"
-  "rangeGemCountResponse\020\307\010\022!\n\034k_EMsgGCServ"
-  "erUseItemRequest\020\317\010\022\030\n\023k_EMsgGCAddGiftIt"
-  "em\020\320\010\022\'\n\"k_EMsgSQLGCToGCRevokeUntrustedG"
-  "ift\020\321\010\022/\n*k_EMsgClientToGCRemoveItemGift"
-  "erAttributes\020\325\010\022#\n\036k_EMsgClientToGCRemov"
-  "eItemName\020\326\010\022*\n%k_EMsgClientToGCRemoveIt"
-  "emDescription\020\327\010\0220\n+k_EMsgClientToGCRemo"
-  "veItemAttributeResponse\020\330\010\022\037\n\032k_EMsgGCDe"
-  "v_NewItemRequest\020\321\017\022\'\n\"k_EMsgGCDev_NewIt"
-  "emRequestResponse\020\322\017\022+\n&k_EMsgGCDev_Unlo"
-  "ckAllItemStylesRequest\020\323\017\022,\n\'k_EMsgGCDev"
-  "_UnlockAllItemStylesResponse\020\324\017\022\"\n\035k_EMs"
-  "gGCStorePurchaseFinalize\020\310\023\022*\n%k_EMsgGCS"
-  "torePurchaseFinalizeResponse\020\311\023\022 \n\033k_EMs"
-  "gGCStorePurchaseCancel\020\312\023\022(\n#k_EMsgGCSto"
-  "rePurchaseCancelResponse\020\313\023\022\036\n\031k_EMsgGCS"
-  "torePurchaseInit\020\316\023\022&\n!k_EMsgGCStorePurc"
-  "haseInitResponse\020\317\023\022&\n!k_EMsgGCToGCBanne"
-  "dWordListUpdated\020\323\023\022\036\n\031k_EMsgGCToGCDirty"
-  "SDOCache\020\324\023\022\"\n\035k_EMsgGCToGCUpdateSQLKeyV"
-  "alue\020\326\023\022(\n#k_EMsgGCToGCBroadcastConsoleC"
-  "ommand\020\331\023\022!\n\034k_EMsgGCServerVersionUpdate"
-  "d\020\332\023\022\033\n\026k_EMsgGCApplyAutograph\020\333\023\022%\n k_E"
-  "MsgGCToGCWebAPIAccountChanged\020\334\023\022!\n\034k_EM"
-  "sgGCClientVersionUpdated\020\340\023\022!\n\034k_EMsgGCT"
-  "oGCUpdateWelcomeMsg\020\341\023\022.\n)k_EMsgGCToGCPl"
-  "ayerStrangeCountAdjustments\020\347\023\022\"\n\035k_EMsg"
-  "GCRequestStoreSalesData\020\350\023\022*\n%k_EMsgGCRe"
-  "questStoreSalesDataResponse\020\351\023\0222\n-k_EMsg"
-  "GCRequestStoreSalesDataUpToDateResponse\020"
-  "\352\023\022\034\n\027k_EMsgGCToGCPingRequest\020\353\023\022\035\n\030k_EM"
-  "sgGCToGCPingResponse\020\354\023\022%\n k_EMsgGCToGCG"
-  "etUserSessionServer\020\355\023\022-\n(k_EMsgGCToGCGe"
-  "tUserSessionServerResponse\020\356\023\022%\n k_EMsgG"
-  "CToGCGetUserServerMembers\020\357\023\022-\n(k_EMsgGC"
-  "ToGCGetUserServerMembersResponse\020\360\023\022$\n\037k"
-  "_EMsgGCToGCCanUseDropRateBonus\020\363\023\022\036\n\031k_E"
-  "MsgSQLAddDropRateBonus\020\364\023\022\037\n\032k_EMsgGCToG"
-  "CRefreshSOCache\020\365\023\022(\n#k_EMsgGCToGCGrantA"
-  "ccountRolledItems\020\372\023\022+\n&k_EMsgGCToGCGran"
-  "tSelfMadeItemToAccount\020\373\023\022\034\n\027k_EMsgGCToG"
-  "CUnlockCrate\020\374\023\022\030\n\023k_EMsgGCStatueCraft\020\201"
-  "\024\022\027\n\022k_EMsgGCRedeemCode\020\202\024\022\037\n\032k_EMsgGCRe"
-  "deemCodeResponse\020\203\024\022(\n#k_EMsgGCToGCItemC"
-  "onsumptionRollback\020\204\024\022\'\n\"k_EMsgClientToG"
-  "CWrapAndDeliverGift\020\205\024\022/\n*k_EMsgClientTo"
-  "GCWrapAndDeliverGiftResponse\020\206\024\022)\n$k_EMs"
-  "gClientToGCUnpackBundleResponse\020\207\024\022.\n)k_"
-  "EMsgGCToClientStoreTransactionCompleted\020"
-  "\210\024\022\037\n\032k_EMsgClientToGCEquipItems\020\211\024\022\'\n\"k"
-  "_EMsgClientToGCEquipItemsResponse\020\212\024\022$\n\037"
-  "k_EMsgClientToGCUnlockItemStyle\020\213\024\022,\n\'k_"
-  "EMsgClientToGCUnlockItemStyleResponse\020\214\024"
-  "\022-\n(k_EMsgClientToGCSetItemInventoryCate"
-  "gory\020\215\024\022 \n\033k_EMsgClientToGCUnlockCrate\020\216"
-  "\024\022(\n#k_EMsgClientToGCUnlockCrateResponse"
-  "\020\217\024\022!\n\034k_EMsgClientToGCUnpackBundle\020\220\024\022!"
-  "\n\034k_EMsgClientToGCSetItemStyle\020\221\024\022)\n$k_E"
-  "MsgClientToGCSetItemStyleResponse\020\222\024\022&\n!"
-  "k_EMsgSQLGCToGCGrantBackpackSlots\020\224\024\022&\n!"
-  "k_EMsgClientToGCLookupAccountName\020\225\024\022.\n)"
-  "k_EMsgClientToGCLookupAccountNameRespons"
-  "e\020\226\024\022\'\n\"k_EMsgClientToGCCreateStaticReci"
-  "pe\020\230\024\022/\n*k_EMsgClientToGCCreateStaticRec"
-  "ipeResponse\020\231\024\022-\n(k_EMsgGCToGCStoreProce"
-  "ssCDKeyTransaction\020\232\024\0225\n0k_EMsgGCToGCSto"
-  "reProcessCDKeyTransactionResponse\020\233\024\022\'\n\""
-  "k_EMsgGCToGCStoreProcessSettlement\020\234\024\022/\n"
-  "*k_EMsgGCToGCStoreProcessSettlementRespo"
-  "nse\020\235\024\022\036\n\031k_EMsgGCToGCConsoleOutput\020\236\024\022\035"
-  "\n\030k_EMsgGCToClientItemAges\020\237\024\022 \n\033k_EMsgG"
-  "CToGCInternalTestMsg\020\240\024\022,\n\'k_EMsgGCToGCC"
-  "lientServerVersionsUpdated\020\241\024\022$\n\037k_EMsgG"
-  "CUseMultipleItemsRequest\020\242\024\022\'\n\"k_EMsgGCG"
-  "etAccountSubscriptionItem\020\243\024\022/\n*k_EMsgGC"
-  "GetAccountSubscriptionItemResponse\020\244\024\022(\n"
-  "#k_EMsgGCToGCBroadcastMessageFromSub\020\246\024\022"
-  "(\n#k_EMsgGCToClientCurrencyPricePoints\020\247"
-  "\024\022$\n\037k_EMsgGCToGCAddSubscriptionTime\020\250\024\022"
-  ")\n$k_EMsgGCToGCFlushSteamInventoryCache\020"
-  "\251\024\022(\n#k_EMsgGCRequestCrateEscalationLeve"
-  "l\020\252\024\0220\n+k_EMsgGCRequestCrateEscalationLe"
-  "velResponse\020\253\024\022(\n#k_EMsgGCToGCUpdateSubs"
-  "criptionItems\020\254\024\022\031\n\024k_EMsgGCToGCSelfPing"
-  "\020\255\024\022&\n!k_EMsgGCToGCGetInfuxIntervalStats"
-  "\020\256\024\022.\n)k_EMsgGCToGCGetInfuxIntervalStats"
-  "Response\020\257\024\022\"\n\035k_EMsgGCToGCPurchaseSucce"
-  "eded\020\260\024\0223\n.k_EMsgClientToGCGetLimitedIte"
-  "mPurchaseQuantity\020\261\024\022;\n6k_EMsgClientToGC"
-  "GetLimitedItemPurchaseQuantityResponse\020\262"
-  "\024\022 \n\033k_EMsgGCToGCBetaDeleteItems\020\263\024\022+\n&k"
-  "_EMsgClientToGCGetInFlightItemCharges\020\264\024"
-  "\0223\n.k_EMsgClientToGCGetInFlightItemCharg"
-  "esResponse\020\265\024\022+\n&k_EMsgGCToClientInFligh"
-  "tChargesUpdated\020\266\024\022,\n\'k_EMsgClientToGCPu"
-  "rchaseChargeCostItems\020\267\024\0224\n/k_EMsgClient"
-  "ToGCPurchaseChargeCostItemsResponse\020\270\024\0222"
-  "\n-k_EMsgClientToGCCancelUnfinalizedTrans"
-  "actions\020\271\024\022:\n5k_EMsgClientToGCCancelUnfi"
-  "nalizedTransactionsResponse\020\272\024\022)\n$k_EMsg"
-  "ClientToGCRecycleMultipleItems\020\273\024\0221\n,k_E"
-  "MsgClientToGCRecycleMultipleItemsRespons"
-  "e\020\274\024*\271\n\n\033EGCMsgInitiateTradeResponse\022*\n&"
-  "k_EGCMsgInitiateTradeResponse_Accepted\020\000"
-  "\022*\n&k_EGCMsgInitiateTradeResponse_Declin"
-  "ed\020\001\0226\n2k_EGCMsgInitiateTradeResponse_VA"
-  "C_Banned_Initiator\020\002\0223\n/k_EGCMsgInitiate"
-  "TradeResponse_VAC_Banned_Target\020\003\0228\n4k_E"
-  "GCMsgInitiateTradeResponse_Target_Alread"
-  "y_Trading\020\004\022*\n&k_EGCMsgInitiateTradeResp"
-  "onse_Disabled\020\005\022-\n)k_EGCMsgInitiateTrade"
-  "Response_NotLoggedIn\020\006\022(\n$k_EGCMsgInitia"
-  "teTradeResponse_Cancel\020\007\022)\n%k_EGCMsgInit"
-  "iateTradeResponse_TooSoon\020\010\0220\n,k_EGCMsgI"
-  "nitiateTradeResponse_TooSoonPenalty\020\t\0228\n"
-  "4k_EGCMsgInitiateTradeResponse_Trade_Ban"
-  "ned_Initiator\020\n\0225\n1k_EGCMsgInitiateTrade"
-  "Response_Trade_Banned_Target\020\013\022C\n\?k_EGCM"
-  "sgInitiateTradeResponse_Free_Account_Ini"
-  "tiator_DEPRECATED\020\014\022:\n6k_EGCMsgInitiateT"
-  "radeResponse_Shared_Account_Initiator\020\r\022"
-  "5\n1k_EGCMsgInitiateTradeResponse_Service"
-  "_Unavailable\020\016\0220\n,k_EGCMsgInitiateTradeR"
-  "esponse_Target_Blocked\020\017\0223\n/k_EGCMsgInit"
-  "iateTradeResponse_NeedVerifiedEmail\020\020\0220\n"
-  ",k_EGCMsgInitiateTradeResponse_NeedSteam"
-  "Guard\020\021\0224\n0k_EGCMsgInitiateTradeResponse"
-  "_SteamGuardDuration\020\022\0221\n-k_EGCMsgInitiat"
-  "eTradeResponse_TheyCannotTrade\020\023\0227\n3k_EG"
-  "CMsgInitiateTradeResponse_Recent_Passwor"
-  "d_Reset\020\024\0222\n.k_EGCMsgInitiateTradeRespon"
-  "se_Using_New_Device\020\025\0225\n1k_EGCMsgInitiat"
-  "eTradeResponse_Sent_Invalid_Cookie\020\026\0221\n-"
-  "k_EGCMsgInitiateTradeResponse_TooRecentF"
-  "riend\020\027\0227\n3k_EGCMsgInitiateTradeResponse"
-  "_WalledFundsNotTrusted\020\030"
+  "nse.EResponse:\021eResponse_Success\022J\n\014outp"
+  "ut_items\030\002 \003(\01324.CMsgClientToGCCreateSta"
+  "ticRecipeResponse.OutputItem\022J\n\014input_er"
+  "rors\030\003 \003(\01324.CMsgClientToGCCreateStaticR"
+  "ecipeResponse.InputError\022V\n\022additional_o"
+  "utputs\030\004 \003(\0132:.CMsgClientToGCCreateStati"
+  "cRecipeResponse.AdditionalOutput\032A\n\nOutp"
+  "utItem\022\021\n\tdef_index\030\001 \001(\r\022\017\n\007item_id\030\002 \001"
+  "(\004\022\017\n\007slot_id\030\003 \001(\r\032t\n\nInputError\022\017\n\007slo"
+  "t_id\030\001 \001(\r\022U\n\005error\030\002 \001(\01623.CMsgClientTo"
+  "GCCreateStaticRecipeResponse.EResponse:\021"
+  "eResponse_Success\0322\n\020AdditionalOutput\022\017\n"
+  "\007slot_id\030\001 \001(\r\022\r\n\005value\030\002 \001(\004\"\264\001\n\tERespo"
+  "nse\022\025\n\021eResponse_Success\020\000\022\036\n\032eResponse_"
+  "OfferingDisabled\020\001\022\032\n\026eResponse_InvalidI"
+  "tems\020\002\022\033\n\027eResponse_InternalError\020\003\022\033\n\027e"
+  "Response_MissingLeague\020\004\022\032\n\026eResponse_Mi"
+  "ssingEvent\020\005\"\300\003\n\033CMsgProcessTransactionO"
+  "rder\022\016\n\006txn_id\030\001 \001(\004\022\024\n\014steam_txn_id\030\002 \001"
+  "(\004\022\020\n\010steam_id\030\004 \001(\006\022\022\n\ntime_stamp\030\005 \001(\r"
+  "\022\021\n\twatermark\030\006 \001(\004\022\036\n\026purchase_report_s"
+  "tatus\030\007 \001(\005\022\020\n\010currency\030\010 \001(\r\0220\n\005items\030\t"
+  " \003(\0132!.CMsgProcessTransactionOrder.Item\032"
+  "\335\001\n\004Item\022\026\n\016item_def_index\030\001 \001(\r\022\022\n\nitem"
+  "_price\030\002 \001(\r\022\020\n\010quantity\030\003 \001(\r\022\025\n\rcatego"
+  "ry_desc\030\004 \001(\t\022\033\n\023store_purchase_type\030\005 \001"
+  "(\r\022\033\n\023source_reference_id\030\006 \001(\004\022\032\n\022paren"
+  "t_stack_index\030\007 \001(\005\022\025\n\rdefault_price\030\010 \001"
+  "(\010\022\023\n\013price_index\030\013 \001(\005\"{\n&CMsgGCToGCSto"
+  "reProcessCDKeyTransaction\022+\n\005order\030\001 \001(\013"
+  "2\034.CMsgProcessTransactionOrder\022\023\n\013reason"
+  "_code\030\002 \001(\r\022\017\n\007partner\030\003 \001(\r\"A\n.CMsgGCTo"
+  "GCStoreProcessCDKeyTransactionResponse\022\017"
+  "\n\007success\030\001 \001(\010\"O\n CMsgGCToGCStoreProces"
+  "sSettlement\022+\n\005order\030\001 \001(\0132\034.CMsgProcess"
+  "TransactionOrder\";\n(CMsgGCToGCStoreProce"
+  "ssSettlementResponse\022\017\n\007success\030\001 \001(\010\"\230\001"
+  "\n!CMsgGCToGCBroadcastConsoleCommand\022\023\n\013c"
+  "on_command\030\001 \001(\t\022\025\n\rreport_output\030\002 \001(\010\022"
+  "\026\n\nsending_gc\030\003 \001(\005:\002-1\022\030\n\020output_initia"
+  "tor\030\004 \001(\t\022\025\n\rsender_source\030\005 \001(\t\"\307\001\n\027CMs"
+  "gGCToGCConsoleOutput\022\021\n\tinitiator\030\001 \001(\t\022"
+  "\026\n\nsending_gc\030\002 \001(\005:\002-1\0221\n\004msgs\030\003 \003(\0132#."
+  "CMsgGCToGCConsoleOutput.OutputLine\022\036\n\026is"
+  "_last_for_source_job\030\004 \001(\010\032.\n\nOutputLine"
+  "\022\014\n\004text\030\001 \001(\t\022\022\n\nspew_level\030\002 \001(\r\"\216\001\n\014C"
+  "MsgItemAges\022@\n\026max_item_id_timestamps\030\001 "
+  "\003(\0132 .CMsgItemAges.MaxItemIDTimestamp\032<\n"
+  "\022MaxItemIDTimestamp\022\021\n\ttimestamp\030\001 \001(\r\022\023"
+  "\n\013max_item_id\030\002 \001(\004\"\257\001\n\031CMsgGCToGCIntern"
+  "alTestMsg\022\026\n\nsending_gc\030\001 \001(\005:\002-1\022\021\n\tsen"
+  "der_id\030\002 \001(\006\022\017\n\007context\030\003 \001(\r\022\022\n\nmessage"
+  "_id\030\004 \001(\r\022\024\n\014message_body\030\005 \001(\014\022\025\n\rjob_i"
+  "d_source\030\006 \001(\006\022\025\n\rjob_id_target\030\007 \001(\006\"\300\001"
+  "\n%CMsgGCToGCClientServerVersionsUpdated\022"
+  "\"\n\032client_min_allowed_version\030\001 \001(\r\022\035\n\025c"
+  "lient_active_version\030\002 \001(\r\022\035\n\025server_act"
+  "ive_version\030\003 \001(\r\022\037\n\027server_deployed_ver"
+  "sion\030\004 \001(\r\022\024\n\014what_changed\030\005 \001(\r\"\203\001\n!CMs"
+  "gGCToGCBroadcastMessageFromSub\022\016\n\006msg_id"
+  "\030\001 \001(\r\022\026\n\016serialized_msg\030\002 \001(\014\022\033\n\017accoun"
+  "t_id_list\030\003 \003(\rB\002\020\001\022\031\n\rsteam_id_list\030\004 \003"
+  "(\006B\002\020\001\"\270\001\n!CMsgGCToClientCurrencyPricePo"
+  "ints\022\025\n\tprice_key\030\001 \003(\004B\002\020\001\022\?\n\ncurrencie"
+  "s\030\002 \003(\0132+.CMsgGCToClientCurrencyPricePoi"
+  "nts.Currency\032;\n\010Currency\022\023\n\013currency_id\030"
+  "\001 \001(\r\022\032\n\016currency_price\030\002 \003(\004B\002\020\001\";\n\022CMs"
+  "gBannedWordList\022\017\n\007version\030\001 \001(\r\022\024\n\014bann"
+  "ed_words\030\002 \003(\t\"\206\001\n\"CMsgGCToGCFlushSteamI"
+  "nventoryCache\0225\n\004keys\030\001 \003(\0132\'.CMsgGCToGC"
+  "FlushSteamInventoryCache.Key\032)\n\003Key\022\017\n\007s"
+  "teamid\030\001 \001(\004\022\021\n\tcontextid\030\002 \001(\004\"N\n!CMsgG"
+  "CToGCUpdateSubscriptionItems\022\022\n\naccount_"
+  "id\030\001 \001(\r\022\025\n\ralways_notify\030\002 \001(\010\"\'\n\022CMsgG"
+  "CToGCSelfPing\022\021\n\tsample_id\030\001 \001(\r\"!\n\037CMsg"
+  "GCToGCGetInfuxIntervalStats\"\243\001\n\'CMsgGCTo"
+  "GCGetInfuxIntervalStatsResponse\022\024\n\010stat_"
+  "ids\030\001 \003(\007B\002\020\001\022\026\n\nstat_total\030\002 \003(\004B\002\020\001\022\030\n"
+  "\014stat_samples\030\003 \003(\rB\002\020\001\022\024\n\010stat_max\030\004 \003("
+  "\rB\002\020\001\022\032\n\022sample_duration_ms\030\005 \001(\r\"\035\n\033CMs"
+  "gGCToGCPurchaseSucceeded\"@\n,CMsgClientTo"
+  "GCGetLimitedItemPurchaseQuantity\022\020\n\010item"
+  "_def\030\001 \001(\r\"\313\002\n4CMsgClientToGCGetLimitedI"
+  "temPurchaseQuantityResponse\022a\n\006result\030\001 "
+  "\001(\0162\?.CMsgClientToGCGetLimitedItemPurcha"
+  "seQuantityResponse.EResponse:\020k_eInterna"
+  "lError\022\032\n\022quantity_purchased\030\002 \001(\r\"\223\001\n\tE"
+  "Response\022\024\n\020k_eInternalError\020\000\022\016\n\nk_eSuc"
+  "cess\020\001\022\016\n\nk_eTooBusy\020\002\022\017\n\013k_eDisabled\020\003\022"
+  "\016\n\nk_eTimeout\020\004\022\025\n\021k_eInvalidItemDef\020\005\022\030"
+  "\n\024k_eItemDefNotLimited\020\006\"8\n$CMsgClientTo"
+  "GCGetInFlightItemCharges\022\020\n\010item_def\030\001 \001"
+  "(\r\"\237\002\n,CMsgClientToGCGetInFlightItemChar"
+  "gesResponse\022Y\n\006result\030\001 \001(\01627.CMsgClient"
+  "ToGCGetInFlightItemChargesResponse.EResp"
+  "onse:\020k_eInternalError\022\031\n\021charges_in_fli"
+  "ght\030\002 \001(\r\"y\n\tEResponse\022\024\n\020k_eInternalErr"
+  "or\020\000\022\016\n\nk_eSuccess\020\001\022\016\n\nk_eTooBusy\020\002\022\017\n\013"
+  "k_eDisabled\020\003\022\016\n\nk_eTimeout\020\004\022\025\n\021k_eInva"
+  "lidItemDef\020\005\"\331\001\n%CMsgClientToGCPurchaseC"
+  "hargeCostItems\022:\n\005items\030\001 \003(\0132+.CMsgClie"
+  "ntToGCPurchaseChargeCostItems.Item\022\020\n\010cu"
+  "rrency\030\002 \001(\r\032b\n\004Item\022\026\n\016item_def_index\030\001"
+  " \001(\r\022\020\n\010quantity\030\002 \001(\r\022\033\n\023source_referen"
+  "ce_id\030\003 \001(\004\022\023\n\013price_index\030\004 \001(\005\"\362\002\n-CMs"
+  "gClientToGCPurchaseChargeCostItemsRespon"
+  "se\022Z\n\006result\030\001 \001(\01628.CMsgClientToGCPurch"
+  "aseChargeCostItemsResponse.EResponse:\020k_"
+  "eInternalError\022\020\n\010item_ids\030\002 \003(\004\"\322\001\n\tERe"
+  "sponse\022\024\n\020k_eInternalError\020\000\022\016\n\nk_eSucce"
+  "ss\020\001\022\016\n\nk_eTooBusy\020\002\022\017\n\013k_eDisabled\020\003\022\016\n"
+  "\nk_eTimeout\020\004\022\023\n\017k_eInvalidParam\020\005\022\023\n\017k_"
+  "eInvalidPrice\020\006\022\032\n\026k_eInsufficientCharge"
+  "s\020\007\022\022\n\016k_eLimitedItem\020\010\022\024\n\020k_eMissingPre"
+  "req\020\n\"\260\001\n$CMsgGCToClientInFlightChargesU"
+  "pdated\022L\n\021in_flight_charges\030\002 \003(\01321.CMsg"
+  "GCToClientInFlightChargesUpdated.ItemCha"
+  "rges\032:\n\013ItemCharges\022\020\n\010item_def\030\001 \001(\r\022\031\n"
+  "\021charges_in_flight\030\002 \001(\r\"=\n+CMsgClientTo"
+  "GCCancelUnfinalizedTransactions\022\016\n\006unuse"
+  "d\030\001 \001(\r\"E\n3CMsgClientToGCCancelUnfinaliz"
+  "edTransactionsResponse\022\016\n\006result\030\001 \001(\r\"a"
+  "\n\032CMsgGCToGCUpdateWelcomeMsg\022\016\n\006server\030\001"
+  " \001(\010\022 \n\007new_msg\030\002 \001(\0132\017.CExtraMsgBlock\022\021"
+  "\n\tbroadcast\030\003 \001(\010\"\241\001\n\"CMsgClientToGCRecy"
+  "cleMultipleItems\0227\n\005items\030\001 \003(\0132(.CMsgCl"
+  "ientToGCRecycleMultipleItems.Item\032B\n\004Ite"
+  "m\022\017\n\007item_id\030\001 \001(\004\022\017\n\007slot_id\030\002 \001(\r\022\030\n\020r"
+  "ecipe_def_index\030\003 \001(\r\"j\n*CMsgClientToGCR"
+  "ecycleMultipleItemsResponse\022<\n\tresponses"
+  "\030\001 \003(\0132).CMsgClientToGCCreateStaticRecip"
+  "eResponse*\372(\n\nEGCItemMsg\022\021\n\014k_EMsgGCBase"
+  "\020\350\007\022\034\n\027k_EMsgGCSetItemPosition\020\351\007\022\037\n\032k_E"
+  "MsgClientToGCPackBundle\020\352\007\022\'\n\"k_EMsgClie"
+  "ntToGCPackBundleResponse\020\353\007\022\023\n\016k_EMsgGCD"
+  "elete\020\354\007\022$\n\037k_EMsgGCVerifyCacheSubscript"
+  "ion\020\355\007\022\035\n\030k_EMsgClientToGCNameItem\020\356\007\022\026\n"
+  "\021k_EMsgGCPaintItem\020\361\007\022\036\n\031k_EMsgGCPaintIt"
+  "emResponse\020\362\007\022\031\n\024k_EMsgGCNameBaseItem\020\373\007"
+  "\022!\n\034k_EMsgGCNameBaseItemResponse\020\374\007\022\033\n\026k"
+  "_EMsgGCUseItemRequest\020\201\010\022\034\n\027k_EMsgGCUseI"
+  "temResponse\020\202\010\022\030\n\023k_EMsgGCGiftedItems\020\203\010"
+  "\022\036\n\031k_EMsgGCUnwrapGiftRequest\020\215\010\022\037\n\032k_EM"
+  "sgGCUnwrapGiftResponse\020\216\010\022\027\n\022k_EMsgGCDel"
+  "eteItem\020\220\010\022\026\n\021k_EMsgGCSortItems\020\221\010\022!\n\034k_"
+  "EMsgGCBackpackSortFinished\020\242\010\022$\n\037k_EMsgG"
+  "CAdjustItemEquippedState\020\243\010\022\035\n\030k_EMsgGCI"
+  "temAcknowledged\020\246\010\022%\n k_EMsgClientToGCNa"
+  "meItemResponse\020\254\010\022\035\n\030k_EMsgGCApplyStrang"
+  "ePart\020\261\010\022 \n\033k_EMsgGCApplyPennantUpgrade\020"
+  "\264\010\022\035\n\030k_EMsgGCSetItemPositions\020\265\010\022\034\n\027k_E"
+  "MsgGCApplyEggEssence\020\266\010\022#\n\036k_EMsgGCNameE"
+  "ggEssenceResponse\020\267\010\022\030\n\023k_EMsgGCExtractG"
+  "ems\020\276\010\022\026\n\021k_EMsgGCAddSocket\020\277\010\022\034\n\027k_EMsg"
+  "GCAddItemToSocket\020\300\010\022$\n\037k_EMsgGCAddItemT"
+  "oSocketResponse\020\301\010\022\036\n\031k_EMsgGCAddSocketR"
+  "esponse\020\302\010\022!\n\034k_EMsgGCResetStrangeGemCou"
+  "nt\020\303\010\022\036\n\031k_EMsgGCRequestCrateItems\020\304\010\022&\n"
+  "!k_EMsgGCRequestCrateItemsResponse\020\305\010\022 \n"
+  "\033k_EMsgGCExtractGemsResponse\020\306\010\022)\n$k_EMs"
+  "gGCResetStrangeGemCountResponse\020\307\010\022!\n\034k_"
+  "EMsgGCServerUseItemRequest\020\317\010\022\030\n\023k_EMsgG"
+  "CAddGiftItem\020\320\010\022\'\n\"k_EMsgSQLGCToGCRevoke"
+  "UntrustedGift\020\321\010\022/\n*k_EMsgClientToGCRemo"
+  "veItemGifterAttributes\020\325\010\022#\n\036k_EMsgClien"
+  "tToGCRemoveItemName\020\326\010\022*\n%k_EMsgClientTo"
+  "GCRemoveItemDescription\020\327\010\0220\n+k_EMsgClie"
+  "ntToGCRemoveItemAttributeResponse\020\330\010\022\037\n\032"
+  "k_EMsgGCDev_NewItemRequest\020\321\017\022\'\n\"k_EMsgG"
+  "CDev_NewItemRequestResponse\020\322\017\022+\n&k_EMsg"
+  "GCDev_UnlockAllItemStylesRequest\020\323\017\022,\n\'k"
+  "_EMsgGCDev_UnlockAllItemStylesResponse\020\324"
+  "\017\022\"\n\035k_EMsgGCStorePurchaseFinalize\020\310\023\022*\n"
+  "%k_EMsgGCStorePurchaseFinalizeResponse\020\311"
+  "\023\022 \n\033k_EMsgGCStorePurchaseCancel\020\312\023\022(\n#k"
+  "_EMsgGCStorePurchaseCancelResponse\020\313\023\022\036\n"
+  "\031k_EMsgGCStorePurchaseInit\020\316\023\022&\n!k_EMsgG"
+  "CStorePurchaseInitResponse\020\317\023\022&\n!k_EMsgG"
+  "CToGCBannedWordListUpdated\020\323\023\022\036\n\031k_EMsgG"
+  "CToGCDirtySDOCache\020\324\023\022\"\n\035k_EMsgGCToGCUpd"
+  "ateSQLKeyValue\020\326\023\022(\n#k_EMsgGCToGCBroadca"
+  "stConsoleCommand\020\331\023\022!\n\034k_EMsgGCServerVer"
+  "sionUpdated\020\332\023\022\033\n\026k_EMsgGCApplyAutograph"
+  "\020\333\023\022%\n k_EMsgGCToGCWebAPIAccountChanged\020"
+  "\334\023\022!\n\034k_EMsgGCClientVersionUpdated\020\340\023\022!\n"
+  "\034k_EMsgGCToGCUpdateWelcomeMsg\020\341\023\022.\n)k_EM"
+  "sgGCToGCPlayerStrangeCountAdjustments\020\347\023"
+  "\022\"\n\035k_EMsgGCRequestStoreSalesData\020\350\023\022*\n%"
+  "k_EMsgGCRequestStoreSalesDataResponse\020\351\023"
+  "\0222\n-k_EMsgGCRequestStoreSalesDataUpToDat"
+  "eResponse\020\352\023\022\034\n\027k_EMsgGCToGCPingRequest\020"
+  "\353\023\022\035\n\030k_EMsgGCToGCPingResponse\020\354\023\022%\n k_E"
+  "MsgGCToGCGetUserSessionServer\020\355\023\022-\n(k_EM"
+  "sgGCToGCGetUserSessionServerResponse\020\356\023\022"
+  "%\n k_EMsgGCToGCGetUserServerMembers\020\357\023\022-"
+  "\n(k_EMsgGCToGCGetUserServerMembersRespon"
+  "se\020\360\023\022$\n\037k_EMsgGCToGCCanUseDropRateBonus"
+  "\020\363\023\022\036\n\031k_EMsgSQLAddDropRateBonus\020\364\023\022\037\n\032k"
+  "_EMsgGCToGCRefreshSOCache\020\365\023\022(\n#k_EMsgGC"
+  "ToGCGrantAccountRolledItems\020\372\023\022+\n&k_EMsg"
+  "GCToGCGrantSelfMadeItemToAccount\020\373\023\022\034\n\027k"
+  "_EMsgGCToGCUnlockCrate\020\374\023\022\030\n\023k_EMsgGCSta"
+  "tueCraft\020\201\024\022\027\n\022k_EMsgGCRedeemCode\020\202\024\022\037\n\032"
+  "k_EMsgGCRedeemCodeResponse\020\203\024\022(\n#k_EMsgG"
+  "CToGCItemConsumptionRollback\020\204\024\022\'\n\"k_EMs"
+  "gClientToGCWrapAndDeliverGift\020\205\024\022/\n*k_EM"
+  "sgClientToGCWrapAndDeliverGiftResponse\020\206"
+  "\024\022)\n$k_EMsgClientToGCUnpackBundleRespons"
+  "e\020\207\024\022.\n)k_EMsgGCToClientStoreTransaction"
+  "Completed\020\210\024\022\037\n\032k_EMsgClientToGCEquipIte"
+  "ms\020\211\024\022\'\n\"k_EMsgClientToGCEquipItemsRespo"
+  "nse\020\212\024\022$\n\037k_EMsgClientToGCUnlockItemStyl"
+  "e\020\213\024\022,\n\'k_EMsgClientToGCUnlockItemStyleR"
+  "esponse\020\214\024\022-\n(k_EMsgClientToGCSetItemInv"
+  "entoryCategory\020\215\024\022 \n\033k_EMsgClientToGCUnl"
+  "ockCrate\020\216\024\022(\n#k_EMsgClientToGCUnlockCra"
+  "teResponse\020\217\024\022!\n\034k_EMsgClientToGCUnpackB"
+  "undle\020\220\024\022!\n\034k_EMsgClientToGCSetItemStyle"
+  "\020\221\024\022)\n$k_EMsgClientToGCSetItemStyleRespo"
+  "nse\020\222\024\022&\n!k_EMsgSQLGCToGCGrantBackpackSl"
+  "ots\020\224\024\022&\n!k_EMsgClientToGCLookupAccountN"
+  "ame\020\225\024\022.\n)k_EMsgClientToGCLookupAccountN"
+  "ameResponse\020\226\024\022\'\n\"k_EMsgClientToGCCreate"
+  "StaticRecipe\020\230\024\022/\n*k_EMsgClientToGCCreat"
+  "eStaticRecipeResponse\020\231\024\022-\n(k_EMsgGCToGC"
+  "StoreProcessCDKeyTransaction\020\232\024\0225\n0k_EMs"
+  "gGCToGCStoreProcessCDKeyTransactionRespo"
+  "nse\020\233\024\022\'\n\"k_EMsgGCToGCStoreProcessSettle"
+  "ment\020\234\024\022/\n*k_EMsgGCToGCStoreProcessSettl"
+  "ementResponse\020\235\024\022\036\n\031k_EMsgGCToGCConsoleO"
+  "utput\020\236\024\022\035\n\030k_EMsgGCToClientItemAges\020\237\024\022"
+  " \n\033k_EMsgGCToGCInternalTestMsg\020\240\024\022,\n\'k_E"
+  "MsgGCToGCClientServerVersionsUpdated\020\241\024\022"
+  "$\n\037k_EMsgGCUseMultipleItemsRequest\020\242\024\022\'\n"
+  "\"k_EMsgGCGetAccountSubscriptionItem\020\243\024\022/"
+  "\n*k_EMsgGCGetAccountSubscriptionItemResp"
+  "onse\020\244\024\022(\n#k_EMsgGCToGCBroadcastMessageF"
+  "romSub\020\246\024\022(\n#k_EMsgGCToClientCurrencyPri"
+  "cePoints\020\247\024\022$\n\037k_EMsgGCToGCAddSubscripti"
+  "onTime\020\250\024\022)\n$k_EMsgGCToGCFlushSteamInven"
+  "toryCache\020\251\024\022(\n#k_EMsgGCRequestCrateEsca"
+  "lationLevel\020\252\024\0220\n+k_EMsgGCRequestCrateEs"
+  "calationLevelResponse\020\253\024\022(\n#k_EMsgGCToGC"
+  "UpdateSubscriptionItems\020\254\024\022\031\n\024k_EMsgGCTo"
+  "GCSelfPing\020\255\024\022&\n!k_EMsgGCToGCGetInfuxInt"
+  "ervalStats\020\256\024\022.\n)k_EMsgGCToGCGetInfuxInt"
+  "ervalStatsResponse\020\257\024\022\"\n\035k_EMsgGCToGCPur"
+  "chaseSucceeded\020\260\024\0223\n.k_EMsgClientToGCGet"
+  "LimitedItemPurchaseQuantity\020\261\024\022;\n6k_EMsg"
+  "ClientToGCGetLimitedItemPurchaseQuantity"
+  "Response\020\262\024\022 \n\033k_EMsgGCToGCBetaDeleteIte"
+  "ms\020\263\024\022+\n&k_EMsgClientToGCGetInFlightItem"
+  "Charges\020\264\024\0223\n.k_EMsgClientToGCGetInFligh"
+  "tItemChargesResponse\020\265\024\022+\n&k_EMsgGCToCli"
+  "entInFlightChargesUpdated\020\266\024\022,\n\'k_EMsgCl"
+  "ientToGCPurchaseChargeCostItems\020\267\024\0224\n/k_"
+  "EMsgClientToGCPurchaseChargeCostItemsRes"
+  "ponse\020\270\024\0222\n-k_EMsgClientToGCCancelUnfina"
+  "lizedTransactions\020\271\024\022:\n5k_EMsgClientToGC"
+  "CancelUnfinalizedTransactionsResponse\020\272\024"
+  "\022)\n$k_EMsgClientToGCRecycleMultipleItems"
+  "\020\273\024\0221\n,k_EMsgClientToGCRecycleMultipleIt"
+  "emsResponse\020\274\024*\271\n\n\033EGCMsgInitiateTradeRe"
+  "sponse\022*\n&k_EGCMsgInitiateTradeResponse_"
+  "Accepted\020\000\022*\n&k_EGCMsgInitiateTradeRespo"
+  "nse_Declined\020\001\0226\n2k_EGCMsgInitiateTradeR"
+  "esponse_VAC_Banned_Initiator\020\002\0223\n/k_EGCM"
+  "sgInitiateTradeResponse_VAC_Banned_Targe"
+  "t\020\003\0228\n4k_EGCMsgInitiateTradeResponse_Tar"
+  "get_Already_Trading\020\004\022*\n&k_EGCMsgInitiat"
+  "eTradeResponse_Disabled\020\005\022-\n)k_EGCMsgIni"
+  "tiateTradeResponse_NotLoggedIn\020\006\022(\n$k_EG"
+  "CMsgInitiateTradeResponse_Cancel\020\007\022)\n%k_"
+  "EGCMsgInitiateTradeResponse_TooSoon\020\010\0220\n"
+  ",k_EGCMsgInitiateTradeResponse_TooSoonPe"
+  "nalty\020\t\0228\n4k_EGCMsgInitiateTradeResponse"
+  "_Trade_Banned_Initiator\020\n\0225\n1k_EGCMsgIni"
+  "tiateTradeResponse_Trade_Banned_Target\020\013"
+  "\022C\n\?k_EGCMsgInitiateTradeResponse_Free_A"
+  "ccount_Initiator_DEPRECATED\020\014\022:\n6k_EGCMs"
+  "gInitiateTradeResponse_Shared_Account_In"
+  "itiator\020\r\0225\n1k_EGCMsgInitiateTradeRespon"
+  "se_Service_Unavailable\020\016\0220\n,k_EGCMsgInit"
+  "iateTradeResponse_Target_Blocked\020\017\0223\n/k_"
+  "EGCMsgInitiateTradeResponse_NeedVerified"
+  "Email\020\020\0220\n,k_EGCMsgInitiateTradeResponse"
+  "_NeedSteamGuard\020\021\0224\n0k_EGCMsgInitiateTra"
+  "deResponse_SteamGuardDuration\020\022\0221\n-k_EGC"
+  "MsgInitiateTradeResponse_TheyCannotTrade"
+  "\020\023\0227\n3k_EGCMsgInitiateTradeResponse_Rece"
+  "nt_Password_Reset\020\024\0222\n.k_EGCMsgInitiateT"
+  "radeResponse_Using_New_Device\020\025\0225\n1k_EGC"
+  "MsgInitiateTradeResponse_Sent_Invalid_Co"
+  "okie\020\026\0221\n-k_EGCMsgInitiateTradeResponse_"
+  "TooRecentFriend\020\027\0227\n3k_EGCMsgInitiateTra"
+  "deResponse_WalledFundsNotTrusted\020\030"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_econ_5fgcmessages_2eproto_deps[4] = {
   &::descriptor_table_base_5fgcmessages_2eproto,
@@ -4769,9 +4832,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_econ_5fgcmessages_2
 };
 static ::_pbi::once_flag descriptor_table_econ_5fgcmessages_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_econ_5fgcmessages_2eproto = {
-    false, false, 24984, descriptor_table_protodef_econ_5fgcmessages_2eproto,
+    false, false, 25234, descriptor_table_protodef_econ_5fgcmessages_2eproto,
     "econ_gcmessages.proto",
-    &descriptor_table_econ_5fgcmessages_2eproto_once, descriptor_table_econ_5fgcmessages_2eproto_deps, 4, 143,
+    &descriptor_table_econ_5fgcmessages_2eproto_once, descriptor_table_econ_5fgcmessages_2eproto_deps, 4, 145,
     schemas, file_default_instances, TableStruct_econ_5fgcmessages_2eproto::offsets,
     file_level_metadata_econ_5fgcmessages_2eproto, file_level_enum_descriptors_econ_5fgcmessages_2eproto,
     file_level_service_descriptors_econ_5fgcmessages_2eproto,
@@ -5226,6 +5289,7 @@ bool EGCItemMsg_IsValid(int value) {
     case 1027:
     case 1037:
     case 1038:
+    case 1040:
     case 1041:
     case 1058:
     case 1059:
@@ -14643,6 +14707,523 @@ void CMsgUseMultipleItems::InternalSwap(CMsgUseMultipleItems* other) {
 
 // ===================================================================
 
+class CMsgGCUseItemResponse::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CMsgGCUseItemResponse>()._impl_._has_bits_);
+  static void set_has_response(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_defindex(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+CMsgGCUseItemResponse::CMsgGCUseItemResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CMsgGCUseItemResponse)
+}
+CMsgGCUseItemResponse::CMsgGCUseItemResponse(const CMsgGCUseItemResponse& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CMsgGCUseItemResponse* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.response_){}
+    , decltype(_impl_.defindex_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.response_, &from._impl_.response_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.defindex_) -
+    reinterpret_cast<char*>(&_impl_.response_)) + sizeof(_impl_.defindex_));
+  // @@protoc_insertion_point(copy_constructor:CMsgGCUseItemResponse)
+}
+
+inline void CMsgGCUseItemResponse::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.response_){0}
+    , decltype(_impl_.defindex_){0u}
+  };
+}
+
+CMsgGCUseItemResponse::~CMsgGCUseItemResponse() {
+  // @@protoc_insertion_point(destructor:CMsgGCUseItemResponse)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CMsgGCUseItemResponse::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void CMsgGCUseItemResponse::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CMsgGCUseItemResponse::Clear() {
+// @@protoc_insertion_point(message_clear_start:CMsgGCUseItemResponse)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    ::memset(&_impl_.response_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.defindex_) -
+        reinterpret_cast<char*>(&_impl_.response_)) + sizeof(_impl_.defindex_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CMsgGCUseItemResponse::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional .EGCMsgUseItemResponse response = 1 [default = k_EGCMsgUseItemResponse_ItemUsed];
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          if (PROTOBUF_PREDICT_TRUE(::EGCMsgUseItemResponse_IsValid(val))) {
+            _internal_set_response(static_cast<::EGCMsgUseItemResponse>(val));
+          } else {
+            ::PROTOBUF_NAMESPACE_ID::internal::WriteVarint(1, val, mutable_unknown_fields());
+          }
+        } else
+          goto handle_unusual;
+        continue;
+      // optional uint32 defindex = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _Internal::set_has_defindex(&has_bits);
+          _impl_.defindex_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CMsgGCUseItemResponse::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CMsgGCUseItemResponse)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional .EGCMsgUseItemResponse response = 1 [default = k_EGCMsgUseItemResponse_ItemUsed];
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      1, this->_internal_response(), target);
+  }
+
+  // optional uint32 defindex = 2;
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_defindex(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CMsgGCUseItemResponse)
+  return target;
+}
+
+size_t CMsgGCUseItemResponse::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CMsgGCUseItemResponse)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional .EGCMsgUseItemResponse response = 1 [default = k_EGCMsgUseItemResponse_ItemUsed];
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::_pbi::WireFormatLite::EnumSize(this->_internal_response());
+    }
+
+    // optional uint32 defindex = 2;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_defindex());
+    }
+
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CMsgGCUseItemResponse::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CMsgGCUseItemResponse::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCUseItemResponse::GetClassData() const { return &_class_data_; }
+
+
+void CMsgGCUseItemResponse::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CMsgGCUseItemResponse*>(&to_msg);
+  auto& from = static_cast<const CMsgGCUseItemResponse&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CMsgGCUseItemResponse)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_impl_.response_ = from._impl_.response_;
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.defindex_ = from._impl_.defindex_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CMsgGCUseItemResponse::CopyFrom(const CMsgGCUseItemResponse& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CMsgGCUseItemResponse)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CMsgGCUseItemResponse::IsInitialized() const {
+  return true;
+}
+
+void CMsgGCUseItemResponse::InternalSwap(CMsgGCUseItemResponse* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CMsgGCUseItemResponse, _impl_.defindex_)
+      + sizeof(CMsgGCUseItemResponse::_impl_.defindex_)
+      - PROTOBUF_FIELD_OFFSET(CMsgGCUseItemResponse, _impl_.response_)>(
+          reinterpret_cast<char*>(&_impl_.response_),
+          reinterpret_cast<char*>(&other->_impl_.response_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCUseItemResponse::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
+      file_level_metadata_econ_5fgcmessages_2eproto[37]);
+}
+
+// ===================================================================
+
+class CMsgGCGiftedItems::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CMsgGCGiftedItems>()._impl_._has_bits_);
+  static void set_has_gifter_account_id(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_was_random_person(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+CMsgGCGiftedItems::CMsgGCGiftedItems(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CMsgGCGiftedItems)
+}
+CMsgGCGiftedItems::CMsgGCGiftedItems(const CMsgGCGiftedItems& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CMsgGCGiftedItems* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.recipient_account_ids_){from._impl_.recipient_account_ids_}
+    , decltype(_impl_.gifter_account_id_){}
+    , decltype(_impl_.was_random_person_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.gifter_account_id_, &from._impl_.gifter_account_id_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.was_random_person_) -
+    reinterpret_cast<char*>(&_impl_.gifter_account_id_)) + sizeof(_impl_.was_random_person_));
+  // @@protoc_insertion_point(copy_constructor:CMsgGCGiftedItems)
+}
+
+inline void CMsgGCGiftedItems::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.recipient_account_ids_){arena}
+    , decltype(_impl_.gifter_account_id_){0u}
+    , decltype(_impl_.was_random_person_){false}
+  };
+}
+
+CMsgGCGiftedItems::~CMsgGCGiftedItems() {
+  // @@protoc_insertion_point(destructor:CMsgGCGiftedItems)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CMsgGCGiftedItems::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.recipient_account_ids_.~RepeatedField();
+}
+
+void CMsgGCGiftedItems::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CMsgGCGiftedItems::Clear() {
+// @@protoc_insertion_point(message_clear_start:CMsgGCGiftedItems)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.recipient_account_ids_.Clear();
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    ::memset(&_impl_.gifter_account_id_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.was_random_person_) -
+        reinterpret_cast<char*>(&_impl_.gifter_account_id_)) + sizeof(_impl_.was_random_person_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CMsgGCGiftedItems::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional uint32 gifter_account_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _Internal::set_has_gifter_account_id(&has_bits);
+          _impl_.gifter_account_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional bool was_random_person = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _Internal::set_has_was_random_person(&has_bits);
+          _impl_.was_random_person_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated uint32 recipient_account_ids = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            _internal_add_recipient_account_ids(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr));
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<24>(ptr));
+        } else if (static_cast<uint8_t>(tag) == 26) {
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedUInt32Parser(_internal_mutable_recipient_account_ids(), ptr, ctx);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CMsgGCGiftedItems::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CMsgGCGiftedItems)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional uint32 gifter_account_id = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(1, this->_internal_gifter_account_id(), target);
+  }
+
+  // optional bool was_random_person = 2;
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(2, this->_internal_was_random_person(), target);
+  }
+
+  // repeated uint32 recipient_account_ids = 3;
+  for (int i = 0, n = this->_internal_recipient_account_ids_size(); i < n; i++) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(3, this->_internal_recipient_account_ids(i), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CMsgGCGiftedItems)
+  return target;
+}
+
+size_t CMsgGCGiftedItems::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CMsgGCGiftedItems)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated uint32 recipient_account_ids = 3;
+  {
+    size_t data_size = ::_pbi::WireFormatLite::
+      UInt32Size(this->_impl_.recipient_account_ids_);
+    total_size += 1 *
+                  ::_pbi::FromIntSize(this->_internal_recipient_account_ids_size());
+    total_size += data_size;
+  }
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional uint32 gifter_account_id = 1;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_gifter_account_id());
+    }
+
+    // optional bool was_random_person = 2;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 + 1;
+    }
+
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CMsgGCGiftedItems::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CMsgGCGiftedItems::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCGiftedItems::GetClassData() const { return &_class_data_; }
+
+
+void CMsgGCGiftedItems::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CMsgGCGiftedItems*>(&to_msg);
+  auto& from = static_cast<const CMsgGCGiftedItems&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CMsgGCGiftedItems)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.recipient_account_ids_.MergeFrom(from._impl_.recipient_account_ids_);
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_impl_.gifter_account_id_ = from._impl_.gifter_account_id_;
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.was_random_person_ = from._impl_.was_random_person_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CMsgGCGiftedItems::CopyFrom(const CMsgGCGiftedItems& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CMsgGCGiftedItems)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CMsgGCGiftedItems::IsInitialized() const {
+  return true;
+}
+
+void CMsgGCGiftedItems::InternalSwap(CMsgGCGiftedItems* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.recipient_account_ids_.InternalSwap(&other->_impl_.recipient_account_ids_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CMsgGCGiftedItems, _impl_.was_random_person_)
+      + sizeof(CMsgGCGiftedItems::_impl_.was_random_person_)
+      - PROTOBUF_FIELD_OFFSET(CMsgGCGiftedItems, _impl_.gifter_account_id_)>(
+          reinterpret_cast<char*>(&_impl_.gifter_account_id_),
+          reinterpret_cast<char*>(&other->_impl_.gifter_account_id_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCGiftedItems::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
+      file_level_metadata_econ_5fgcmessages_2eproto[38]);
+}
+
+// ===================================================================
+
 class CGCStoreRechargeRedirect_LineItem::_Internal {
  public:
   using HasBits = decltype(std::declval<CGCStoreRechargeRedirect_LineItem>()._impl_._has_bits_);
@@ -14875,7 +15456,7 @@ void CGCStoreRechargeRedirect_LineItem::InternalSwap(CGCStoreRechargeRedirect_Li
 ::PROTOBUF_NAMESPACE_ID::Metadata CGCStoreRechargeRedirect_LineItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[37]);
+      file_level_metadata_econ_5fgcmessages_2eproto[39]);
 }
 
 // ===================================================================
@@ -15196,7 +15777,7 @@ void CMsgGCEconSQLWorkItemEmbeddedRollbackData::InternalSwap(CMsgGCEconSQLWorkIt
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCEconSQLWorkItemEmbeddedRollbackData::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[38]);
+      file_level_metadata_econ_5fgcmessages_2eproto[40]);
 }
 
 // ===================================================================
@@ -15607,7 +16188,7 @@ void CMsgCraftStatue::InternalSwap(CMsgCraftStatue* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgCraftStatue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[39]);
+      file_level_metadata_econ_5fgcmessages_2eproto[41]);
 }
 
 // ===================================================================
@@ -15827,7 +16408,7 @@ void CMsgRedeemCode::InternalSwap(CMsgRedeemCode* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgRedeemCode::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[40]);
+      file_level_metadata_econ_5fgcmessages_2eproto[42]);
 }
 
 // ===================================================================
@@ -16064,7 +16645,7 @@ void CMsgRedeemCodeResponse::InternalSwap(CMsgRedeemCodeResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgRedeemCodeResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[41]);
+      file_level_metadata_econ_5fgcmessages_2eproto[43]);
 }
 
 // ===================================================================
@@ -16462,7 +17043,7 @@ void CMsgDevNewItemRequest::InternalSwap(CMsgDevNewItemRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgDevNewItemRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[42]);
+      file_level_metadata_econ_5fgcmessages_2eproto[44]);
 }
 
 // ===================================================================
@@ -16659,7 +17240,7 @@ void CMsgDevNewItemRequestResponse::InternalSwap(CMsgDevNewItemRequestResponse* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgDevNewItemRequestResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[43]);
+      file_level_metadata_econ_5fgcmessages_2eproto[45]);
 }
 
 // ===================================================================
@@ -16850,7 +17431,7 @@ void CMsgDevUnlockAllItemStyles::InternalSwap(CMsgDevUnlockAllItemStyles* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgDevUnlockAllItemStyles::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[44]);
+      file_level_metadata_econ_5fgcmessages_2eproto[46]);
 }
 
 // ===================================================================
@@ -17041,7 +17622,7 @@ void CMsgDevUnlockAllItemStylesResponse::InternalSwap(CMsgDevUnlockAllItemStyles
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgDevUnlockAllItemStylesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[45]);
+      file_level_metadata_econ_5fgcmessages_2eproto[47]);
 }
 
 // ===================================================================
@@ -17232,7 +17813,7 @@ void CMsgGCGetAccountSubscriptionItem::InternalSwap(CMsgGCGetAccountSubscription
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCGetAccountSubscriptionItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[46]);
+      file_level_metadata_econ_5fgcmessages_2eproto[48]);
 }
 
 // ===================================================================
@@ -17423,7 +18004,7 @@ void CMsgGCGetAccountSubscriptionItemResponse::InternalSwap(CMsgGCGetAccountSubs
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCGetAccountSubscriptionItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[47]);
+      file_level_metadata_econ_5fgcmessages_2eproto[49]);
 }
 
 // ===================================================================
@@ -17797,7 +18378,7 @@ void CMsgGCAddGiftItem::InternalSwap(CMsgGCAddGiftItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCAddGiftItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[48]);
+      file_level_metadata_econ_5fgcmessages_2eproto[50]);
 }
 
 // ===================================================================
@@ -18093,7 +18674,7 @@ void CMsgClientToGCWrapAndDeliverGift::InternalSwap(CMsgClientToGCWrapAndDeliver
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCWrapAndDeliverGift::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[49]);
+      file_level_metadata_econ_5fgcmessages_2eproto[51]);
 }
 
 // ===================================================================
@@ -18330,7 +18911,7 @@ void CMsgSQLGCToGCRevokeUntrustedGift::InternalSwap(CMsgSQLGCToGCRevokeUntrusted
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSQLGCToGCRevokeUntrustedGift::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[50]);
+      file_level_metadata_econ_5fgcmessages_2eproto[52]);
 }
 
 // ===================================================================
@@ -18719,7 +19300,7 @@ void CMsgClientToGCWrapAndDeliverGiftResponse::InternalSwap(CMsgClientToGCWrapAn
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCWrapAndDeliverGiftResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[51]);
+      file_level_metadata_econ_5fgcmessages_2eproto[53]);
 }
 
 // ===================================================================
@@ -18910,7 +19491,7 @@ void CMsgClientToGCUnwrapGift::InternalSwap(CMsgClientToGCUnwrapGift* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnwrapGift::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[52]);
+      file_level_metadata_econ_5fgcmessages_2eproto[54]);
 }
 
 // ===================================================================
@@ -18950,7 +19531,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgClientToGCGetGiftPermissio
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCGetGiftPermissions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[53]);
+      file_level_metadata_econ_5fgcmessages_2eproto[55]);
 }
 
 // ===================================================================
@@ -19193,7 +19774,7 @@ void CMsgClientToGCGetGiftPermissionsResponse_FriendPermission::InternalSwap(CMs
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCGetGiftPermissionsResponse_FriendPermission::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[54]);
+      file_level_metadata_econ_5fgcmessages_2eproto[56]);
 }
 
 // ===================================================================
@@ -19554,7 +20135,7 @@ void CMsgClientToGCGetGiftPermissionsResponse::InternalSwap(CMsgClientToGCGetGif
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCGetGiftPermissionsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[55]);
+      file_level_metadata_econ_5fgcmessages_2eproto[57]);
 }
 
 // ===================================================================
@@ -19745,7 +20326,7 @@ void CMsgClientToGCUnpackBundle::InternalSwap(CMsgClientToGCUnpackBundle* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnpackBundle::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[56]);
+      file_level_metadata_econ_5fgcmessages_2eproto[58]);
 }
 
 // ===================================================================
@@ -20016,7 +20597,7 @@ void CMsgClientToGCUnpackBundleResponse::InternalSwap(CMsgClientToGCUnpackBundle
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnpackBundleResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[57]);
+      file_level_metadata_econ_5fgcmessages_2eproto[59]);
 }
 
 // ===================================================================
@@ -20244,7 +20825,7 @@ void CMsgClientToGCPackBundle::InternalSwap(CMsgClientToGCPackBundle* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCPackBundle::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[58]);
+      file_level_metadata_econ_5fgcmessages_2eproto[60]);
 }
 
 // ===================================================================
@@ -20487,7 +21068,7 @@ void CMsgClientToGCPackBundleResponse::InternalSwap(CMsgClientToGCPackBundleResp
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCPackBundleResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[59]);
+      file_level_metadata_econ_5fgcmessages_2eproto[61]);
 }
 
 // ===================================================================
@@ -20715,7 +21296,7 @@ void CMsgGCToClientStoreTransactionCompleted::InternalSwap(CMsgGCToClientStoreTr
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientStoreTransactionCompleted::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[60]);
+      file_level_metadata_econ_5fgcmessages_2eproto[62]);
 }
 
 // ===================================================================
@@ -20900,7 +21481,7 @@ void CMsgClientToGCEquipItems::InternalSwap(CMsgClientToGCEquipItems* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCEquipItems::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[61]);
+      file_level_metadata_econ_5fgcmessages_2eproto[63]);
 }
 
 // ===================================================================
@@ -21091,7 +21672,7 @@ void CMsgClientToGCEquipItemsResponse::InternalSwap(CMsgClientToGCEquipItemsResp
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCEquipItemsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[62]);
+      file_level_metadata_econ_5fgcmessages_2eproto[64]);
 }
 
 // ===================================================================
@@ -21323,7 +21904,7 @@ void CMsgClientToGCSetItemStyle::InternalSwap(CMsgClientToGCSetItemStyle* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCSetItemStyle::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[63]);
+      file_level_metadata_econ_5fgcmessages_2eproto[65]);
 }
 
 // ===================================================================
@@ -21520,7 +22101,7 @@ void CMsgClientToGCSetItemStyleResponse::InternalSwap(CMsgClientToGCSetItemStyle
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCSetItemStyleResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[64]);
+      file_level_metadata_econ_5fgcmessages_2eproto[66]);
 }
 
 // ===================================================================
@@ -21789,7 +22370,7 @@ void CMsgClientToGCUnlockItemStyle::InternalSwap(CMsgClientToGCUnlockItemStyle* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnlockItemStyle::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[65]);
+      file_level_metadata_econ_5fgcmessages_2eproto[67]);
 }
 
 // ===================================================================
@@ -22092,7 +22673,7 @@ void CMsgClientToGCUnlockItemStyleResponse::InternalSwap(CMsgClientToGCUnlockIte
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnlockItemStyleResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[66]);
+      file_level_metadata_econ_5fgcmessages_2eproto[68]);
 }
 
 // ===================================================================
@@ -22394,7 +22975,7 @@ void CMsgClientToGCSetItemInventoryCategory::InternalSwap(CMsgClientToGCSetItemI
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCSetItemInventoryCategory::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[67]);
+      file_level_metadata_econ_5fgcmessages_2eproto[69]);
 }
 
 // ===================================================================
@@ -22631,7 +23212,7 @@ void CMsgClientToGCUnlockCrate::InternalSwap(CMsgClientToGCUnlockCrate* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnlockCrate::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[68]);
+      file_level_metadata_econ_5fgcmessages_2eproto[70]);
 }
 
 // ===================================================================
@@ -22868,7 +23449,7 @@ void CMsgClientToGCUnlockCrateResponse_Item::InternalSwap(CMsgClientToGCUnlockCr
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnlockCrateResponse_Item::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[69]);
+      file_level_metadata_econ_5fgcmessages_2eproto[71]);
 }
 
 // ===================================================================
@@ -23099,7 +23680,7 @@ void CMsgClientToGCUnlockCrateResponse::InternalSwap(CMsgClientToGCUnlockCrateRe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCUnlockCrateResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[70]);
+      file_level_metadata_econ_5fgcmessages_2eproto[72]);
 }
 
 // ===================================================================
@@ -23290,7 +23871,7 @@ void CMsgClientToGCRemoveItemAttribute::InternalSwap(CMsgClientToGCRemoveItemAtt
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCRemoveItemAttribute::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[71]);
+      file_level_metadata_econ_5fgcmessages_2eproto[73]);
 }
 
 // ===================================================================
@@ -23533,7 +24114,7 @@ void CMsgClientToGCRemoveItemAttributeResponse::InternalSwap(CMsgClientToGCRemov
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCRemoveItemAttributeResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[72]);
+      file_level_metadata_econ_5fgcmessages_2eproto[74]);
 }
 
 // ===================================================================
@@ -23829,7 +24410,7 @@ void CMsgClientToGCNameItem::InternalSwap(CMsgClientToGCNameItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCNameItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[73]);
+      file_level_metadata_econ_5fgcmessages_2eproto[75]);
 }
 
 // ===================================================================
@@ -24072,7 +24653,7 @@ void CMsgClientToGCNameItemResponse::InternalSwap(CMsgClientToGCNameItemResponse
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCNameItemResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[74]);
+      file_level_metadata_econ_5fgcmessages_2eproto[76]);
 }
 
 // ===================================================================
@@ -24309,7 +24890,7 @@ void CMsgGCSetItemPosition::InternalSwap(CMsgGCSetItemPosition* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCSetItemPosition::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[75]);
+      file_level_metadata_econ_5fgcmessages_2eproto[77]);
 }
 
 // ===================================================================
@@ -24842,7 +25423,7 @@ void CAttribute_ItemDynamicRecipeComponent::InternalSwap(CAttribute_ItemDynamicR
 ::PROTOBUF_NAMESPACE_ID::Metadata CAttribute_ItemDynamicRecipeComponent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[76]);
+      file_level_metadata_econ_5fgcmessages_2eproto[78]);
 }
 
 // ===================================================================
@@ -25281,7 +25862,7 @@ void CProtoItemSocket::InternalSwap(CProtoItemSocket* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[77]);
+      file_level_metadata_econ_5fgcmessages_2eproto[79]);
 }
 
 // ===================================================================
@@ -25487,7 +26068,7 @@ void CProtoItemSocket_Empty::InternalSwap(CProtoItemSocket_Empty* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_Empty::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[78]);
+      file_level_metadata_econ_5fgcmessages_2eproto[80]);
 }
 
 // ===================================================================
@@ -25734,7 +26315,7 @@ void CProtoItemSocket_Effect::InternalSwap(CProtoItemSocket_Effect* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_Effect::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[79]);
+      file_level_metadata_econ_5fgcmessages_2eproto[81]);
 }
 
 // ===================================================================
@@ -26043,7 +26624,7 @@ void CProtoItemSocket_Color::InternalSwap(CProtoItemSocket_Color* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_Color::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[80]);
+      file_level_metadata_econ_5fgcmessages_2eproto[82]);
 }
 
 // ===================================================================
@@ -26324,7 +26905,7 @@ void CProtoItemSocket_Strange::InternalSwap(CProtoItemSocket_Strange* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_Strange::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[81]);
+      file_level_metadata_econ_5fgcmessages_2eproto[83]);
 }
 
 // ===================================================================
@@ -26633,7 +27214,7 @@ void CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY::InternalSwap(CProtoI
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[82]);
+      file_level_metadata_econ_5fgcmessages_2eproto[84]);
 }
 
 // ===================================================================
@@ -26970,7 +27551,7 @@ void CProtoItemSocket_Spectator::InternalSwap(CProtoItemSocket_Spectator* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_Spectator::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[83]);
+      file_level_metadata_econ_5fgcmessages_2eproto[85]);
 }
 
 // ===================================================================
@@ -27217,7 +27798,7 @@ void CProtoItemSocket_AssetModifier::InternalSwap(CProtoItemSocket_AssetModifier
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_AssetModifier::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[84]);
+      file_level_metadata_econ_5fgcmessages_2eproto[86]);
 }
 
 // ===================================================================
@@ -27526,7 +28107,7 @@ void CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY::InternalSwap(C
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[85]);
+      file_level_metadata_econ_5fgcmessages_2eproto[87]);
 }
 
 // ===================================================================
@@ -27868,7 +28449,7 @@ void CProtoItemSocket_Autograph::InternalSwap(CProtoItemSocket_Autograph* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_Autograph::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[86]);
+      file_level_metadata_econ_5fgcmessages_2eproto[88]);
 }
 
 // ===================================================================
@@ -28074,7 +28655,7 @@ void CProtoItemSocket_StaticVisuals::InternalSwap(CProtoItemSocket_StaticVisuals
 ::PROTOBUF_NAMESPACE_ID::Metadata CProtoItemSocket_StaticVisuals::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[87]);
+      file_level_metadata_econ_5fgcmessages_2eproto[89]);
 }
 
 // ===================================================================
@@ -28294,7 +28875,7 @@ void CAttribute_String::InternalSwap(CAttribute_String* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CAttribute_String::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[88]);
+      file_level_metadata_econ_5fgcmessages_2eproto[90]);
 }
 
 // ===================================================================
@@ -28587,7 +29168,7 @@ void CWorkshop_GetItemDailyRevenue_Request::InternalSwap(CWorkshop_GetItemDailyR
 ::PROTOBUF_NAMESPACE_ID::Metadata CWorkshop_GetItemDailyRevenue_Request::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[89]);
+      file_level_metadata_econ_5fgcmessages_2eproto[91]);
 }
 
 // ===================================================================
@@ -28911,7 +29492,7 @@ void CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue::InternalSwap(CW
 ::PROTOBUF_NAMESPACE_ID::Metadata CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[90]);
+      file_level_metadata_econ_5fgcmessages_2eproto[92]);
 }
 
 // ===================================================================
@@ -29096,7 +29677,7 @@ void CWorkshop_GetItemDailyRevenue_Response::InternalSwap(CWorkshop_GetItemDaily
 ::PROTOBUF_NAMESPACE_ID::Metadata CWorkshop_GetItemDailyRevenue_Response::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[91]);
+      file_level_metadata_econ_5fgcmessages_2eproto[93]);
 }
 
 // ===================================================================
@@ -29361,7 +29942,7 @@ void CWorkshop_GetPackageDailyRevenue_Request::InternalSwap(CWorkshop_GetPackage
 ::PROTOBUF_NAMESPACE_ID::Metadata CWorkshop_GetPackageDailyRevenue_Request::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[92]);
+      file_level_metadata_econ_5fgcmessages_2eproto[94]);
 }
 
 // ===================================================================
@@ -29685,7 +30266,7 @@ void CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue::InternalSwap
 ::PROTOBUF_NAMESPACE_ID::Metadata CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[93]);
+      file_level_metadata_econ_5fgcmessages_2eproto[95]);
 }
 
 // ===================================================================
@@ -29870,7 +30451,7 @@ void CWorkshop_GetPackageDailyRevenue_Response::InternalSwap(CWorkshop_GetPackag
 ::PROTOBUF_NAMESPACE_ID::Metadata CWorkshop_GetPackageDailyRevenue_Response::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[94]);
+      file_level_metadata_econ_5fgcmessages_2eproto[96]);
 }
 
 // ===================================================================
@@ -30107,7 +30688,7 @@ void CMsgSQLGCToGCGrantBackpackSlots::InternalSwap(CMsgSQLGCToGCGrantBackpackSlo
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSQLGCToGCGrantBackpackSlots::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[95]);
+      file_level_metadata_econ_5fgcmessages_2eproto[97]);
 }
 
 // ===================================================================
@@ -30298,7 +30879,7 @@ void CMsgClientToGCLookupAccountName::InternalSwap(CMsgClientToGCLookupAccountNa
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCLookupAccountName::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[96]);
+      file_level_metadata_econ_5fgcmessages_2eproto[98]);
 }
 
 // ===================================================================
@@ -30555,7 +31136,7 @@ void CMsgClientToGCLookupAccountNameResponse::InternalSwap(CMsgClientToGCLookupA
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCLookupAccountNameResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[97]);
+      file_level_metadata_econ_5fgcmessages_2eproto[99]);
 }
 
 // ===================================================================
@@ -30792,7 +31373,7 @@ void CMsgClientToGCCreateStaticRecipe_Item::InternalSwap(CMsgClientToGCCreateSta
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCreateStaticRecipe_Item::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[98]);
+      file_level_metadata_econ_5fgcmessages_2eproto[100]);
 }
 
 // ===================================================================
@@ -31017,7 +31598,7 @@ void CMsgClientToGCCreateStaticRecipe::InternalSwap(CMsgClientToGCCreateStaticRe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCreateStaticRecipe::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[99]);
+      file_level_metadata_econ_5fgcmessages_2eproto[101]);
 }
 
 // ===================================================================
@@ -31282,7 +31863,7 @@ void CMsgClientToGCCreateStaticRecipeResponse_OutputItem::InternalSwap(CMsgClien
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCreateStaticRecipeResponse_OutputItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[100]);
+      file_level_metadata_econ_5fgcmessages_2eproto[102]);
 }
 
 // ===================================================================
@@ -31525,7 +32106,7 @@ void CMsgClientToGCCreateStaticRecipeResponse_InputError::InternalSwap(CMsgClien
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCreateStaticRecipeResponse_InputError::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[101]);
+      file_level_metadata_econ_5fgcmessages_2eproto[103]);
 }
 
 // ===================================================================
@@ -31762,7 +32343,7 @@ void CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput::InternalSwap(CMs
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[102]);
+      file_level_metadata_econ_5fgcmessages_2eproto[104]);
 }
 
 // ===================================================================
@@ -32061,7 +32642,7 @@ void CMsgClientToGCCreateStaticRecipeResponse::InternalSwap(CMsgClientToGCCreate
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCreateStaticRecipeResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[103]);
+      file_level_metadata_econ_5fgcmessages_2eproto[105]);
 }
 
 // ===================================================================
@@ -32526,7 +33107,7 @@ void CMsgProcessTransactionOrder_Item::InternalSwap(CMsgProcessTransactionOrder_
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgProcessTransactionOrder_Item::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[104]);
+      file_level_metadata_econ_5fgcmessages_2eproto[106]);
 }
 
 // ===================================================================
@@ -32937,7 +33518,7 @@ void CMsgProcessTransactionOrder::InternalSwap(CMsgProcessTransactionOrder* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgProcessTransactionOrder::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[105]);
+      file_level_metadata_econ_5fgcmessages_2eproto[107]);
 }
 
 // ===================================================================
@@ -33218,7 +33799,7 @@ void CMsgGCToGCStoreProcessCDKeyTransaction::InternalSwap(CMsgGCToGCStoreProcess
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCStoreProcessCDKeyTransaction::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[106]);
+      file_level_metadata_econ_5fgcmessages_2eproto[108]);
 }
 
 // ===================================================================
@@ -33409,7 +33990,7 @@ void CMsgGCToGCStoreProcessCDKeyTransactionResponse::InternalSwap(CMsgGCToGCStor
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCStoreProcessCDKeyTransactionResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[107]);
+      file_level_metadata_econ_5fgcmessages_2eproto[109]);
 }
 
 // ===================================================================
@@ -33615,7 +34196,7 @@ void CMsgGCToGCStoreProcessSettlement::InternalSwap(CMsgGCToGCStoreProcessSettle
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCStoreProcessSettlement::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[108]);
+      file_level_metadata_econ_5fgcmessages_2eproto[110]);
 }
 
 // ===================================================================
@@ -33806,7 +34387,7 @@ void CMsgGCToGCStoreProcessSettlementResponse::InternalSwap(CMsgGCToGCStoreProce
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCStoreProcessSettlementResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[109]);
+      file_level_metadata_econ_5fgcmessages_2eproto[111]);
 }
 
 // ===================================================================
@@ -34213,7 +34794,7 @@ void CMsgGCToGCBroadcastConsoleCommand::InternalSwap(CMsgGCToGCBroadcastConsoleC
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCBroadcastConsoleCommand::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[110]);
+      file_level_metadata_econ_5fgcmessages_2eproto[112]);
 }
 
 // ===================================================================
@@ -34470,7 +35051,7 @@ void CMsgGCToGCConsoleOutput_OutputLine::InternalSwap(CMsgGCToGCConsoleOutput_Ou
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCConsoleOutput_OutputLine::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[111]);
+      file_level_metadata_econ_5fgcmessages_2eproto[113]);
 }
 
 // ===================================================================
@@ -34795,7 +35376,7 @@ void CMsgGCToGCConsoleOutput::InternalSwap(CMsgGCToGCConsoleOutput* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCConsoleOutput::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[112]);
+      file_level_metadata_econ_5fgcmessages_2eproto[114]);
 }
 
 // ===================================================================
@@ -35032,7 +35613,7 @@ void CMsgItemAges_MaxItemIDTimestamp::InternalSwap(CMsgItemAges_MaxItemIDTimesta
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgItemAges_MaxItemIDTimestamp::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[113]);
+      file_level_metadata_econ_5fgcmessages_2eproto[115]);
 }
 
 // ===================================================================
@@ -35217,7 +35798,7 @@ void CMsgItemAges::InternalSwap(CMsgItemAges* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgItemAges::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[114]);
+      file_level_metadata_econ_5fgcmessages_2eproto[116]);
 }
 
 // ===================================================================
@@ -35620,7 +36201,7 @@ void CMsgGCToGCInternalTestMsg::InternalSwap(CMsgGCToGCInternalTestMsg* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCInternalTestMsg::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[115]);
+      file_level_metadata_econ_5fgcmessages_2eproto[117]);
 }
 
 // ===================================================================
@@ -35941,7 +36522,7 @@ void CMsgGCToGCClientServerVersionsUpdated::InternalSwap(CMsgGCToGCClientServerV
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCClientServerVersionsUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[116]);
+      file_level_metadata_econ_5fgcmessages_2eproto[118]);
 }
 
 // ===================================================================
@@ -36266,7 +36847,7 @@ void CMsgGCToGCBroadcastMessageFromSub::InternalSwap(CMsgGCToGCBroadcastMessageF
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCBroadcastMessageFromSub::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[117]);
+      file_level_metadata_econ_5fgcmessages_2eproto[119]);
 }
 
 // ===================================================================
@@ -36499,7 +37080,7 @@ void CMsgGCToClientCurrencyPricePoints_Currency::InternalSwap(CMsgGCToClientCurr
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientCurrencyPricePoints_Currency::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[118]);
+      file_level_metadata_econ_5fgcmessages_2eproto[120]);
 }
 
 // ===================================================================
@@ -36726,7 +37307,7 @@ void CMsgGCToClientCurrencyPricePoints::InternalSwap(CMsgGCToClientCurrencyPrice
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientCurrencyPricePoints::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[119]);
+      file_level_metadata_econ_5fgcmessages_2eproto[121]);
 }
 
 // ===================================================================
@@ -36958,7 +37539,7 @@ void CMsgBannedWordList::InternalSwap(CMsgBannedWordList* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgBannedWordList::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[120]);
+      file_level_metadata_econ_5fgcmessages_2eproto[122]);
 }
 
 // ===================================================================
@@ -37195,7 +37776,7 @@ void CMsgGCToGCFlushSteamInventoryCache_Key::InternalSwap(CMsgGCToGCFlushSteamIn
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCFlushSteamInventoryCache_Key::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[121]);
+      file_level_metadata_econ_5fgcmessages_2eproto[123]);
 }
 
 // ===================================================================
@@ -37380,7 +37961,7 @@ void CMsgGCToGCFlushSteamInventoryCache::InternalSwap(CMsgGCToGCFlushSteamInvent
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCFlushSteamInventoryCache::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[122]);
+      file_level_metadata_econ_5fgcmessages_2eproto[124]);
 }
 
 // ===================================================================
@@ -37617,7 +38198,7 @@ void CMsgGCToGCUpdateSubscriptionItems::InternalSwap(CMsgGCToGCUpdateSubscriptio
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCUpdateSubscriptionItems::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[123]);
+      file_level_metadata_econ_5fgcmessages_2eproto[125]);
 }
 
 // ===================================================================
@@ -37808,7 +38389,7 @@ void CMsgGCToGCSelfPing::InternalSwap(CMsgGCToGCSelfPing* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCSelfPing::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[124]);
+      file_level_metadata_econ_5fgcmessages_2eproto[126]);
 }
 
 // ===================================================================
@@ -37848,7 +38429,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCToGCGetInfuxIntervalStat
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCGetInfuxIntervalStats::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[125]);
+      file_level_metadata_econ_5fgcmessages_2eproto[127]);
 }
 
 // ===================================================================
@@ -38198,7 +38779,7 @@ void CMsgGCToGCGetInfuxIntervalStatsResponse::InternalSwap(CMsgGCToGCGetInfuxInt
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCGetInfuxIntervalStatsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[126]);
+      file_level_metadata_econ_5fgcmessages_2eproto[128]);
 }
 
 // ===================================================================
@@ -38238,7 +38819,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCToGCPurchaseSucceeded::G
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCPurchaseSucceeded::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[127]);
+      file_level_metadata_econ_5fgcmessages_2eproto[129]);
 }
 
 // ===================================================================
@@ -38429,7 +39010,7 @@ void CMsgClientToGCGetLimitedItemPurchaseQuantity::InternalSwap(CMsgClientToGCGe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCGetLimitedItemPurchaseQuantity::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[128]);
+      file_level_metadata_econ_5fgcmessages_2eproto[130]);
 }
 
 // ===================================================================
@@ -38672,7 +39253,7 @@ void CMsgClientToGCGetLimitedItemPurchaseQuantityResponse::InternalSwap(CMsgClie
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCGetLimitedItemPurchaseQuantityResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[129]);
+      file_level_metadata_econ_5fgcmessages_2eproto[131]);
 }
 
 // ===================================================================
@@ -38863,7 +39444,7 @@ void CMsgClientToGCGetInFlightItemCharges::InternalSwap(CMsgClientToGCGetInFligh
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCGetInFlightItemCharges::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[130]);
+      file_level_metadata_econ_5fgcmessages_2eproto[132]);
 }
 
 // ===================================================================
@@ -39106,7 +39687,7 @@ void CMsgClientToGCGetInFlightItemChargesResponse::InternalSwap(CMsgClientToGCGe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCGetInFlightItemChargesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[131]);
+      file_level_metadata_econ_5fgcmessages_2eproto[133]);
 }
 
 // ===================================================================
@@ -39399,7 +39980,7 @@ void CMsgClientToGCPurchaseChargeCostItems_Item::InternalSwap(CMsgClientToGCPurc
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCPurchaseChargeCostItems_Item::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[132]);
+      file_level_metadata_econ_5fgcmessages_2eproto[134]);
 }
 
 // ===================================================================
@@ -39624,7 +40205,7 @@ void CMsgClientToGCPurchaseChargeCostItems::InternalSwap(CMsgClientToGCPurchaseC
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCPurchaseChargeCostItems::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[133]);
+      file_level_metadata_econ_5fgcmessages_2eproto[135]);
 }
 
 // ===================================================================
@@ -39858,7 +40439,7 @@ void CMsgClientToGCPurchaseChargeCostItemsResponse::InternalSwap(CMsgClientToGCP
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCPurchaseChargeCostItemsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[134]);
+      file_level_metadata_econ_5fgcmessages_2eproto[136]);
 }
 
 // ===================================================================
@@ -40095,7 +40676,7 @@ void CMsgGCToClientInFlightChargesUpdated_ItemCharges::InternalSwap(CMsgGCToClie
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientInFlightChargesUpdated_ItemCharges::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[135]);
+      file_level_metadata_econ_5fgcmessages_2eproto[137]);
 }
 
 // ===================================================================
@@ -40280,7 +40861,7 @@ void CMsgGCToClientInFlightChargesUpdated::InternalSwap(CMsgGCToClientInFlightCh
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientInFlightChargesUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[136]);
+      file_level_metadata_econ_5fgcmessages_2eproto[138]);
 }
 
 // ===================================================================
@@ -40471,7 +41052,7 @@ void CMsgClientToGCCancelUnfinalizedTransactions::InternalSwap(CMsgClientToGCCan
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCancelUnfinalizedTransactions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[137]);
+      file_level_metadata_econ_5fgcmessages_2eproto[139]);
 }
 
 // ===================================================================
@@ -40662,7 +41243,7 @@ void CMsgClientToGCCancelUnfinalizedTransactionsResponse::InternalSwap(CMsgClien
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCCancelUnfinalizedTransactionsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[138]);
+      file_level_metadata_econ_5fgcmessages_2eproto[140]);
 }
 
 // ===================================================================
@@ -40945,7 +41526,7 @@ void CMsgGCToGCUpdateWelcomeMsg::InternalSwap(CMsgGCToGCUpdateWelcomeMsg* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCUpdateWelcomeMsg::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[139]);
+      file_level_metadata_econ_5fgcmessages_2eproto[141]);
 }
 
 // ===================================================================
@@ -41210,7 +41791,7 @@ void CMsgClientToGCRecycleMultipleItems_Item::InternalSwap(CMsgClientToGCRecycle
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCRecycleMultipleItems_Item::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[140]);
+      file_level_metadata_econ_5fgcmessages_2eproto[142]);
 }
 
 // ===================================================================
@@ -41395,7 +41976,7 @@ void CMsgClientToGCRecycleMultipleItems::InternalSwap(CMsgClientToGCRecycleMulti
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCRecycleMultipleItems::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[141]);
+      file_level_metadata_econ_5fgcmessages_2eproto[143]);
 }
 
 // ===================================================================
@@ -41580,7 +42161,7 @@ void CMsgClientToGCRecycleMultipleItemsResponse::InternalSwap(CMsgClientToGCRecy
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCRecycleMultipleItemsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_econ_5fgcmessages_2eproto_getter, &descriptor_table_econ_5fgcmessages_2eproto_once,
-      file_level_metadata_econ_5fgcmessages_2eproto[142]);
+      file_level_metadata_econ_5fgcmessages_2eproto[144]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -41732,6 +42313,14 @@ Arena::CreateMaybeMessage< ::CMsgServerUseItem >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::CMsgUseMultipleItems*
 Arena::CreateMaybeMessage< ::CMsgUseMultipleItems >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CMsgUseMultipleItems >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CMsgGCUseItemResponse*
+Arena::CreateMaybeMessage< ::CMsgGCUseItemResponse >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CMsgGCUseItemResponse >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CMsgGCGiftedItems*
+Arena::CreateMaybeMessage< ::CMsgGCGiftedItems >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CMsgGCGiftedItems >(arena);
 }
 template<> PROTOBUF_NOINLINE ::CGCStoreRechargeRedirect_LineItem*
 Arena::CreateMaybeMessage< ::CGCStoreRechargeRedirect_LineItem >(Arena* arena) {

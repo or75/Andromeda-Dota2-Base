@@ -61,6 +61,9 @@ extern CMsgClothEffectAnimEventDefaultTypeInternal _CMsgClothEffectAnimEvent_def
 class CMsgClothStiffenAnimEvent;
 struct CMsgClothStiffenAnimEventDefaultTypeInternal;
 extern CMsgClothStiffenAnimEventDefaultTypeInternal _CMsgClothStiffenAnimEvent_default_instance_;
+class CMsgMoveWorldDecalsEvent;
+struct CMsgMoveWorldDecalsEventDefaultTypeInternal;
+extern CMsgMoveWorldDecalsEventDefaultTypeInternal _CMsgMoveWorldDecalsEvent_default_instance_;
 class CMsgPlaceDecalEvent;
 struct CMsgPlaceDecalEventDefaultTypeInternal;
 extern CMsgPlaceDecalEventDefaultTypeInternal _CMsgPlaceDecalEvent_default_instance_;
@@ -106,6 +109,7 @@ template<> ::CMsgClearEntityDecalsEvent* Arena::CreateMaybeMessage<::CMsgClearEn
 template<> ::CMsgClearWorldDecalsEvent* Arena::CreateMaybeMessage<::CMsgClearWorldDecalsEvent>(Arena*);
 template<> ::CMsgClothEffectAnimEvent* Arena::CreateMaybeMessage<::CMsgClothEffectAnimEvent>(Arena*);
 template<> ::CMsgClothStiffenAnimEvent* Arena::CreateMaybeMessage<::CMsgClothStiffenAnimEvent>(Arena*);
+template<> ::CMsgMoveWorldDecalsEvent* Arena::CreateMaybeMessage<::CMsgMoveWorldDecalsEvent>(Arena*);
 template<> ::CMsgPlaceDecalEvent* Arena::CreateMaybeMessage<::CMsgPlaceDecalEvent>(Arena*);
 template<> ::CMsgSosSetLibraryStackFields* Arena::CreateMaybeMessage<::CMsgSosSetLibraryStackFields>(Arena*);
 template<> ::CMsgSosSetSoundEventParams* Arena::CreateMaybeMessage<::CMsgSosSetSoundEventParams>(Arena*);
@@ -136,11 +140,12 @@ enum EBaseGameEvents : int {
   GE_SosSetLibraryStackFields = 211,
   GE_SosStopSoundEventHash = 212,
   GE_ClothStiffenAnimEvent = 213,
-  GE_ClothEffectAnimEvent = 214
+  GE_ClothEffectAnimEvent = 214,
+  GE_MoveWorldDecalsEvent = 215
 };
 bool EBaseGameEvents_IsValid(int value);
 constexpr EBaseGameEvents EBaseGameEvents_MIN = GE_VDebugGameSessionIDEvent;
-constexpr EBaseGameEvents EBaseGameEvents_MAX = GE_ClothEffectAnimEvent;
+constexpr EBaseGameEvents EBaseGameEvents_MAX = GE_MoveWorldDecalsEvent;
 constexpr int EBaseGameEvents_ARRAYSIZE = EBaseGameEvents_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* EBaseGameEvents_descriptor();
@@ -894,6 +899,211 @@ class CMsgClearWorldDecalsEvent final :
 };
 // -------------------------------------------------------------------
 
+class CMsgMoveWorldDecalsEvent final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CMsgMoveWorldDecalsEvent) */ {
+ public:
+  inline CMsgMoveWorldDecalsEvent() : CMsgMoveWorldDecalsEvent(nullptr) {}
+  ~CMsgMoveWorldDecalsEvent() override;
+  explicit PROTOBUF_CONSTEXPR CMsgMoveWorldDecalsEvent(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CMsgMoveWorldDecalsEvent(const CMsgMoveWorldDecalsEvent& from);
+  CMsgMoveWorldDecalsEvent(CMsgMoveWorldDecalsEvent&& from) noexcept
+    : CMsgMoveWorldDecalsEvent() {
+    *this = ::std::move(from);
+  }
+
+  inline CMsgMoveWorldDecalsEvent& operator=(const CMsgMoveWorldDecalsEvent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CMsgMoveWorldDecalsEvent& operator=(CMsgMoveWorldDecalsEvent&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CMsgMoveWorldDecalsEvent& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CMsgMoveWorldDecalsEvent* internal_default_instance() {
+    return reinterpret_cast<const CMsgMoveWorldDecalsEvent*>(
+               &_CMsgMoveWorldDecalsEvent_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    3;
+
+  friend void swap(CMsgMoveWorldDecalsEvent& a, CMsgMoveWorldDecalsEvent& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CMsgMoveWorldDecalsEvent* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CMsgMoveWorldDecalsEvent* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CMsgMoveWorldDecalsEvent* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CMsgMoveWorldDecalsEvent>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CMsgMoveWorldDecalsEvent& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CMsgMoveWorldDecalsEvent& from) {
+    CMsgMoveWorldDecalsEvent::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CMsgMoveWorldDecalsEvent* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CMsgMoveWorldDecalsEvent";
+  }
+  protected:
+  explicit CMsgMoveWorldDecalsEvent(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMinsFieldNumber = 1,
+    kMaxsFieldNumber = 2,
+    kOffsetFieldNumber = 3,
+  };
+  // optional .CMsgVector mins = 1;
+  bool has_mins() const;
+  private:
+  bool _internal_has_mins() const;
+  public:
+  void clear_mins();
+  const ::CMsgVector& mins() const;
+  PROTOBUF_NODISCARD ::CMsgVector* release_mins();
+  ::CMsgVector* mutable_mins();
+  void set_allocated_mins(::CMsgVector* mins);
+  private:
+  const ::CMsgVector& _internal_mins() const;
+  ::CMsgVector* _internal_mutable_mins();
+  public:
+  void unsafe_arena_set_allocated_mins(
+      ::CMsgVector* mins);
+  ::CMsgVector* unsafe_arena_release_mins();
+
+  // optional .CMsgVector maxs = 2;
+  bool has_maxs() const;
+  private:
+  bool _internal_has_maxs() const;
+  public:
+  void clear_maxs();
+  const ::CMsgVector& maxs() const;
+  PROTOBUF_NODISCARD ::CMsgVector* release_maxs();
+  ::CMsgVector* mutable_maxs();
+  void set_allocated_maxs(::CMsgVector* maxs);
+  private:
+  const ::CMsgVector& _internal_maxs() const;
+  ::CMsgVector* _internal_mutable_maxs();
+  public:
+  void unsafe_arena_set_allocated_maxs(
+      ::CMsgVector* maxs);
+  ::CMsgVector* unsafe_arena_release_maxs();
+
+  // optional .CMsgVector offset = 3;
+  bool has_offset() const;
+  private:
+  bool _internal_has_offset() const;
+  public:
+  void clear_offset();
+  const ::CMsgVector& offset() const;
+  PROTOBUF_NODISCARD ::CMsgVector* release_offset();
+  ::CMsgVector* mutable_offset();
+  void set_allocated_offset(::CMsgVector* offset);
+  private:
+  const ::CMsgVector& _internal_offset() const;
+  ::CMsgVector* _internal_mutable_offset();
+  public:
+  void unsafe_arena_set_allocated_offset(
+      ::CMsgVector* offset);
+  ::CMsgVector* unsafe_arena_release_offset();
+
+  // @@protoc_insertion_point(class_scope:CMsgMoveWorldDecalsEvent)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::CMsgVector* mins_;
+    ::CMsgVector* maxs_;
+    ::CMsgVector* offset_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_gameevents_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CMsgClearEntityDecalsEvent final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CMsgClearEntityDecalsEvent) */ {
  public:
@@ -949,7 +1159,7 @@ class CMsgClearEntityDecalsEvent final :
                &_CMsgClearEntityDecalsEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    4;
 
   friend void swap(CMsgClearEntityDecalsEvent& a, CMsgClearEntityDecalsEvent& b) {
     a.Swap(&b);
@@ -1109,7 +1319,7 @@ class CMsgClearDecalsForEntityEvent final :
                &_CMsgClearDecalsForEntityEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(CMsgClearDecalsForEntityEvent& a, CMsgClearDecalsForEntityEvent& b) {
     a.Swap(&b);
@@ -1284,7 +1494,7 @@ class CMsgSource1LegacyGameEventList_key_t final :
                &_CMsgSource1LegacyGameEventList_key_t_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    6;
 
   friend void swap(CMsgSource1LegacyGameEventList_key_t& a, CMsgSource1LegacyGameEventList_key_t& b) {
     a.Swap(&b);
@@ -1464,7 +1674,7 @@ class CMsgSource1LegacyGameEventList_descriptor_t final :
                &_CMsgSource1LegacyGameEventList_descriptor_t_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(CMsgSource1LegacyGameEventList_descriptor_t& a, CMsgSource1LegacyGameEventList_descriptor_t& b) {
     a.Swap(&b);
@@ -1664,7 +1874,7 @@ class CMsgSource1LegacyGameEventList final :
                &_CMsgSource1LegacyGameEventList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(CMsgSource1LegacyGameEventList& a, CMsgSource1LegacyGameEventList& b) {
     a.Swap(&b);
@@ -1831,7 +2041,7 @@ class CMsgSource1LegacyListenEvents final :
                &_CMsgSource1LegacyListenEvents_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(CMsgSource1LegacyListenEvents& a, CMsgSource1LegacyListenEvents& b) {
     a.Swap(&b);
@@ -2015,7 +2225,7 @@ class CMsgSource1LegacyGameEvent_key_t final :
                &_CMsgSource1LegacyGameEvent_key_t_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(CMsgSource1LegacyGameEvent_key_t& a, CMsgSource1LegacyGameEvent_key_t& b) {
     a.Swap(&b);
@@ -2285,7 +2495,7 @@ class CMsgSource1LegacyGameEvent final :
                &_CMsgSource1LegacyGameEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(CMsgSource1LegacyGameEvent& a, CMsgSource1LegacyGameEvent& b) {
     a.Swap(&b);
@@ -2517,7 +2727,7 @@ class CMsgSosStartSoundEvent final :
                &_CMsgSosStartSoundEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(CMsgSosStartSoundEvent& a, CMsgSosStartSoundEvent& b) {
     a.Swap(&b);
@@ -2757,7 +2967,7 @@ class CMsgSosStopSoundEvent final :
                &_CMsgSosStopSoundEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(CMsgSosStopSoundEvent& a, CMsgSosStopSoundEvent& b) {
     a.Swap(&b);
@@ -2917,7 +3127,7 @@ class CMsgSosStopSoundEventHash final :
                &_CMsgSosStopSoundEventHash_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(CMsgSosStopSoundEventHash& a, CMsgSosStopSoundEventHash& b) {
     a.Swap(&b);
@@ -3092,7 +3302,7 @@ class CMsgSosSetSoundEventParams final :
                &_CMsgSosSetSoundEventParams_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(CMsgSosSetSoundEventParams& a, CMsgSosSetSoundEventParams& b) {
     a.Swap(&b);
@@ -3272,7 +3482,7 @@ class CMsgSosSetLibraryStackFields final :
                &_CMsgSosSetLibraryStackFields_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(CMsgSosSetLibraryStackFields& a, CMsgSosSetLibraryStackFields& b) {
     a.Swap(&b);
@@ -3452,7 +3662,7 @@ class CMsgClothStiffenAnimEvent final :
                &_CMsgClothStiffenAnimEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(CMsgClothStiffenAnimEvent& a, CMsgClothStiffenAnimEvent& b) {
     a.Swap(&b);
@@ -3687,7 +3897,7 @@ class CMsgClothEffectAnimEvent final :
                &_CMsgClothEffectAnimEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(CMsgClothEffectAnimEvent& a, CMsgClothEffectAnimEvent& b) {
     a.Swap(&b);
@@ -4731,6 +4941,271 @@ inline void CMsgClearWorldDecalsEvent::_internal_set_flagstoclear(uint32_t value
 inline void CMsgClearWorldDecalsEvent::set_flagstoclear(uint32_t value) {
   _internal_set_flagstoclear(value);
   // @@protoc_insertion_point(field_set:CMsgClearWorldDecalsEvent.flagstoclear)
+}
+
+// -------------------------------------------------------------------
+
+// CMsgMoveWorldDecalsEvent
+
+// optional .CMsgVector mins = 1;
+inline bool CMsgMoveWorldDecalsEvent::_internal_has_mins() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.mins_ != nullptr);
+  return value;
+}
+inline bool CMsgMoveWorldDecalsEvent::has_mins() const {
+  return _internal_has_mins();
+}
+inline const ::CMsgVector& CMsgMoveWorldDecalsEvent::_internal_mins() const {
+  const ::CMsgVector* p = _impl_.mins_;
+  return p != nullptr ? *p : reinterpret_cast<const ::CMsgVector&>(
+      ::_CMsgVector_default_instance_);
+}
+inline const ::CMsgVector& CMsgMoveWorldDecalsEvent::mins() const {
+  // @@protoc_insertion_point(field_get:CMsgMoveWorldDecalsEvent.mins)
+  return _internal_mins();
+}
+inline void CMsgMoveWorldDecalsEvent::unsafe_arena_set_allocated_mins(
+    ::CMsgVector* mins) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.mins_);
+  }
+  _impl_.mins_ = mins;
+  if (mins) {
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CMsgMoveWorldDecalsEvent.mins)
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::release_mins() {
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::CMsgVector* temp = _impl_.mins_;
+  _impl_.mins_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::unsafe_arena_release_mins() {
+  // @@protoc_insertion_point(field_release:CMsgMoveWorldDecalsEvent.mins)
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::CMsgVector* temp = _impl_.mins_;
+  _impl_.mins_ = nullptr;
+  return temp;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::_internal_mutable_mins() {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  if (_impl_.mins_ == nullptr) {
+    auto* p = CreateMaybeMessage<::CMsgVector>(GetArenaForAllocation());
+    _impl_.mins_ = p;
+  }
+  return _impl_.mins_;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::mutable_mins() {
+  ::CMsgVector* _msg = _internal_mutable_mins();
+  // @@protoc_insertion_point(field_mutable:CMsgMoveWorldDecalsEvent.mins)
+  return _msg;
+}
+inline void CMsgMoveWorldDecalsEvent::set_allocated_mins(::CMsgVector* mins) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.mins_);
+  }
+  if (mins) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(mins));
+    if (message_arena != submessage_arena) {
+      mins = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, mins, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  _impl_.mins_ = mins;
+  // @@protoc_insertion_point(field_set_allocated:CMsgMoveWorldDecalsEvent.mins)
+}
+
+// optional .CMsgVector maxs = 2;
+inline bool CMsgMoveWorldDecalsEvent::_internal_has_maxs() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.maxs_ != nullptr);
+  return value;
+}
+inline bool CMsgMoveWorldDecalsEvent::has_maxs() const {
+  return _internal_has_maxs();
+}
+inline const ::CMsgVector& CMsgMoveWorldDecalsEvent::_internal_maxs() const {
+  const ::CMsgVector* p = _impl_.maxs_;
+  return p != nullptr ? *p : reinterpret_cast<const ::CMsgVector&>(
+      ::_CMsgVector_default_instance_);
+}
+inline const ::CMsgVector& CMsgMoveWorldDecalsEvent::maxs() const {
+  // @@protoc_insertion_point(field_get:CMsgMoveWorldDecalsEvent.maxs)
+  return _internal_maxs();
+}
+inline void CMsgMoveWorldDecalsEvent::unsafe_arena_set_allocated_maxs(
+    ::CMsgVector* maxs) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.maxs_);
+  }
+  _impl_.maxs_ = maxs;
+  if (maxs) {
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CMsgMoveWorldDecalsEvent.maxs)
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::release_maxs() {
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  ::CMsgVector* temp = _impl_.maxs_;
+  _impl_.maxs_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::unsafe_arena_release_maxs() {
+  // @@protoc_insertion_point(field_release:CMsgMoveWorldDecalsEvent.maxs)
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  ::CMsgVector* temp = _impl_.maxs_;
+  _impl_.maxs_ = nullptr;
+  return temp;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::_internal_mutable_maxs() {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  if (_impl_.maxs_ == nullptr) {
+    auto* p = CreateMaybeMessage<::CMsgVector>(GetArenaForAllocation());
+    _impl_.maxs_ = p;
+  }
+  return _impl_.maxs_;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::mutable_maxs() {
+  ::CMsgVector* _msg = _internal_mutable_maxs();
+  // @@protoc_insertion_point(field_mutable:CMsgMoveWorldDecalsEvent.maxs)
+  return _msg;
+}
+inline void CMsgMoveWorldDecalsEvent::set_allocated_maxs(::CMsgVector* maxs) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.maxs_);
+  }
+  if (maxs) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(maxs));
+    if (message_arena != submessage_arena) {
+      maxs = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, maxs, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+  _impl_.maxs_ = maxs;
+  // @@protoc_insertion_point(field_set_allocated:CMsgMoveWorldDecalsEvent.maxs)
+}
+
+// optional .CMsgVector offset = 3;
+inline bool CMsgMoveWorldDecalsEvent::_internal_has_offset() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.offset_ != nullptr);
+  return value;
+}
+inline bool CMsgMoveWorldDecalsEvent::has_offset() const {
+  return _internal_has_offset();
+}
+inline const ::CMsgVector& CMsgMoveWorldDecalsEvent::_internal_offset() const {
+  const ::CMsgVector* p = _impl_.offset_;
+  return p != nullptr ? *p : reinterpret_cast<const ::CMsgVector&>(
+      ::_CMsgVector_default_instance_);
+}
+inline const ::CMsgVector& CMsgMoveWorldDecalsEvent::offset() const {
+  // @@protoc_insertion_point(field_get:CMsgMoveWorldDecalsEvent.offset)
+  return _internal_offset();
+}
+inline void CMsgMoveWorldDecalsEvent::unsafe_arena_set_allocated_offset(
+    ::CMsgVector* offset) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.offset_);
+  }
+  _impl_.offset_ = offset;
+  if (offset) {
+    _impl_._has_bits_[0] |= 0x00000004u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000004u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CMsgMoveWorldDecalsEvent.offset)
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::release_offset() {
+  _impl_._has_bits_[0] &= ~0x00000004u;
+  ::CMsgVector* temp = _impl_.offset_;
+  _impl_.offset_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::unsafe_arena_release_offset() {
+  // @@protoc_insertion_point(field_release:CMsgMoveWorldDecalsEvent.offset)
+  _impl_._has_bits_[0] &= ~0x00000004u;
+  ::CMsgVector* temp = _impl_.offset_;
+  _impl_.offset_ = nullptr;
+  return temp;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::_internal_mutable_offset() {
+  _impl_._has_bits_[0] |= 0x00000004u;
+  if (_impl_.offset_ == nullptr) {
+    auto* p = CreateMaybeMessage<::CMsgVector>(GetArenaForAllocation());
+    _impl_.offset_ = p;
+  }
+  return _impl_.offset_;
+}
+inline ::CMsgVector* CMsgMoveWorldDecalsEvent::mutable_offset() {
+  ::CMsgVector* _msg = _internal_mutable_offset();
+  // @@protoc_insertion_point(field_mutable:CMsgMoveWorldDecalsEvent.offset)
+  return _msg;
+}
+inline void CMsgMoveWorldDecalsEvent::set_allocated_offset(::CMsgVector* offset) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.offset_);
+  }
+  if (offset) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(offset));
+    if (message_arena != submessage_arena) {
+      offset = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, offset, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000004u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000004u;
+  }
+  _impl_.offset_ = offset;
+  // @@protoc_insertion_point(field_set_allocated:CMsgMoveWorldDecalsEvent.offset)
 }
 
 // -------------------------------------------------------------------
@@ -6602,6 +7077,8 @@ inline void CMsgClothEffectAnimEvent::set_allocated_pte(::CMsgVector* pte) {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

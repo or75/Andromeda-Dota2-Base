@@ -79,6 +79,9 @@ extern CDOTAClientMsg_AutoCourierExecuteDefaultTypeInternal _CDOTAClientMsg_Auto
 class CDOTAClientMsg_BeginLastHitChallenge;
 struct CDOTAClientMsg_BeginLastHitChallengeDefaultTypeInternal;
 extern CDOTAClientMsg_BeginLastHitChallengeDefaultTypeInternal _CDOTAClientMsg_BeginLastHitChallenge_default_instance_;
+class CDOTAClientMsg_BrewmasterAssignScepterItem;
+struct CDOTAClientMsg_BrewmasterAssignScepterItemDefaultTypeInternal;
+extern CDOTAClientMsg_BrewmasterAssignScepterItemDefaultTypeInternal _CDOTAClientMsg_BrewmasterAssignScepterItem_default_instance_;
 class CDOTAClientMsg_BroadcasterUsingAssistedCameraOperator;
 struct CDOTAClientMsg_BroadcasterUsingAssistedCameraOperatorDefaultTypeInternal;
 extern CDOTAClientMsg_BroadcasterUsingAssistedCameraOperatorDefaultTypeInternal _CDOTAClientMsg_BroadcasterUsingAssistedCameraOperator_default_instance_;
@@ -420,6 +423,7 @@ template<> ::CDOTAClientMsg_AghsStatusAlert* Arena::CreateMaybeMessage<::CDOTACl
 template<> ::CDOTAClientMsg_AspectRatio* Arena::CreateMaybeMessage<::CDOTAClientMsg_AspectRatio>(Arena*);
 template<> ::CDOTAClientMsg_AutoCourierExecute* Arena::CreateMaybeMessage<::CDOTAClientMsg_AutoCourierExecute>(Arena*);
 template<> ::CDOTAClientMsg_BeginLastHitChallenge* Arena::CreateMaybeMessage<::CDOTAClientMsg_BeginLastHitChallenge>(Arena*);
+template<> ::CDOTAClientMsg_BrewmasterAssignScepterItem* Arena::CreateMaybeMessage<::CDOTAClientMsg_BrewmasterAssignScepterItem>(Arena*);
 template<> ::CDOTAClientMsg_BroadcasterUsingAssistedCameraOperator* Arena::CreateMaybeMessage<::CDOTAClientMsg_BroadcasterUsingAssistedCameraOperator>(Arena*);
 template<> ::CDOTAClientMsg_BroadcasterUsingCameraman* Arena::CreateMaybeMessage<::CDOTAClientMsg_BroadcasterUsingCameraman>(Arena*);
 template<> ::CDOTAClientMsg_BuyBackStateAlert* Arena::CreateMaybeMessage<::CDOTAClientMsg_BuyBackStateAlert>(Arena*);
@@ -741,11 +745,12 @@ enum EDotaClientMessages : int {
   DOTA_CM_ChooseDeityBlessing = 831,
   DOTA_CM_ChooseAghanimUpgrade = 832,
   DOTA_CM_ChooseAbilityImbue = 833,
-  DOTA_CM_NetworkStats = 834
+  DOTA_CM_NetworkStats = 834,
+  DOTA_CM_BrewmasterAssignScepterItem = 835
 };
 bool EDotaClientMessages_IsValid(int value);
 constexpr EDotaClientMessages EDotaClientMessages_MIN = DOTA_CM_MapLine;
-constexpr EDotaClientMessages EDotaClientMessages_MAX = DOTA_CM_NetworkStats;
+constexpr EDotaClientMessages EDotaClientMessages_MAX = DOTA_CM_BrewmasterAssignScepterItem;
 constexpr int EDotaClientMessages_ARRAYSIZE = EDotaClientMessages_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* EDotaClientMessages_descriptor();
@@ -21943,6 +21948,181 @@ class CDOTAClientMsg_ChooseAbilityImbue final :
 };
 // -------------------------------------------------------------------
 
+class CDOTAClientMsg_BrewmasterAssignScepterItem final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CDOTAClientMsg_BrewmasterAssignScepterItem) */ {
+ public:
+  inline CDOTAClientMsg_BrewmasterAssignScepterItem() : CDOTAClientMsg_BrewmasterAssignScepterItem(nullptr) {}
+  ~CDOTAClientMsg_BrewmasterAssignScepterItem() override;
+  explicit PROTOBUF_CONSTEXPR CDOTAClientMsg_BrewmasterAssignScepterItem(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CDOTAClientMsg_BrewmasterAssignScepterItem(const CDOTAClientMsg_BrewmasterAssignScepterItem& from);
+  CDOTAClientMsg_BrewmasterAssignScepterItem(CDOTAClientMsg_BrewmasterAssignScepterItem&& from) noexcept
+    : CDOTAClientMsg_BrewmasterAssignScepterItem() {
+    *this = ::std::move(from);
+  }
+
+  inline CDOTAClientMsg_BrewmasterAssignScepterItem& operator=(const CDOTAClientMsg_BrewmasterAssignScepterItem& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CDOTAClientMsg_BrewmasterAssignScepterItem& operator=(CDOTAClientMsg_BrewmasterAssignScepterItem&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CDOTAClientMsg_BrewmasterAssignScepterItem& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CDOTAClientMsg_BrewmasterAssignScepterItem* internal_default_instance() {
+    return reinterpret_cast<const CDOTAClientMsg_BrewmasterAssignScepterItem*>(
+               &_CDOTAClientMsg_BrewmasterAssignScepterItem_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    119;
+
+  friend void swap(CDOTAClientMsg_BrewmasterAssignScepterItem& a, CDOTAClientMsg_BrewmasterAssignScepterItem& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CDOTAClientMsg_BrewmasterAssignScepterItem* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CDOTAClientMsg_BrewmasterAssignScepterItem* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CDOTAClientMsg_BrewmasterAssignScepterItem* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CDOTAClientMsg_BrewmasterAssignScepterItem>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CDOTAClientMsg_BrewmasterAssignScepterItem& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CDOTAClientMsg_BrewmasterAssignScepterItem& from) {
+    CDOTAClientMsg_BrewmasterAssignScepterItem::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CDOTAClientMsg_BrewmasterAssignScepterItem* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CDOTAClientMsg_BrewmasterAssignScepterItem";
+  }
+  protected:
+  explicit CDOTAClientMsg_BrewmasterAssignScepterItem(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kBrewlingFieldNumber = 1,
+    kItemEntindexFieldNumber = 2,
+  };
+  // optional int32 brewling = 1;
+  bool has_brewling() const;
+  private:
+  bool _internal_has_brewling() const;
+  public:
+  void clear_brewling();
+  int32_t brewling() const;
+  void set_brewling(int32_t value);
+  private:
+  int32_t _internal_brewling() const;
+  void _internal_set_brewling(int32_t value);
+  public:
+
+  // optional int32 item_entindex = 2 [default = -1];
+  bool has_item_entindex() const;
+  private:
+  bool _internal_has_item_entindex() const;
+  public:
+  void clear_item_entindex();
+  int32_t item_entindex() const;
+  void set_item_entindex(int32_t value);
+  private:
+  int32_t _internal_item_entindex() const;
+  void _internal_set_item_entindex(int32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CDOTAClientMsg_BrewmasterAssignScepterItem)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    int32_t brewling_;
+    int32_t item_entindex_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_dota_5fclientmessages_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CDOTAClientMsg_NetworkStats final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CDOTAClientMsg_NetworkStats) */ {
  public:
@@ -21998,7 +22178,7 @@ class CDOTAClientMsg_NetworkStats final :
                &_CDOTAClientMsg_NetworkStats_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    119;
+    120;
 
   friend void swap(CDOTAClientMsg_NetworkStats& a, CDOTAClientMsg_NetworkStats& b) {
     a.Swap(&b);
@@ -30597,6 +30777,66 @@ inline void CDOTAClientMsg_ChooseAbilityImbue::set_ability_to_imbue(int32_t valu
 
 // -------------------------------------------------------------------
 
+// CDOTAClientMsg_BrewmasterAssignScepterItem
+
+// optional int32 brewling = 1;
+inline bool CDOTAClientMsg_BrewmasterAssignScepterItem::_internal_has_brewling() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CDOTAClientMsg_BrewmasterAssignScepterItem::has_brewling() const {
+  return _internal_has_brewling();
+}
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::clear_brewling() {
+  _impl_.brewling_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline int32_t CDOTAClientMsg_BrewmasterAssignScepterItem::_internal_brewling() const {
+  return _impl_.brewling_;
+}
+inline int32_t CDOTAClientMsg_BrewmasterAssignScepterItem::brewling() const {
+  // @@protoc_insertion_point(field_get:CDOTAClientMsg_BrewmasterAssignScepterItem.brewling)
+  return _internal_brewling();
+}
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::_internal_set_brewling(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.brewling_ = value;
+}
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::set_brewling(int32_t value) {
+  _internal_set_brewling(value);
+  // @@protoc_insertion_point(field_set:CDOTAClientMsg_BrewmasterAssignScepterItem.brewling)
+}
+
+// optional int32 item_entindex = 2 [default = -1];
+inline bool CDOTAClientMsg_BrewmasterAssignScepterItem::_internal_has_item_entindex() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CDOTAClientMsg_BrewmasterAssignScepterItem::has_item_entindex() const {
+  return _internal_has_item_entindex();
+}
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::clear_item_entindex() {
+  _impl_.item_entindex_ = -1;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline int32_t CDOTAClientMsg_BrewmasterAssignScepterItem::_internal_item_entindex() const {
+  return _impl_.item_entindex_;
+}
+inline int32_t CDOTAClientMsg_BrewmasterAssignScepterItem::item_entindex() const {
+  // @@protoc_insertion_point(field_get:CDOTAClientMsg_BrewmasterAssignScepterItem.item_entindex)
+  return _internal_item_entindex();
+}
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::_internal_set_item_entindex(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.item_entindex_ = value;
+}
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::set_item_entindex(int32_t value) {
+  _internal_set_item_entindex(value);
+  // @@protoc_insertion_point(field_set:CDOTAClientMsg_BrewmasterAssignScepterItem.item_entindex)
+}
+
+// -------------------------------------------------------------------
+
 // CDOTAClientMsg_NetworkStats
 
 // optional uint32 tick = 1;
@@ -30658,6 +30898,8 @@ inline void CDOTAClientMsg_NetworkStats::set_missed_snapshot_rate(float value) {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

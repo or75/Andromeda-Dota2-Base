@@ -235,11 +235,12 @@ enum SpawnGroupFlags_t : int {
   SPAWN_GROUP_CREATE_CLIENT_ONLY_ENTITIES = 16,
   SPAWN_GROUP_BLOCK_UNTIL_LOADED = 64,
   SPAWN_GROUP_LOAD_STREAMING_DATA = 128,
-  SPAWN_GROUP_CREATE_NEW_SCENE_WORLD = 256
+  SPAWN_GROUP_CREATE_NEW_SCENE_WORLD = 256,
+  SPAWN_GROUP_DONT_SAVE_RESTORE = 512
 };
 bool SpawnGroupFlags_t_IsValid(int value);
 constexpr SpawnGroupFlags_t SpawnGroupFlags_t_MIN = SPAWN_GROUP_LOAD_ENTITIES_FROM_SAVE;
-constexpr SpawnGroupFlags_t SpawnGroupFlags_t_MAX = SPAWN_GROUP_CREATE_NEW_SCENE_WORLD;
+constexpr SpawnGroupFlags_t SpawnGroupFlags_t_MAX = SPAWN_GROUP_DONT_SAVE_RESTORE;
 constexpr int SpawnGroupFlags_t_ARRAYSIZE = SpawnGroupFlags_t_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* SpawnGroupFlags_t_descriptor();

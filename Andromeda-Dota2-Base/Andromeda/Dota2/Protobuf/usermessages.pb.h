@@ -95,6 +95,9 @@ extern CUserMessageCurrentTimescaleDefaultTypeInternal _CUserMessageCurrentTimes
 class CUserMessageDesiredTimescale;
 struct CUserMessageDesiredTimescaleDefaultTypeInternal;
 extern CUserMessageDesiredTimescaleDefaultTypeInternal _CUserMessageDesiredTimescale_default_instance_;
+class CUserMessageEntitySpawnGroupChanged;
+struct CUserMessageEntitySpawnGroupChangedDefaultTypeInternal;
+extern CUserMessageEntitySpawnGroupChangedDefaultTypeInternal _CUserMessageEntitySpawnGroupChanged_default_instance_;
 class CUserMessageFade;
 struct CUserMessageFadeDefaultTypeInternal;
 extern CUserMessageFadeDefaultTypeInternal _CUserMessageFade_default_instance_;
@@ -290,6 +293,9 @@ extern CUserMsg_ParticleManager_ReleaseParticleIndexDefaultTypeInternal _CUserMs
 class CUserMsg_ParticleManager_RemoveFan;
 struct CUserMsg_ParticleManager_RemoveFanDefaultTypeInternal;
 extern CUserMsg_ParticleManager_RemoveFanDefaultTypeInternal _CUserMsg_ParticleManager_RemoveFan_default_instance_;
+class CUserMsg_ParticleManager_SetControlPointClientSnapshot;
+struct CUserMsg_ParticleManager_SetControlPointClientSnapshotDefaultTypeInternal;
+extern CUserMsg_ParticleManager_SetControlPointClientSnapshotDefaultTypeInternal _CUserMsg_ParticleManager_SetControlPointClientSnapshot_default_instance_;
 class CUserMsg_ParticleManager_SetControlPointModel;
 struct CUserMsg_ParticleManager_SetControlPointModelDefaultTypeInternal;
 extern CUserMsg_ParticleManager_SetControlPointModelDefaultTypeInternal _CUserMsg_ParticleManager_SetControlPointModel_default_instance_;
@@ -391,6 +397,7 @@ template<> ::CUserMessageColoredText* Arena::CreateMaybeMessage<::CUserMessageCo
 template<> ::CUserMessageCreditsMsg* Arena::CreateMaybeMessage<::CUserMessageCreditsMsg>(Arena*);
 template<> ::CUserMessageCurrentTimescale* Arena::CreateMaybeMessage<::CUserMessageCurrentTimescale>(Arena*);
 template<> ::CUserMessageDesiredTimescale* Arena::CreateMaybeMessage<::CUserMessageDesiredTimescale>(Arena*);
+template<> ::CUserMessageEntitySpawnGroupChanged* Arena::CreateMaybeMessage<::CUserMessageEntitySpawnGroupChanged>(Arena*);
 template<> ::CUserMessageFade* Arena::CreateMaybeMessage<::CUserMessageFade>(Arena*);
 template<> ::CUserMessageGameTitle* Arena::CreateMaybeMessage<::CUserMessageGameTitle>(Arena*);
 template<> ::CUserMessageHapticsManagerEffect* Arena::CreateMaybeMessage<::CUserMessageHapticsManagerEffect>(Arena*);
@@ -456,6 +463,7 @@ template<> ::CUserMsg_ParticleManager_ParticleFreezeTransitionOverride* Arena::C
 template<> ::CUserMsg_ParticleManager_ParticleSkipToTime* Arena::CreateMaybeMessage<::CUserMsg_ParticleManager_ParticleSkipToTime>(Arena*);
 template<> ::CUserMsg_ParticleManager_ReleaseParticleIndex* Arena::CreateMaybeMessage<::CUserMsg_ParticleManager_ReleaseParticleIndex>(Arena*);
 template<> ::CUserMsg_ParticleManager_RemoveFan* Arena::CreateMaybeMessage<::CUserMsg_ParticleManager_RemoveFan>(Arena*);
+template<> ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* Arena::CreateMaybeMessage<::CUserMsg_ParticleManager_SetControlPointClientSnapshot>(Arena*);
 template<> ::CUserMsg_ParticleManager_SetControlPointModel* Arena::CreateMaybeMessage<::CUserMsg_ParticleManager_SetControlPointModel>(Arena*);
 template<> ::CUserMsg_ParticleManager_SetControlPointSnapshot* Arena::CreateMaybeMessage<::CUserMsg_ParticleManager_SetControlPointSnapshot>(Arena*);
 template<> ::CUserMsg_ParticleManager_SetMaterialOverride* Arena::CreateMaybeMessage<::CUserMsg_ParticleManager_SetMaterialOverride>(Arena*);
@@ -588,6 +596,7 @@ enum EBaseUserMessages : int {
   UM_UsageReport = 168,
   UM_RemoteServerCommand = 169,
   UM_RemoteServerResponse = 170,
+  UM_EntitySpawnGroupChanged = 171,
   UM_MAX_BASE = 200
 };
 bool EBaseUserMessages_IsValid(int value);
@@ -703,11 +712,12 @@ enum PARTICLE_MESSAGE : int {
   GAME_PARTICLE_MANAGER_EVENT_SET_CLUSTER_GROWTH = 38,
   GAME_PARTICLE_MANAGER_EVENT_REMOVE_FAN = 39,
   GAME_PARTICLE_MANAGER_EVENT_CREATE_SMOKE_GRID = 40,
-  GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE = 41
+  GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE = 41,
+  GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT = 42
 };
 bool PARTICLE_MESSAGE_IsValid(int value);
 constexpr PARTICLE_MESSAGE PARTICLE_MESSAGE_MIN = GAME_PARTICLE_MANAGER_EVENT_CREATE;
-constexpr PARTICLE_MESSAGE PARTICLE_MESSAGE_MAX = GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE;
+constexpr PARTICLE_MESSAGE PARTICLE_MESSAGE_MAX = GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT;
 constexpr int PARTICLE_MESSAGE_ARRAYSIZE = PARTICLE_MESSAGE_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PARTICLE_MESSAGE_descriptor();
@@ -11721,6 +11731,186 @@ class CUserMsg_ParticleManager_SetOverrideTexture final :
 };
 // -------------------------------------------------------------------
 
+class CUserMsg_ParticleManager_SetControlPointClientSnapshot final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CUserMsg_ParticleManager.SetControlPointClientSnapshot) */ {
+ public:
+  inline CUserMsg_ParticleManager_SetControlPointClientSnapshot() : CUserMsg_ParticleManager_SetControlPointClientSnapshot(nullptr) {}
+  ~CUserMsg_ParticleManager_SetControlPointClientSnapshot() override;
+  explicit PROTOBUF_CONSTEXPR CUserMsg_ParticleManager_SetControlPointClientSnapshot(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CUserMsg_ParticleManager_SetControlPointClientSnapshot(const CUserMsg_ParticleManager_SetControlPointClientSnapshot& from);
+  CUserMsg_ParticleManager_SetControlPointClientSnapshot(CUserMsg_ParticleManager_SetControlPointClientSnapshot&& from) noexcept
+    : CUserMsg_ParticleManager_SetControlPointClientSnapshot() {
+    *this = ::std::move(from);
+  }
+
+  inline CUserMsg_ParticleManager_SetControlPointClientSnapshot& operator=(const CUserMsg_ParticleManager_SetControlPointClientSnapshot& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CUserMsg_ParticleManager_SetControlPointClientSnapshot& operator=(CUserMsg_ParticleManager_SetControlPointClientSnapshot&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CUserMsg_ParticleManager_SetControlPointClientSnapshot& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CUserMsg_ParticleManager_SetControlPointClientSnapshot* internal_default_instance() {
+    return reinterpret_cast<const CUserMsg_ParticleManager_SetControlPointClientSnapshot*>(
+               &_CUserMsg_ParticleManager_SetControlPointClientSnapshot_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    57;
+
+  friend void swap(CUserMsg_ParticleManager_SetControlPointClientSnapshot& a, CUserMsg_ParticleManager_SetControlPointClientSnapshot& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CUserMsg_ParticleManager_SetControlPointClientSnapshot* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CUserMsg_ParticleManager_SetControlPointClientSnapshot* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CUserMsg_ParticleManager_SetControlPointClientSnapshot* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CUserMsg_ParticleManager_SetControlPointClientSnapshot>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CUserMsg_ParticleManager_SetControlPointClientSnapshot& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CUserMsg_ParticleManager_SetControlPointClientSnapshot& from) {
+    CUserMsg_ParticleManager_SetControlPointClientSnapshot::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CUserMsg_ParticleManager_SetControlPointClientSnapshot* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CUserMsg_ParticleManager.SetControlPointClientSnapshot";
+  }
+  protected:
+  explicit CUserMsg_ParticleManager_SetControlPointClientSnapshot(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kSnapshotNameFieldNumber = 2,
+    kControlPointFieldNumber = 1,
+  };
+  // optional string snapshot_name = 2;
+  bool has_snapshot_name() const;
+  private:
+  bool _internal_has_snapshot_name() const;
+  public:
+  void clear_snapshot_name();
+  const std::string& snapshot_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_snapshot_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_snapshot_name();
+  PROTOBUF_NODISCARD std::string* release_snapshot_name();
+  void set_allocated_snapshot_name(std::string* snapshot_name);
+  private:
+  const std::string& _internal_snapshot_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_snapshot_name(const std::string& value);
+  std::string* _internal_mutable_snapshot_name();
+  public:
+
+  // optional int32 control_point = 1;
+  bool has_control_point() const;
+  private:
+  bool _internal_has_control_point() const;
+  public:
+  void clear_control_point();
+  int32_t control_point() const;
+  void set_control_point(int32_t value);
+  private:
+  int32_t _internal_control_point() const;
+  void _internal_set_control_point(int32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr snapshot_name_;
+    int32_t control_point_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_usermessages_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CUserMsg_ParticleManager_SetSceneObjectGenericFlag final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CUserMsg_ParticleManager.SetSceneObjectGenericFlag) */ {
  public:
@@ -11776,7 +11966,7 @@ class CUserMsg_ParticleManager_SetSceneObjectGenericFlag final :
                &_CUserMsg_ParticleManager_SetSceneObjectGenericFlag_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    58;
 
   friend void swap(CUserMsg_ParticleManager_SetSceneObjectGenericFlag& a, CUserMsg_ParticleManager_SetSceneObjectGenericFlag& b) {
     a.Swap(&b);
@@ -11936,7 +12126,7 @@ class CUserMsg_ParticleManager_SetSceneObjectTintAndDesat final :
                &_CUserMsg_ParticleManager_SetSceneObjectTintAndDesat_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    59;
 
   friend void swap(CUserMsg_ParticleManager_SetSceneObjectTintAndDesat& a, CUserMsg_ParticleManager_SetSceneObjectTintAndDesat& b) {
     a.Swap(&b);
@@ -12111,7 +12301,7 @@ class CUserMsg_ParticleManager_ParticleSkipToTime final :
                &_CUserMsg_ParticleManager_ParticleSkipToTime_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    60;
 
   friend void swap(CUserMsg_ParticleManager_ParticleSkipToTime& a, CUserMsg_ParticleManager_ParticleSkipToTime& b) {
     a.Swap(&b);
@@ -12271,7 +12461,7 @@ class CUserMsg_ParticleManager_ParticleCanFreeze final :
                &_CUserMsg_ParticleManager_ParticleCanFreeze_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    61;
 
   friend void swap(CUserMsg_ParticleManager_ParticleCanFreeze& a, CUserMsg_ParticleManager_ParticleCanFreeze& b) {
     a.Swap(&b);
@@ -12431,7 +12621,7 @@ class CUserMsg_ParticleManager_ParticleFreezeTransitionOverride final :
                &_CUserMsg_ParticleManager_ParticleFreezeTransitionOverride_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    62;
 
   friend void swap(CUserMsg_ParticleManager_ParticleFreezeTransitionOverride& a, CUserMsg_ParticleManager_ParticleFreezeTransitionOverride& b) {
     a.Swap(&b);
@@ -12591,7 +12781,7 @@ class CUserMsg_ParticleManager_FreezeParticleInvolving final :
                &_CUserMsg_ParticleManager_FreezeParticleInvolving_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    63;
 
   friend void swap(CUserMsg_ParticleManager_FreezeParticleInvolving& a, CUserMsg_ParticleManager_FreezeParticleInvolving& b) {
     a.Swap(&b);
@@ -12781,7 +12971,7 @@ class CUserMsg_ParticleManager_AddModellistOverrideElement final :
                &_CUserMsg_ParticleManager_AddModellistOverrideElement_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    64;
 
   friend void swap(CUserMsg_ParticleManager_AddModellistOverrideElement& a, CUserMsg_ParticleManager_AddModellistOverrideElement& b) {
     a.Swap(&b);
@@ -12976,7 +13166,7 @@ class CUserMsg_ParticleManager_ClearModellistOverride final :
                &_CUserMsg_ParticleManager_ClearModellistOverride_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    65;
 
   friend void swap(CUserMsg_ParticleManager_ClearModellistOverride& a, CUserMsg_ParticleManager_ClearModellistOverride& b) {
     a.Swap(&b);
@@ -13136,7 +13326,7 @@ class CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue fi
                &_CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    66;
 
   friend void swap(CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue& a, CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue& b) {
     a.Swap(&b);
@@ -13311,7 +13501,7 @@ class CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue f
                &_CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    67;
 
   friend void swap(CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue& a, CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue& b) {
     a.Swap(&b);
@@ -13491,7 +13681,7 @@ class CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValu
                &_CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    68;
 
   friend void swap(CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue& a, CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue& b) {
     a.Swap(&b);
@@ -13691,7 +13881,7 @@ class CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext final
                &_CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    69;
 
   friend void swap(CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext& a, CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext& b) {
     a.Swap(&b);
@@ -13866,7 +14056,7 @@ class CUserMsg_ParticleManager_SetParticleNamedValueContext final :
                &_CUserMsg_ParticleManager_SetParticleNamedValueContext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    70;
 
   friend void swap(CUserMsg_ParticleManager_SetParticleNamedValueContext& a, CUserMsg_ParticleManager_SetParticleNamedValueContext& b) {
     a.Swap(&b);
@@ -14095,7 +14285,7 @@ class CUserMsg_ParticleManager_CreatePhysicsSim final :
                &_CUserMsg_ParticleManager_CreatePhysicsSim_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    71;
 
   friend void swap(CUserMsg_ParticleManager_CreatePhysicsSim& a, CUserMsg_ParticleManager_CreatePhysicsSim& b) {
     a.Swap(&b);
@@ -14169,8 +14359,9 @@ class CUserMsg_ParticleManager_CreatePhysicsSim final :
 
   enum : int {
     kPropGroupNameFieldNumber = 1,
-    kUseHighQualitySimulationFieldNumber = 2,
     kMaxParticleCountFieldNumber = 3,
+    kUseHighQualitySimulationFieldNumber = 2,
+    kReuseExistingSimsFieldNumber = 4,
   };
   // optional string prop_group_name = 1;
   bool has_prop_group_name() const;
@@ -14190,19 +14381,6 @@ class CUserMsg_ParticleManager_CreatePhysicsSim final :
   std::string* _internal_mutable_prop_group_name();
   public:
 
-  // optional bool use_high_quality_simulation = 2;
-  bool has_use_high_quality_simulation() const;
-  private:
-  bool _internal_has_use_high_quality_simulation() const;
-  public:
-  void clear_use_high_quality_simulation();
-  bool use_high_quality_simulation() const;
-  void set_use_high_quality_simulation(bool value);
-  private:
-  bool _internal_use_high_quality_simulation() const;
-  void _internal_set_use_high_quality_simulation(bool value);
-  public:
-
   // optional uint32 max_particle_count = 3;
   bool has_max_particle_count() const;
   private:
@@ -14216,6 +14394,32 @@ class CUserMsg_ParticleManager_CreatePhysicsSim final :
   void _internal_set_max_particle_count(uint32_t value);
   public:
 
+  // optional bool use_high_quality_simulation = 2;
+  bool has_use_high_quality_simulation() const;
+  private:
+  bool _internal_has_use_high_quality_simulation() const;
+  public:
+  void clear_use_high_quality_simulation();
+  bool use_high_quality_simulation() const;
+  void set_use_high_quality_simulation(bool value);
+  private:
+  bool _internal_use_high_quality_simulation() const;
+  void _internal_set_use_high_quality_simulation(bool value);
+  public:
+
+  // optional bool reuse_existing_sims = 4;
+  bool has_reuse_existing_sims() const;
+  private:
+  bool _internal_has_reuse_existing_sims() const;
+  public:
+  void clear_reuse_existing_sims();
+  bool reuse_existing_sims() const;
+  void set_reuse_existing_sims(bool value);
+  private:
+  bool _internal_reuse_existing_sims() const;
+  void _internal_set_reuse_existing_sims(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:CUserMsg_ParticleManager.CreatePhysicsSim)
  private:
   class _Internal;
@@ -14227,8 +14431,9 @@ class CUserMsg_ParticleManager_CreatePhysicsSim final :
     ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr prop_group_name_;
-    bool use_high_quality_simulation_;
     uint32_t max_particle_count_;
+    bool use_high_quality_simulation_;
+    bool reuse_existing_sims_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_usermessages_2eproto;
@@ -14289,7 +14494,7 @@ class CUserMsg_ParticleManager_DestroyPhysicsSim final :
                &_CUserMsg_ParticleManager_DestroyPhysicsSim_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    71;
+    72;
 
   friend void swap(CUserMsg_ParticleManager_DestroyPhysicsSim& a, CUserMsg_ParticleManager_DestroyPhysicsSim& b) {
     a.Swap(&b);
@@ -14415,7 +14620,7 @@ class CUserMsg_ParticleManager_CreateSmokeGrid final :
                &_CUserMsg_ParticleManager_CreateSmokeGrid_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    72;
+    73;
 
   friend void swap(CUserMsg_ParticleManager_CreateSmokeGrid& a, CUserMsg_ParticleManager_CreateSmokeGrid& b) {
     a.Swap(&b);
@@ -14580,7 +14785,7 @@ class CUserMsg_ParticleManager_SetVData final :
                &_CUserMsg_ParticleManager_SetVData_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    73;
+    74;
 
   friend void swap(CUserMsg_ParticleManager_SetVData& a, CUserMsg_ParticleManager_SetVData& b) {
     a.Swap(&b);
@@ -14745,7 +14950,7 @@ class CUserMsg_ParticleManager_SetMaterialOverride final :
                &_CUserMsg_ParticleManager_SetMaterialOverride_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    74;
+    75;
 
   friend void swap(CUserMsg_ParticleManager_SetMaterialOverride& a, CUserMsg_ParticleManager_SetMaterialOverride& b) {
     a.Swap(&b);
@@ -14925,7 +15130,7 @@ class CUserMsg_ParticleManager_AddFan final :
                &_CUserMsg_ParticleManager_AddFan_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    75;
+    76;
 
   friend void swap(CUserMsg_ParticleManager_AddFan& a, CUserMsg_ParticleManager_AddFan& b) {
     a.Swap(&b);
@@ -15375,7 +15580,7 @@ class CUserMsg_ParticleManager_UpdateFan final :
                &_CUserMsg_ParticleManager_UpdateFan_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    76;
+    77;
 
   friend void swap(CUserMsg_ParticleManager_UpdateFan& a, CUserMsg_ParticleManager_UpdateFan& b) {
     a.Swap(&b);
@@ -15649,7 +15854,7 @@ class CUserMsg_ParticleManager_RemoveFan final :
                &_CUserMsg_ParticleManager_RemoveFan_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    77;
+    78;
 
   friend void swap(CUserMsg_ParticleManager_RemoveFan& a, CUserMsg_ParticleManager_RemoveFan& b) {
     a.Swap(&b);
@@ -15775,7 +15980,7 @@ class CUserMsg_ParticleManager_SetParticleClusterGrowth final :
                &_CUserMsg_ParticleManager_SetParticleClusterGrowth_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    78;
+    79;
 
   friend void swap(CUserMsg_ParticleManager_SetParticleClusterGrowth& a, CUserMsg_ParticleManager_SetParticleClusterGrowth& b) {
     a.Swap(&b);
@@ -15955,7 +16160,7 @@ class CUserMsg_ParticleManager final :
                &_CUserMsg_ParticleManager_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    79;
+    80;
 
   friend void swap(CUserMsg_ParticleManager& a, CUserMsg_ParticleManager& b) {
     a.Swap(&b);
@@ -16048,6 +16253,7 @@ class CUserMsg_ParticleManager final :
   typedef CUserMsg_ParticleManager_SetParticleText SetParticleText;
   typedef CUserMsg_ParticleManager_SetTextureAttribute SetTextureAttribute;
   typedef CUserMsg_ParticleManager_SetOverrideTexture SetOverrideTexture;
+  typedef CUserMsg_ParticleManager_SetControlPointClientSnapshot SetControlPointClientSnapshot;
   typedef CUserMsg_ParticleManager_SetSceneObjectGenericFlag SetSceneObjectGenericFlag;
   typedef CUserMsg_ParticleManager_SetSceneObjectTintAndDesat SetSceneObjectTintAndDesat;
   typedef CUserMsg_ParticleManager_ParticleSkipToTime ParticleSkipToTime;
@@ -16111,6 +16317,7 @@ class CUserMsg_ParticleManager final :
     kRemoveFanFieldNumber = 42,
     kCreateSmokeGridFieldNumber = 43,
     kSetOverrideTextureFieldNumber = 44,
+    kSetControlPointClientSnapshotFieldNumber = 45,
     kTypeFieldNumber = 1,
     kIndexFieldNumber = 2,
   };
@@ -16852,6 +17059,24 @@ class CUserMsg_ParticleManager final :
       ::CUserMsg_ParticleManager_SetOverrideTexture* set_override_texture);
   ::CUserMsg_ParticleManager_SetOverrideTexture* unsafe_arena_release_set_override_texture();
 
+  // optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;
+  bool has_set_control_point_client_snapshot() const;
+  private:
+  bool _internal_has_set_control_point_client_snapshot() const;
+  public:
+  void clear_set_control_point_client_snapshot();
+  const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot& set_control_point_client_snapshot() const;
+  PROTOBUF_NODISCARD ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* release_set_control_point_client_snapshot();
+  ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* mutable_set_control_point_client_snapshot();
+  void set_allocated_set_control_point_client_snapshot(::CUserMsg_ParticleManager_SetControlPointClientSnapshot* set_control_point_client_snapshot);
+  private:
+  const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot& _internal_set_control_point_client_snapshot() const;
+  ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* _internal_mutable_set_control_point_client_snapshot();
+  public:
+  void unsafe_arena_set_allocated_set_control_point_client_snapshot(
+      ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* set_control_point_client_snapshot);
+  ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* unsafe_arena_release_set_control_point_client_snapshot();
+
   // optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];
   bool has_type() const;
   private:
@@ -17121,6 +17346,7 @@ class CUserMsg_ParticleManager final :
     ::CUserMsg_ParticleManager_RemoveFan* remove_fan_;
     ::CUserMsg_ParticleManager_CreateSmokeGrid* create_smoke_grid_;
     ::CUserMsg_ParticleManager_SetOverrideTexture* set_override_texture_;
+    ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* set_control_point_client_snapshot_;
     int type_;
     uint32_t index_;
   };
@@ -17184,7 +17410,7 @@ class CUserMsg_HudError final :
                &_CUserMsg_HudError_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    80;
+    81;
 
   friend void swap(CUserMsg_HudError& a, CUserMsg_HudError& b) {
     a.Swap(&b);
@@ -17344,7 +17570,7 @@ class CUserMsg_CustomGameEvent final :
                &_CUserMsg_CustomGameEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    81;
+    82;
 
   friend void swap(CUserMsg_CustomGameEvent& a, CUserMsg_CustomGameEvent& b) {
     a.Swap(&b);
@@ -17529,7 +17755,7 @@ class CUserMessageHapticsManagerPulse final :
                &_CUserMessageHapticsManagerPulse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    82;
+    83;
 
   friend void swap(CUserMessageHapticsManagerPulse& a, CUserMessageHapticsManagerPulse& b) {
     a.Swap(&b);
@@ -17734,7 +17960,7 @@ class CUserMessageHapticsManagerEffect final :
                &_CUserMessageHapticsManagerEffect_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    83;
+    84;
 
   friend void swap(CUserMessageHapticsManagerEffect& a, CUserMessageHapticsManagerEffect& b) {
     a.Swap(&b);
@@ -17924,7 +18150,7 @@ class CUserMessageAnimStateGraphState final :
                &_CUserMessageAnimStateGraphState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    84;
+    85;
 
   friend void swap(CUserMessageAnimStateGraphState& a, CUserMessageAnimStateGraphState& b) {
     a.Swap(&b);
@@ -18104,7 +18330,7 @@ class CUserMessageUpdateCssClasses final :
                &_CUserMessageUpdateCssClasses_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    85;
+    86;
 
   friend void swap(CUserMessageUpdateCssClasses& a, CUserMessageUpdateCssClasses& b) {
     a.Swap(&b);
@@ -18299,7 +18525,7 @@ class CUserMessageServerFrameTime final :
                &_CUserMessageServerFrameTime_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    86;
+    87;
 
   friend void swap(CUserMessageServerFrameTime& a, CUserMessageServerFrameTime& b) {
     a.Swap(&b);
@@ -18459,7 +18685,7 @@ class CUserMessageLagCompensationError final :
                &_CUserMessageLagCompensationError_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    87;
+    88;
 
   friend void swap(CUserMessageLagCompensationError& a, CUserMessageLagCompensationError& b) {
     a.Swap(&b);
@@ -18619,7 +18845,7 @@ class CUserMessageRequestDllStatus final :
                &_CUserMessageRequestDllStatus_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    88;
+    89;
 
   friend void swap(CUserMessageRequestDllStatus& a, CUserMessageRequestDllStatus& b) {
     a.Swap(&b);
@@ -18799,7 +19025,7 @@ class CUserMessageRequestUtilAction final :
                &_CUserMessageRequestUtilAction_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    89;
+    90;
 
   friend void swap(CUserMessageRequestUtilAction& a, CUserMessageRequestUtilAction& b) {
     a.Swap(&b);
@@ -19019,7 +19245,7 @@ class CUserMessage_UtilMsg_Response_ItemDetail final :
                &_CUserMessage_UtilMsg_Response_ItemDetail_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    90;
+    91;
 
   friend void swap(CUserMessage_UtilMsg_Response_ItemDetail& a, CUserMessage_UtilMsg_Response_ItemDetail& b) {
     a.Swap(&b);
@@ -19229,7 +19455,7 @@ class CUserMessage_UtilMsg_Response final :
                &_CUserMessage_UtilMsg_Response_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    91;
+    92;
 
   friend void swap(CUserMessage_UtilMsg_Response& a, CUserMessage_UtilMsg_Response& b) {
     a.Swap(&b);
@@ -19579,7 +19805,7 @@ class CUserMessage_DllStatus_CVDiagnostic final :
                &_CUserMessage_DllStatus_CVDiagnostic_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    92;
+    93;
 
   friend void swap(CUserMessage_DllStatus_CVDiagnostic& a, CUserMessage_DllStatus_CVDiagnostic& b) {
     a.Swap(&b);
@@ -19789,7 +20015,7 @@ class CUserMessage_DllStatus_CModule final :
                &_CUserMessage_DllStatus_CModule_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    93;
+    94;
 
   friend void swap(CUserMessage_DllStatus_CModule& a, CUserMessage_DllStatus_CModule& b) {
     a.Swap(&b);
@@ -19999,7 +20225,7 @@ class CUserMessage_DllStatus final :
                &_CUserMessage_DllStatus_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    94;
+    95;
 
   friend void swap(CUserMessage_DllStatus& a, CUserMessage_DllStatus& b) {
     a.Swap(&b);
@@ -20287,7 +20513,7 @@ class CUserMessageRequestInventory final :
                &_CUserMessageRequestInventory_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    95;
+    96;
 
   friend void swap(CUserMessageRequestInventory& a, CUserMessageRequestInventory& b) {
     a.Swap(&b);
@@ -20477,7 +20703,7 @@ class CUserMessage_Inventory_Response_InventoryDetail final :
                &_CUserMessage_Inventory_Response_InventoryDetail_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    96;
+    97;
 
   friend void swap(CUserMessage_Inventory_Response_InventoryDetail& a, CUserMessage_Inventory_Response_InventoryDetail& b) {
     a.Swap(&b);
@@ -20782,7 +21008,7 @@ class CUserMessage_Inventory_Response final :
                &_CUserMessage_Inventory_Response_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    97;
+    98;
 
   friend void swap(CUserMessage_Inventory_Response& a, CUserMessage_Inventory_Response& b) {
     a.Swap(&b);
@@ -21139,7 +21365,7 @@ class CUserMessageRequestDiagnostic_Diagnostic final :
                &_CUserMessageRequestDiagnostic_Diagnostic_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    98;
+    99;
 
   friend void swap(CUserMessageRequestDiagnostic_Diagnostic& a, CUserMessageRequestDiagnostic_Diagnostic& b) {
     a.Swap(&b);
@@ -21494,7 +21720,7 @@ class CUserMessageRequestDiagnostic final :
                &_CUserMessageRequestDiagnostic_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    99;
+    100;
 
   friend void swap(CUserMessageRequestDiagnostic& a, CUserMessageRequestDiagnostic& b) {
     a.Swap(&b);
@@ -21660,7 +21886,7 @@ class CUserMessage_Diagnostic_Response_Diagnostic final :
                &_CUserMessage_Diagnostic_Response_Diagnostic_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    100;
+    101;
 
   friend void swap(CUserMessage_Diagnostic_Response_Diagnostic& a, CUserMessage_Diagnostic_Response_Diagnostic& b) {
     a.Swap(&b);
@@ -22050,7 +22276,7 @@ class CUserMessage_Diagnostic_Response final :
                &_CUserMessage_Diagnostic_Response_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    101;
+    102;
 
   friend void swap(CUserMessage_Diagnostic_Response& a, CUserMessage_Diagnostic_Response& b) {
     a.Swap(&b);
@@ -22292,7 +22518,7 @@ class CUserMessage_ExtraUserData final :
                &_CUserMessage_ExtraUserData_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    102;
+    103;
 
   friend void swap(CUserMessage_ExtraUserData& a, CUserMessage_ExtraUserData& b) {
     a.Swap(&b);
@@ -22534,7 +22760,7 @@ class CUserMessage_NotifyResponseFound_Criteria final :
                &_CUserMessage_NotifyResponseFound_Criteria_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    103;
+    104;
 
   friend void swap(CUserMessage_NotifyResponseFound_Criteria& a, CUserMessage_NotifyResponseFound_Criteria& b) {
     a.Swap(&b);
@@ -22714,7 +22940,7 @@ class CUserMessage_NotifyResponseFound final :
                &_CUserMessage_NotifyResponseFound_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    104;
+    105;
 
   friend void swap(CUserMessage_NotifyResponseFound& a, CUserMessage_NotifyResponseFound& b) {
     a.Swap(&b);
@@ -23120,7 +23346,7 @@ class CUserMessage_PlayResponseConditional final :
                &_CUserMessage_PlayResponseConditional_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    105;
+    106;
 
   friend void swap(CUserMessage_PlayResponseConditional& a, CUserMessage_PlayResponseConditional& b) {
     a.Swap(&b);
@@ -23374,7 +23600,7 @@ class CUserMessage_UsageReport final :
                &_CUserMessage_UsageReport_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    106;
+    107;
 
   friend void swap(CUserMessage_UsageReport& a, CUserMessage_UsageReport& b) {
     a.Swap(&b);
@@ -23539,7 +23765,7 @@ class CUserMessage_RemoteServerCommand final :
                &_CUserMessage_RemoteServerCommand_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    107;
+    108;
 
   friend void swap(CUserMessage_RemoteServerCommand& a, CUserMessage_RemoteServerCommand& b) {
     a.Swap(&b);
@@ -23809,7 +24035,7 @@ class CUserMessageRemoteServerResponse final :
                &_CUserMessageRemoteServerResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    108;
+    109;
 
   friend void swap(CUserMessageRemoteServerResponse& a, CUserMessageRemoteServerResponse& b) {
     a.Swap(&b);
@@ -23984,6 +24210,190 @@ class CUserMessageRemoteServerResponse final :
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr request_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr results_;
     int command_result_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_usermessages_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CUserMessageEntitySpawnGroupChanged final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CUserMessageEntitySpawnGroupChanged) */ {
+ public:
+  inline CUserMessageEntitySpawnGroupChanged() : CUserMessageEntitySpawnGroupChanged(nullptr) {}
+  ~CUserMessageEntitySpawnGroupChanged() override;
+  explicit PROTOBUF_CONSTEXPR CUserMessageEntitySpawnGroupChanged(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CUserMessageEntitySpawnGroupChanged(const CUserMessageEntitySpawnGroupChanged& from);
+  CUserMessageEntitySpawnGroupChanged(CUserMessageEntitySpawnGroupChanged&& from) noexcept
+    : CUserMessageEntitySpawnGroupChanged() {
+    *this = ::std::move(from);
+  }
+
+  inline CUserMessageEntitySpawnGroupChanged& operator=(const CUserMessageEntitySpawnGroupChanged& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CUserMessageEntitySpawnGroupChanged& operator=(CUserMessageEntitySpawnGroupChanged&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CUserMessageEntitySpawnGroupChanged& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CUserMessageEntitySpawnGroupChanged* internal_default_instance() {
+    return reinterpret_cast<const CUserMessageEntitySpawnGroupChanged*>(
+               &_CUserMessageEntitySpawnGroupChanged_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    110;
+
+  friend void swap(CUserMessageEntitySpawnGroupChanged& a, CUserMessageEntitySpawnGroupChanged& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CUserMessageEntitySpawnGroupChanged* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CUserMessageEntitySpawnGroupChanged* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CUserMessageEntitySpawnGroupChanged* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CUserMessageEntitySpawnGroupChanged>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CUserMessageEntitySpawnGroupChanged& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CUserMessageEntitySpawnGroupChanged& from) {
+    CUserMessageEntitySpawnGroupChanged::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CUserMessageEntitySpawnGroupChanged* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CUserMessageEntitySpawnGroupChanged";
+  }
+  protected:
+  explicit CUserMessageEntitySpawnGroupChanged(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kEntityHandlesFieldNumber = 2,
+    kSpawnGroupHandleFieldNumber = 1,
+  };
+  // repeated uint32 entity_handles = 2;
+  int entity_handles_size() const;
+  private:
+  int _internal_entity_handles_size() const;
+  public:
+  void clear_entity_handles();
+  private:
+  uint32_t _internal_entity_handles(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      _internal_entity_handles() const;
+  void _internal_add_entity_handles(uint32_t value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      _internal_mutable_entity_handles();
+  public:
+  uint32_t entity_handles(int index) const;
+  void set_entity_handles(int index, uint32_t value);
+  void add_entity_handles(uint32_t value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      entity_handles() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      mutable_entity_handles();
+
+  // optional uint32 spawn_group_handle = 1;
+  bool has_spawn_group_handle() const;
+  private:
+  bool _internal_has_spawn_group_handle() const;
+  public:
+  void clear_spawn_group_handle();
+  uint32_t spawn_group_handle() const;
+  void set_spawn_group_handle(uint32_t value);
+  private:
+  uint32_t _internal_spawn_group_handle() const;
+  void _internal_set_spawn_group_handle(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CUserMessageEntitySpawnGroupChanged)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t > entity_handles_;
+    uint32_t spawn_group_handle_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_usermessages_2eproto;
@@ -31525,6 +31935,106 @@ inline void CUserMsg_ParticleManager_SetOverrideTexture::set_allocated_texture_n
 
 // -------------------------------------------------------------------
 
+// CUserMsg_ParticleManager_SetControlPointClientSnapshot
+
+// optional int32 control_point = 1;
+inline bool CUserMsg_ParticleManager_SetControlPointClientSnapshot::_internal_has_control_point() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CUserMsg_ParticleManager_SetControlPointClientSnapshot::has_control_point() const {
+  return _internal_has_control_point();
+}
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::clear_control_point() {
+  _impl_.control_point_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline int32_t CUserMsg_ParticleManager_SetControlPointClientSnapshot::_internal_control_point() const {
+  return _impl_.control_point_;
+}
+inline int32_t CUserMsg_ParticleManager_SetControlPointClientSnapshot::control_point() const {
+  // @@protoc_insertion_point(field_get:CUserMsg_ParticleManager.SetControlPointClientSnapshot.control_point)
+  return _internal_control_point();
+}
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::_internal_set_control_point(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.control_point_ = value;
+}
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::set_control_point(int32_t value) {
+  _internal_set_control_point(value);
+  // @@protoc_insertion_point(field_set:CUserMsg_ParticleManager.SetControlPointClientSnapshot.control_point)
+}
+
+// optional string snapshot_name = 2;
+inline bool CUserMsg_ParticleManager_SetControlPointClientSnapshot::_internal_has_snapshot_name() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CUserMsg_ParticleManager_SetControlPointClientSnapshot::has_snapshot_name() const {
+  return _internal_has_snapshot_name();
+}
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::clear_snapshot_name() {
+  _impl_.snapshot_name_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline const std::string& CUserMsg_ParticleManager_SetControlPointClientSnapshot::snapshot_name() const {
+  // @@protoc_insertion_point(field_get:CUserMsg_ParticleManager.SetControlPointClientSnapshot.snapshot_name)
+  return _internal_snapshot_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void CUserMsg_ParticleManager_SetControlPointClientSnapshot::set_snapshot_name(ArgT0&& arg0, ArgT... args) {
+ _impl_._has_bits_[0] |= 0x00000001u;
+ _impl_.snapshot_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:CUserMsg_ParticleManager.SetControlPointClientSnapshot.snapshot_name)
+}
+inline std::string* CUserMsg_ParticleManager_SetControlPointClientSnapshot::mutable_snapshot_name() {
+  std::string* _s = _internal_mutable_snapshot_name();
+  // @@protoc_insertion_point(field_mutable:CUserMsg_ParticleManager.SetControlPointClientSnapshot.snapshot_name)
+  return _s;
+}
+inline const std::string& CUserMsg_ParticleManager_SetControlPointClientSnapshot::_internal_snapshot_name() const {
+  return _impl_.snapshot_name_.Get();
+}
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::_internal_set_snapshot_name(const std::string& value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.snapshot_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* CUserMsg_ParticleManager_SetControlPointClientSnapshot::_internal_mutable_snapshot_name() {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  return _impl_.snapshot_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* CUserMsg_ParticleManager_SetControlPointClientSnapshot::release_snapshot_name() {
+  // @@protoc_insertion_point(field_release:CUserMsg_ParticleManager.SetControlPointClientSnapshot.snapshot_name)
+  if (!_internal_has_snapshot_name()) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  auto* p = _impl_.snapshot_name_.Release();
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.snapshot_name_.IsDefault()) {
+    _impl_.snapshot_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  return p;
+}
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::set_allocated_snapshot_name(std::string* snapshot_name) {
+  if (snapshot_name != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  _impl_.snapshot_name_.SetAllocated(snapshot_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.snapshot_name_.IsDefault()) {
+    _impl_.snapshot_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:CUserMsg_ParticleManager.SetControlPointClientSnapshot.snapshot_name)
+}
+
+// -------------------------------------------------------------------
+
 // CUserMsg_ParticleManager_SetSceneObjectGenericFlag
 
 // optional bool flag_value = 1;
@@ -32642,7 +33152,7 @@ inline void CUserMsg_ParticleManager_CreatePhysicsSim::set_allocated_prop_group_
 
 // optional bool use_high_quality_simulation = 2;
 inline bool CUserMsg_ParticleManager_CreatePhysicsSim::_internal_has_use_high_quality_simulation() const {
-  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
   return value;
 }
 inline bool CUserMsg_ParticleManager_CreatePhysicsSim::has_use_high_quality_simulation() const {
@@ -32650,7 +33160,7 @@ inline bool CUserMsg_ParticleManager_CreatePhysicsSim::has_use_high_quality_simu
 }
 inline void CUserMsg_ParticleManager_CreatePhysicsSim::clear_use_high_quality_simulation() {
   _impl_.use_high_quality_simulation_ = false;
-  _impl_._has_bits_[0] &= ~0x00000002u;
+  _impl_._has_bits_[0] &= ~0x00000004u;
 }
 inline bool CUserMsg_ParticleManager_CreatePhysicsSim::_internal_use_high_quality_simulation() const {
   return _impl_.use_high_quality_simulation_;
@@ -32660,7 +33170,7 @@ inline bool CUserMsg_ParticleManager_CreatePhysicsSim::use_high_quality_simulati
   return _internal_use_high_quality_simulation();
 }
 inline void CUserMsg_ParticleManager_CreatePhysicsSim::_internal_set_use_high_quality_simulation(bool value) {
-  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_._has_bits_[0] |= 0x00000004u;
   _impl_.use_high_quality_simulation_ = value;
 }
 inline void CUserMsg_ParticleManager_CreatePhysicsSim::set_use_high_quality_simulation(bool value) {
@@ -32670,7 +33180,7 @@ inline void CUserMsg_ParticleManager_CreatePhysicsSim::set_use_high_quality_simu
 
 // optional uint32 max_particle_count = 3;
 inline bool CUserMsg_ParticleManager_CreatePhysicsSim::_internal_has_max_particle_count() const {
-  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
   return value;
 }
 inline bool CUserMsg_ParticleManager_CreatePhysicsSim::has_max_particle_count() const {
@@ -32678,7 +33188,7 @@ inline bool CUserMsg_ParticleManager_CreatePhysicsSim::has_max_particle_count() 
 }
 inline void CUserMsg_ParticleManager_CreatePhysicsSim::clear_max_particle_count() {
   _impl_.max_particle_count_ = 0u;
-  _impl_._has_bits_[0] &= ~0x00000004u;
+  _impl_._has_bits_[0] &= ~0x00000002u;
 }
 inline uint32_t CUserMsg_ParticleManager_CreatePhysicsSim::_internal_max_particle_count() const {
   return _impl_.max_particle_count_;
@@ -32688,12 +33198,40 @@ inline uint32_t CUserMsg_ParticleManager_CreatePhysicsSim::max_particle_count() 
   return _internal_max_particle_count();
 }
 inline void CUserMsg_ParticleManager_CreatePhysicsSim::_internal_set_max_particle_count(uint32_t value) {
-  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_._has_bits_[0] |= 0x00000002u;
   _impl_.max_particle_count_ = value;
 }
 inline void CUserMsg_ParticleManager_CreatePhysicsSim::set_max_particle_count(uint32_t value) {
   _internal_set_max_particle_count(value);
   // @@protoc_insertion_point(field_set:CUserMsg_ParticleManager.CreatePhysicsSim.max_particle_count)
+}
+
+// optional bool reuse_existing_sims = 4;
+inline bool CUserMsg_ParticleManager_CreatePhysicsSim::_internal_has_reuse_existing_sims() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool CUserMsg_ParticleManager_CreatePhysicsSim::has_reuse_existing_sims() const {
+  return _internal_has_reuse_existing_sims();
+}
+inline void CUserMsg_ParticleManager_CreatePhysicsSim::clear_reuse_existing_sims() {
+  _impl_.reuse_existing_sims_ = false;
+  _impl_._has_bits_[0] &= ~0x00000008u;
+}
+inline bool CUserMsg_ParticleManager_CreatePhysicsSim::_internal_reuse_existing_sims() const {
+  return _impl_.reuse_existing_sims_;
+}
+inline bool CUserMsg_ParticleManager_CreatePhysicsSim::reuse_existing_sims() const {
+  // @@protoc_insertion_point(field_get:CUserMsg_ParticleManager.CreatePhysicsSim.reuse_existing_sims)
+  return _internal_reuse_existing_sims();
+}
+inline void CUserMsg_ParticleManager_CreatePhysicsSim::_internal_set_reuse_existing_sims(bool value) {
+  _impl_._has_bits_[0] |= 0x00000008u;
+  _impl_.reuse_existing_sims_ = value;
+}
+inline void CUserMsg_ParticleManager_CreatePhysicsSim::set_reuse_existing_sims(bool value) {
+  _internal_set_reuse_existing_sims(value);
+  // @@protoc_insertion_point(field_set:CUserMsg_ParticleManager.CreatePhysicsSim.reuse_existing_sims)
 }
 
 // -------------------------------------------------------------------
@@ -34451,7 +34989,7 @@ inline void CUserMsg_ParticleManager_SetParticleClusterGrowth::set_allocated_ori
 
 // optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];
 inline bool CUserMsg_ParticleManager::_internal_has_type() const {
-  bool value = (_impl_._has_bits_[1] & 0x00000200u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00000400u) != 0;
   return value;
 }
 inline bool CUserMsg_ParticleManager::has_type() const {
@@ -34459,7 +34997,7 @@ inline bool CUserMsg_ParticleManager::has_type() const {
 }
 inline void CUserMsg_ParticleManager::clear_type() {
   _impl_.type_ = 0;
-  _impl_._has_bits_[1] &= ~0x00000200u;
+  _impl_._has_bits_[1] &= ~0x00000400u;
 }
 inline ::PARTICLE_MESSAGE CUserMsg_ParticleManager::_internal_type() const {
   return static_cast< ::PARTICLE_MESSAGE >(_impl_.type_);
@@ -34470,7 +35008,7 @@ inline ::PARTICLE_MESSAGE CUserMsg_ParticleManager::type() const {
 }
 inline void CUserMsg_ParticleManager::_internal_set_type(::PARTICLE_MESSAGE value) {
   assert(::PARTICLE_MESSAGE_IsValid(value));
-  _impl_._has_bits_[1] |= 0x00000200u;
+  _impl_._has_bits_[1] |= 0x00000400u;
   _impl_.type_ = value;
 }
 inline void CUserMsg_ParticleManager::set_type(::PARTICLE_MESSAGE value) {
@@ -34480,7 +35018,7 @@ inline void CUserMsg_ParticleManager::set_type(::PARTICLE_MESSAGE value) {
 
 // optional uint32 index = 2;
 inline bool CUserMsg_ParticleManager::_internal_has_index() const {
-  bool value = (_impl_._has_bits_[1] & 0x00000400u) != 0;
+  bool value = (_impl_._has_bits_[1] & 0x00000800u) != 0;
   return value;
 }
 inline bool CUserMsg_ParticleManager::has_index() const {
@@ -34488,7 +35026,7 @@ inline bool CUserMsg_ParticleManager::has_index() const {
 }
 inline void CUserMsg_ParticleManager::clear_index() {
   _impl_.index_ = 0u;
-  _impl_._has_bits_[1] &= ~0x00000400u;
+  _impl_._has_bits_[1] &= ~0x00000800u;
 }
 inline uint32_t CUserMsg_ParticleManager::_internal_index() const {
   return _impl_.index_;
@@ -34498,7 +35036,7 @@ inline uint32_t CUserMsg_ParticleManager::index() const {
   return _internal_index();
 }
 inline void CUserMsg_ParticleManager::_internal_set_index(uint32_t value) {
-  _impl_._has_bits_[1] |= 0x00000400u;
+  _impl_._has_bits_[1] |= 0x00000800u;
   _impl_.index_ = value;
 }
 inline void CUserMsg_ParticleManager::set_index(uint32_t value) {
@@ -38194,6 +38732,96 @@ inline void CUserMsg_ParticleManager::set_allocated_set_override_texture(::CUser
   }
   _impl_.set_override_texture_ = set_override_texture;
   // @@protoc_insertion_point(field_set_allocated:CUserMsg_ParticleManager.set_override_texture)
+}
+
+// optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;
+inline bool CUserMsg_ParticleManager::_internal_has_set_control_point_client_snapshot() const {
+  bool value = (_impl_._has_bits_[1] & 0x00000200u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.set_control_point_client_snapshot_ != nullptr);
+  return value;
+}
+inline bool CUserMsg_ParticleManager::has_set_control_point_client_snapshot() const {
+  return _internal_has_set_control_point_client_snapshot();
+}
+inline void CUserMsg_ParticleManager::clear_set_control_point_client_snapshot() {
+  if (_impl_.set_control_point_client_snapshot_ != nullptr) _impl_.set_control_point_client_snapshot_->Clear();
+  _impl_._has_bits_[1] &= ~0x00000200u;
+}
+inline const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot& CUserMsg_ParticleManager::_internal_set_control_point_client_snapshot() const {
+  const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* p = _impl_.set_control_point_client_snapshot_;
+  return p != nullptr ? *p : reinterpret_cast<const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot&>(
+      ::_CUserMsg_ParticleManager_SetControlPointClientSnapshot_default_instance_);
+}
+inline const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot& CUserMsg_ParticleManager::set_control_point_client_snapshot() const {
+  // @@protoc_insertion_point(field_get:CUserMsg_ParticleManager.set_control_point_client_snapshot)
+  return _internal_set_control_point_client_snapshot();
+}
+inline void CUserMsg_ParticleManager::unsafe_arena_set_allocated_set_control_point_client_snapshot(
+    ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* set_control_point_client_snapshot) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.set_control_point_client_snapshot_);
+  }
+  _impl_.set_control_point_client_snapshot_ = set_control_point_client_snapshot;
+  if (set_control_point_client_snapshot) {
+    _impl_._has_bits_[1] |= 0x00000200u;
+  } else {
+    _impl_._has_bits_[1] &= ~0x00000200u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CUserMsg_ParticleManager.set_control_point_client_snapshot)
+}
+inline ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* CUserMsg_ParticleManager::release_set_control_point_client_snapshot() {
+  _impl_._has_bits_[1] &= ~0x00000200u;
+  ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* temp = _impl_.set_control_point_client_snapshot_;
+  _impl_.set_control_point_client_snapshot_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* CUserMsg_ParticleManager::unsafe_arena_release_set_control_point_client_snapshot() {
+  // @@protoc_insertion_point(field_release:CUserMsg_ParticleManager.set_control_point_client_snapshot)
+  _impl_._has_bits_[1] &= ~0x00000200u;
+  ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* temp = _impl_.set_control_point_client_snapshot_;
+  _impl_.set_control_point_client_snapshot_ = nullptr;
+  return temp;
+}
+inline ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* CUserMsg_ParticleManager::_internal_mutable_set_control_point_client_snapshot() {
+  _impl_._has_bits_[1] |= 0x00000200u;
+  if (_impl_.set_control_point_client_snapshot_ == nullptr) {
+    auto* p = CreateMaybeMessage<::CUserMsg_ParticleManager_SetControlPointClientSnapshot>(GetArenaForAllocation());
+    _impl_.set_control_point_client_snapshot_ = p;
+  }
+  return _impl_.set_control_point_client_snapshot_;
+}
+inline ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* CUserMsg_ParticleManager::mutable_set_control_point_client_snapshot() {
+  ::CUserMsg_ParticleManager_SetControlPointClientSnapshot* _msg = _internal_mutable_set_control_point_client_snapshot();
+  // @@protoc_insertion_point(field_mutable:CUserMsg_ParticleManager.set_control_point_client_snapshot)
+  return _msg;
+}
+inline void CUserMsg_ParticleManager::set_allocated_set_control_point_client_snapshot(::CUserMsg_ParticleManager_SetControlPointClientSnapshot* set_control_point_client_snapshot) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.set_control_point_client_snapshot_;
+  }
+  if (set_control_point_client_snapshot) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(set_control_point_client_snapshot);
+    if (message_arena != submessage_arena) {
+      set_control_point_client_snapshot = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, set_control_point_client_snapshot, submessage_arena);
+    }
+    _impl_._has_bits_[1] |= 0x00000200u;
+  } else {
+    _impl_._has_bits_[1] &= ~0x00000200u;
+  }
+  _impl_.set_control_point_client_snapshot_ = set_control_point_client_snapshot;
+  // @@protoc_insertion_point(field_set_allocated:CUserMsg_ParticleManager.set_control_point_client_snapshot)
 }
 
 // -------------------------------------------------------------------
@@ -44214,9 +44842,92 @@ inline void CUserMessageRemoteServerResponse::set_allocated_results(std::string*
   // @@protoc_insertion_point(field_set_allocated:CUserMessageRemoteServerResponse.results)
 }
 
+// -------------------------------------------------------------------
+
+// CUserMessageEntitySpawnGroupChanged
+
+// optional uint32 spawn_group_handle = 1;
+inline bool CUserMessageEntitySpawnGroupChanged::_internal_has_spawn_group_handle() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CUserMessageEntitySpawnGroupChanged::has_spawn_group_handle() const {
+  return _internal_has_spawn_group_handle();
+}
+inline void CUserMessageEntitySpawnGroupChanged::clear_spawn_group_handle() {
+  _impl_.spawn_group_handle_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t CUserMessageEntitySpawnGroupChanged::_internal_spawn_group_handle() const {
+  return _impl_.spawn_group_handle_;
+}
+inline uint32_t CUserMessageEntitySpawnGroupChanged::spawn_group_handle() const {
+  // @@protoc_insertion_point(field_get:CUserMessageEntitySpawnGroupChanged.spawn_group_handle)
+  return _internal_spawn_group_handle();
+}
+inline void CUserMessageEntitySpawnGroupChanged::_internal_set_spawn_group_handle(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.spawn_group_handle_ = value;
+}
+inline void CUserMessageEntitySpawnGroupChanged::set_spawn_group_handle(uint32_t value) {
+  _internal_set_spawn_group_handle(value);
+  // @@protoc_insertion_point(field_set:CUserMessageEntitySpawnGroupChanged.spawn_group_handle)
+}
+
+// repeated uint32 entity_handles = 2;
+inline int CUserMessageEntitySpawnGroupChanged::_internal_entity_handles_size() const {
+  return _impl_.entity_handles_.size();
+}
+inline int CUserMessageEntitySpawnGroupChanged::entity_handles_size() const {
+  return _internal_entity_handles_size();
+}
+inline void CUserMessageEntitySpawnGroupChanged::clear_entity_handles() {
+  _impl_.entity_handles_.Clear();
+}
+inline uint32_t CUserMessageEntitySpawnGroupChanged::_internal_entity_handles(int index) const {
+  return _impl_.entity_handles_.Get(index);
+}
+inline uint32_t CUserMessageEntitySpawnGroupChanged::entity_handles(int index) const {
+  // @@protoc_insertion_point(field_get:CUserMessageEntitySpawnGroupChanged.entity_handles)
+  return _internal_entity_handles(index);
+}
+inline void CUserMessageEntitySpawnGroupChanged::set_entity_handles(int index, uint32_t value) {
+  _impl_.entity_handles_.Set(index, value);
+  // @@protoc_insertion_point(field_set:CUserMessageEntitySpawnGroupChanged.entity_handles)
+}
+inline void CUserMessageEntitySpawnGroupChanged::_internal_add_entity_handles(uint32_t value) {
+  _impl_.entity_handles_.Add(value);
+}
+inline void CUserMessageEntitySpawnGroupChanged::add_entity_handles(uint32_t value) {
+  _internal_add_entity_handles(value);
+  // @@protoc_insertion_point(field_add:CUserMessageEntitySpawnGroupChanged.entity_handles)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+CUserMessageEntitySpawnGroupChanged::_internal_entity_handles() const {
+  return _impl_.entity_handles_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+CUserMessageEntitySpawnGroupChanged::entity_handles() const {
+  // @@protoc_insertion_point(field_list:CUserMessageEntitySpawnGroupChanged.entity_handles)
+  return _internal_entity_handles();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+CUserMessageEntitySpawnGroupChanged::_internal_mutable_entity_handles() {
+  return &_impl_.entity_handles_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+CUserMessageEntitySpawnGroupChanged::mutable_entity_handles() {
+  // @@protoc_insertion_point(field_mutable_list:CUserMessageEntitySpawnGroupChanged.entity_handles)
+  return _internal_mutable_entity_handles();
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

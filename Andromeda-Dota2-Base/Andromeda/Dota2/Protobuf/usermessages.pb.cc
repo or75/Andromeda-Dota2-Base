@@ -920,6 +920,21 @@ struct CUserMsg_ParticleManager_SetOverrideTextureDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CUserMsg_ParticleManager_SetOverrideTextureDefaultTypeInternal _CUserMsg_ParticleManager_SetOverrideTexture_default_instance_;
+PROTOBUF_CONSTEXPR CUserMsg_ParticleManager_SetControlPointClientSnapshot::CUserMsg_ParticleManager_SetControlPointClientSnapshot(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.snapshot_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.control_point_)*/0} {}
+struct CUserMsg_ParticleManager_SetControlPointClientSnapshotDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CUserMsg_ParticleManager_SetControlPointClientSnapshotDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CUserMsg_ParticleManager_SetControlPointClientSnapshotDefaultTypeInternal() {}
+  union {
+    CUserMsg_ParticleManager_SetControlPointClientSnapshot _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CUserMsg_ParticleManager_SetControlPointClientSnapshotDefaultTypeInternal _CUserMsg_ParticleManager_SetControlPointClientSnapshot_default_instance_;
 PROTOBUF_CONSTEXPR CUserMsg_ParticleManager_SetSceneObjectGenericFlag::CUserMsg_ParticleManager_SetSceneObjectGenericFlag(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -1119,8 +1134,9 @@ PROTOBUF_CONSTEXPR CUserMsg_ParticleManager_CreatePhysicsSim::CUserMsg_ParticleM
     /*decltype(_impl_._has_bits_)*/{}
   , /*decltype(_impl_._cached_size_)*/{}
   , /*decltype(_impl_.prop_group_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.max_particle_count_)*/0u
   , /*decltype(_impl_.use_high_quality_simulation_)*/false
-  , /*decltype(_impl_.max_particle_count_)*/0u} {}
+  , /*decltype(_impl_.reuse_existing_sims_)*/false} {}
 struct CUserMsg_ParticleManager_CreatePhysicsSimDefaultTypeInternal {
   PROTOBUF_CONSTEXPR CUserMsg_ParticleManager_CreatePhysicsSimDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -1307,6 +1323,7 @@ PROTOBUF_CONSTEXPR CUserMsg_ParticleManager::CUserMsg_ParticleManager(
   , /*decltype(_impl_.remove_fan_)*/nullptr
   , /*decltype(_impl_.create_smoke_grid_)*/nullptr
   , /*decltype(_impl_.set_override_texture_)*/nullptr
+  , /*decltype(_impl_.set_control_point_client_snapshot_)*/nullptr
   , /*decltype(_impl_.type_)*/0
   , /*decltype(_impl_.index_)*/0u} {}
 struct CUserMsg_ParticleManagerDefaultTypeInternal {
@@ -1850,7 +1867,22 @@ struct CUserMessageRemoteServerResponseDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CUserMessageRemoteServerResponseDefaultTypeInternal _CUserMessageRemoteServerResponse_default_instance_;
-static ::_pb::Metadata file_level_metadata_usermessages_2eproto[109];
+PROTOBUF_CONSTEXPR CUserMessageEntitySpawnGroupChanged::CUserMessageEntitySpawnGroupChanged(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.entity_handles_)*/{}
+  , /*decltype(_impl_.spawn_group_handle_)*/0u} {}
+struct CUserMessageEntitySpawnGroupChangedDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CUserMessageEntitySpawnGroupChangedDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CUserMessageEntitySpawnGroupChangedDefaultTypeInternal() {}
+  union {
+    CUserMessageEntitySpawnGroupChanged _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CUserMessageEntitySpawnGroupChangedDefaultTypeInternal _CUserMessageEntitySpawnGroupChanged_default_instance_;
+static ::_pb::Metadata file_level_metadata_usermessages_2eproto[111];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_usermessages_2eproto[7];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_usermessages_2eproto = nullptr;
 
@@ -2531,6 +2563,16 @@ const uint32_t TableStruct_usermessages_2eproto::offsets[] PROTOBUF_SECTION_VARI
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_SetOverrideTexture, _impl_.texture_name_),
   0,
+  PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_SetControlPointClientSnapshot, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_SetControlPointClientSnapshot, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_SetControlPointClientSnapshot, _impl_.control_point_),
+  PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_SetControlPointClientSnapshot, _impl_.snapshot_name_),
+  1,
+  0,
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_SetSceneObjectGenericFlag, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_SetSceneObjectGenericFlag, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -2666,9 +2708,11 @@ const uint32_t TableStruct_usermessages_2eproto::offsets[] PROTOBUF_SECTION_VARI
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.prop_group_name_),
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.use_high_quality_simulation_),
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.max_particle_count_),
+  PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.reuse_existing_sims_),
   0,
-  1,
   2,
+  1,
+  3,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager_DestroyPhysicsSim, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -2828,8 +2872,9 @@ const uint32_t TableStruct_usermessages_2eproto::offsets[] PROTOBUF_SECTION_VARI
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager, _impl_.remove_fan_),
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager, _impl_.create_smoke_grid_),
   PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager, _impl_.set_override_texture_),
-  41,
+  PROTOBUF_FIELD_OFFSET(::CUserMsg_ParticleManager, _impl_.set_control_point_client_snapshot_),
   42,
+  43,
   0,
   1,
   2,
@@ -2871,6 +2916,7 @@ const uint32_t TableStruct_usermessages_2eproto::offsets[] PROTOBUF_SECTION_VARI
   38,
   39,
   40,
+  41,
   PROTOBUF_FIELD_OFFSET(::CUserMsg_HudError, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CUserMsg_HudError, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -3346,6 +3392,16 @@ const uint32_t TableStruct_usermessages_2eproto::offsets[] PROTOBUF_SECTION_VARI
   2,
   0,
   1,
+  PROTOBUF_FIELD_OFFSET(::CUserMessageEntitySpawnGroupChanged, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CUserMessageEntitySpawnGroupChanged, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CUserMessageEntitySpawnGroupChanged, _impl_.spawn_group_handle_),
+  PROTOBUF_FIELD_OFFSET(::CUserMessageEntitySpawnGroupChanged, _impl_.entity_handles_),
+  0,
+  ~0u,
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, 8, -1, sizeof(::CUserMessageAchievementEvent)},
@@ -3405,58 +3461,60 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 648, 656, -1, sizeof(::CUserMsg_ParticleManager_SetParticleText)},
   { 658, 666, -1, sizeof(::CUserMsg_ParticleManager_SetTextureAttribute)},
   { 668, 675, -1, sizeof(::CUserMsg_ParticleManager_SetOverrideTexture)},
-  { 676, 683, -1, sizeof(::CUserMsg_ParticleManager_SetSceneObjectGenericFlag)},
-  { 684, 692, -1, sizeof(::CUserMsg_ParticleManager_SetSceneObjectTintAndDesat)},
-  { 694, 701, -1, sizeof(::CUserMsg_ParticleManager_ParticleSkipToTime)},
-  { 702, 709, -1, sizeof(::CUserMsg_ParticleManager_ParticleCanFreeze)},
-  { 710, 717, -1, sizeof(::CUserMsg_ParticleManager_ParticleFreezeTransitionOverride)},
-  { 718, 727, -1, sizeof(::CUserMsg_ParticleManager_FreezeParticleInvolving)},
-  { 730, 739, -1, sizeof(::CUserMsg_ParticleManager_AddModellistOverrideElement)},
-  { 742, 749, -1, sizeof(::CUserMsg_ParticleManager_ClearModellistOverride)},
-  { 750, 758, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue)},
-  { 760, 768, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue)},
-  { 770, 779, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue)},
-  { 782, 790, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext)},
-  { 792, -1, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext)},
-  { 802, 811, -1, sizeof(::CUserMsg_ParticleManager_CreatePhysicsSim)},
-  { 814, -1, -1, sizeof(::CUserMsg_ParticleManager_DestroyPhysicsSim)},
-  { 820, 827, -1, sizeof(::CUserMsg_ParticleManager_CreateSmokeGrid)},
-  { 828, 835, -1, sizeof(::CUserMsg_ParticleManager_SetVData)},
-  { 836, 844, -1, sizeof(::CUserMsg_ParticleManager_SetMaterialOverride)},
-  { 846, 870, -1, sizeof(::CUserMsg_ParticleManager_AddFan)},
-  { 888, 901, -1, sizeof(::CUserMsg_ParticleManager_UpdateFan)},
-  { 908, -1, -1, sizeof(::CUserMsg_ParticleManager_RemoveFan)},
-  { 914, 922, -1, sizeof(::CUserMsg_ParticleManager_SetParticleClusterGrowth)},
-  { 924, 973, -1, sizeof(::CUserMsg_ParticleManager)},
-  { 1016, 1023, -1, sizeof(::CUserMsg_HudError)},
-  { 1024, 1032, -1, sizeof(::CUserMsg_CustomGameEvent)},
-  { 1034, 1044, -1, sizeof(::CUserMessageHapticsManagerPulse)},
-  { 1048, 1057, -1, sizeof(::CUserMessageHapticsManagerEffect)},
-  { 1060, 1068, -1, sizeof(::CUserMessageAnimStateGraphState)},
-  { 1070, 1079, -1, sizeof(::CUserMessageUpdateCssClasses)},
-  { 1082, 1089, -1, sizeof(::CUserMessageServerFrameTime)},
-  { 1090, 1097, -1, sizeof(::CUserMessageLagCompensationError)},
-  { 1098, 1106, -1, sizeof(::CUserMessageRequestDllStatus)},
-  { 1108, 1119, -1, sizeof(::CUserMessageRequestUtilAction)},
-  { 1124, 1134, -1, sizeof(::CUserMessage_UtilMsg_Response_ItemDetail)},
-  { 1138, 1156, -1, sizeof(::CUserMessage_UtilMsg_Response)},
-  { 1168, 1178, -1, sizeof(::CUserMessage_DllStatus_CVDiagnostic)},
-  { 1182, 1192, -1, sizeof(::CUserMessage_DllStatus_CModule)},
-  { 1196, 1210, -1, sizeof(::CUserMessage_DllStatus)},
-  { 1218, 1227, -1, sizeof(::CUserMessageRequestInventory)},
-  { 1230, 1246, -1, sizeof(::CUserMessage_Inventory_Response_InventoryDetail)},
-  { 1256, 1275, -1, sizeof(::CUserMessage_Inventory_Response)},
-  { 1288, 1307, -1, sizeof(::CUserMessageRequestDiagnostic_Diagnostic)},
-  { 1320, -1, -1, sizeof(::CUserMessageRequestDiagnostic)},
-  { 1327, 1348, -1, sizeof(::CUserMessage_Diagnostic_Response_Diagnostic)},
-  { 1363, 1375, -1, sizeof(::CUserMessage_Diagnostic_Response)},
-  { 1381, 1392, -1, sizeof(::CUserMessage_ExtraUserData)},
-  { 1397, 1405, -1, sizeof(::CUserMessage_NotifyResponseFound_Criteria)},
-  { 1407, 1425, -1, sizeof(::CUserMessage_NotifyResponseFound)},
-  { 1437, 1449, -1, sizeof(::CUserMessage_PlayResponseConditional)},
-  { 1455, 1462, -1, sizeof(::CUserMessage_UsageReport)},
-  { 1463, 1474, -1, sizeof(::CUserMessage_RemoteServerCommand)},
-  { 1479, 1488, -1, sizeof(::CUserMessageRemoteServerResponse)},
+  { 676, 684, -1, sizeof(::CUserMsg_ParticleManager_SetControlPointClientSnapshot)},
+  { 686, 693, -1, sizeof(::CUserMsg_ParticleManager_SetSceneObjectGenericFlag)},
+  { 694, 702, -1, sizeof(::CUserMsg_ParticleManager_SetSceneObjectTintAndDesat)},
+  { 704, 711, -1, sizeof(::CUserMsg_ParticleManager_ParticleSkipToTime)},
+  { 712, 719, -1, sizeof(::CUserMsg_ParticleManager_ParticleCanFreeze)},
+  { 720, 727, -1, sizeof(::CUserMsg_ParticleManager_ParticleFreezeTransitionOverride)},
+  { 728, 737, -1, sizeof(::CUserMsg_ParticleManager_FreezeParticleInvolving)},
+  { 740, 749, -1, sizeof(::CUserMsg_ParticleManager_AddModellistOverrideElement)},
+  { 752, 759, -1, sizeof(::CUserMsg_ParticleManager_ClearModellistOverride)},
+  { 760, 768, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue)},
+  { 770, 778, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue)},
+  { 780, 789, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue)},
+  { 792, 800, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext)},
+  { 802, -1, -1, sizeof(::CUserMsg_ParticleManager_SetParticleNamedValueContext)},
+  { 812, 822, -1, sizeof(::CUserMsg_ParticleManager_CreatePhysicsSim)},
+  { 826, -1, -1, sizeof(::CUserMsg_ParticleManager_DestroyPhysicsSim)},
+  { 832, 839, -1, sizeof(::CUserMsg_ParticleManager_CreateSmokeGrid)},
+  { 840, 847, -1, sizeof(::CUserMsg_ParticleManager_SetVData)},
+  { 848, 856, -1, sizeof(::CUserMsg_ParticleManager_SetMaterialOverride)},
+  { 858, 882, -1, sizeof(::CUserMsg_ParticleManager_AddFan)},
+  { 900, 913, -1, sizeof(::CUserMsg_ParticleManager_UpdateFan)},
+  { 920, -1, -1, sizeof(::CUserMsg_ParticleManager_RemoveFan)},
+  { 926, 934, -1, sizeof(::CUserMsg_ParticleManager_SetParticleClusterGrowth)},
+  { 936, 986, -1, sizeof(::CUserMsg_ParticleManager)},
+  { 1030, 1037, -1, sizeof(::CUserMsg_HudError)},
+  { 1038, 1046, -1, sizeof(::CUserMsg_CustomGameEvent)},
+  { 1048, 1058, -1, sizeof(::CUserMessageHapticsManagerPulse)},
+  { 1062, 1071, -1, sizeof(::CUserMessageHapticsManagerEffect)},
+  { 1074, 1082, -1, sizeof(::CUserMessageAnimStateGraphState)},
+  { 1084, 1093, -1, sizeof(::CUserMessageUpdateCssClasses)},
+  { 1096, 1103, -1, sizeof(::CUserMessageServerFrameTime)},
+  { 1104, 1111, -1, sizeof(::CUserMessageLagCompensationError)},
+  { 1112, 1120, -1, sizeof(::CUserMessageRequestDllStatus)},
+  { 1122, 1133, -1, sizeof(::CUserMessageRequestUtilAction)},
+  { 1138, 1148, -1, sizeof(::CUserMessage_UtilMsg_Response_ItemDetail)},
+  { 1152, 1170, -1, sizeof(::CUserMessage_UtilMsg_Response)},
+  { 1182, 1192, -1, sizeof(::CUserMessage_DllStatus_CVDiagnostic)},
+  { 1196, 1206, -1, sizeof(::CUserMessage_DllStatus_CModule)},
+  { 1210, 1224, -1, sizeof(::CUserMessage_DllStatus)},
+  { 1232, 1241, -1, sizeof(::CUserMessageRequestInventory)},
+  { 1244, 1260, -1, sizeof(::CUserMessage_Inventory_Response_InventoryDetail)},
+  { 1270, 1289, -1, sizeof(::CUserMessage_Inventory_Response)},
+  { 1302, 1321, -1, sizeof(::CUserMessageRequestDiagnostic_Diagnostic)},
+  { 1334, -1, -1, sizeof(::CUserMessageRequestDiagnostic)},
+  { 1341, 1362, -1, sizeof(::CUserMessage_Diagnostic_Response_Diagnostic)},
+  { 1377, 1389, -1, sizeof(::CUserMessage_Diagnostic_Response)},
+  { 1395, 1406, -1, sizeof(::CUserMessage_ExtraUserData)},
+  { 1411, 1419, -1, sizeof(::CUserMessage_NotifyResponseFound_Criteria)},
+  { 1421, 1439, -1, sizeof(::CUserMessage_NotifyResponseFound)},
+  { 1451, 1463, -1, sizeof(::CUserMessage_PlayResponseConditional)},
+  { 1469, 1476, -1, sizeof(::CUserMessage_UsageReport)},
+  { 1477, 1488, -1, sizeof(::CUserMessage_RemoteServerCommand)},
+  { 1493, 1502, -1, sizeof(::CUserMessageRemoteServerResponse)},
+  { 1505, 1513, -1, sizeof(::CUserMessageEntitySpawnGroupChanged)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -3517,6 +3575,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::_CUserMsg_ParticleManager_SetParticleText_default_instance_._instance,
   &::_CUserMsg_ParticleManager_SetTextureAttribute_default_instance_._instance,
   &::_CUserMsg_ParticleManager_SetOverrideTexture_default_instance_._instance,
+  &::_CUserMsg_ParticleManager_SetControlPointClientSnapshot_default_instance_._instance,
   &::_CUserMsg_ParticleManager_SetSceneObjectGenericFlag_default_instance_._instance,
   &::_CUserMsg_ParticleManager_SetSceneObjectTintAndDesat_default_instance_._instance,
   &::_CUserMsg_ParticleManager_ParticleSkipToTime_default_instance_._instance,
@@ -3569,6 +3628,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::_CUserMessage_UsageReport_default_instance_._instance,
   &::_CUserMessage_RemoteServerCommand_default_instance_._instance,
   &::_CUserMessageRemoteServerResponse_default_instance_._instance,
+  &::_CUserMessageEntitySpawnGroupChanged_default_instance_._instance,
 };
 
 const char descriptor_table_protodef_usermessages_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -3648,7 +3708,7 @@ const char descriptor_table_protodef_usermessages_2eproto[] PROTOBUF_SECTION_VAR
   "_driven\030\003 \001(\01323.CUserMessageCameraTransi"
   "tion.Transition_DataDriven\032Y\n\025Transition"
   "_DataDriven\022\020\n\010filename\030\001 \001(\t\022\034\n\020attach_"
-  "ent_index\030\002 \001(\005:\002-1\022\020\n\010duration\030\003 \001(\002\"\241\?"
+  "ent_index\030\002 \001(\005:\002-1\022\020\n\010duration\030\003 \001(\002\"\362@"
   "\n\030CUserMsg_ParticleManager\022C\n\004type\030\001 \001(\016"
   "2\021.PARTICLE_MESSAGE:\"GAME_PARTICLE_MANAG"
   "ER_EVENT_CREATE\022\r\n\005index\030\002 \001(\r\022N\n\026releas"
@@ -3733,326 +3793,336 @@ const char descriptor_table_protodef_usermessages_2eproto[] PROTOBUF_SECTION_VAR
   "oveFan\022D\n\021create_smoke_grid\030+ \001(\0132).CUse"
   "rMsg_ParticleManager.CreateSmokeGrid\022J\n\024"
   "set_override_texture\030, \001(\0132,.CUserMsg_Pa"
-  "rticleManager.SetOverrideTexture\032\026\n\024Rele"
-  "aseParticleIndex\032\276\002\n\016CreateParticle\022\033\n\023p"
-  "article_name_index\030\001 \001(\006\022\023\n\013attach_type\030"
-  "\002 \001(\005\022\037\n\rentity_handle\030\003 \001(\r:\01016777215\022-"
-  "\n\033entity_handle_for_modifiers\030\004 \001(\r:\010167"
-  "77215\022\035\n\025apply_voice_ban_rules\030\005 \001(\010\022\025\n\r"
-  "team_behavior\030\006 \001(\005\022#\n\033control_point_con"
-  "figuration\030\007 \001(\t\022\017\n\007cluster\030\010 \001(\010\022\023\n\013end"
-  "cap_time\030\t \001(\002\022)\n\024aggregation_position\030\n"
-  " \001(\0132\013.CMsgVector\032.\n\017DestroyParticle\022\033\n\023"
-  "destroy_immediately\030\001 \001(\010\032X\n\030DestroyPart"
-  "icleInvolving\022\033\n\023destroy_immediately\030\001 \001"
-  "(\010\022\037\n\rentity_handle\030\003 \001(\r:\01016777215\032\206\001\n\024"
-  "DestroyParticleNamed\022\033\n\023particle_name_in"
-  "dex\030\001 \001(\006\022\037\n\rentity_handle\030\002 \001(\r:\010167772"
-  "15\022\033\n\023destroy_immediately\030\003 \001(\010\022\023\n\013play_"
-  "endcap\030\004 \001(\010\032O\n\027UpdateParticle_OBSOLETE\022"
-  "\025\n\rcontrol_point\030\001 \001(\005\022\035\n\010position\030\002 \001(\013"
-  "2\013.CMsgVector\032Q\n\032UpdateParticleFwd_OBSOL"
-  "ETE\022\025\n\rcontrol_point\030\001 \001(\005\022\034\n\007forward\030\002 "
-  "\001(\0132\013.CMsgVector\032\257\001\n\035UpdateParticleOrien"
-  "t_OBSOLETE\022\025\n\rcontrol_point\030\001 \001(\005\022\034\n\007for"
-  "ward\030\002 \001(\0132\013.CMsgVector\022%\n\020deprecated_ri"
-  "ght\030\003 \001(\0132\013.CMsgVector\022\027\n\002up\030\004 \001(\0132\013.CMs"
-  "gVector\022\031\n\004left\030\005 \001(\0132\013.CMsgVector\032\225\001\n\027U"
-  "pdateParticleTransform\022\025\n\rcontrol_point\030"
-  "\001 \001(\005\022\035\n\010position\030\002 \001(\0132\013.CMsgVector\022$\n\013"
-  "orientation\030\003 \001(\0132\017.CMsgQuaternion\022\036\n\026in"
-  "terpolation_interval\030\004 \001(\002\032N\n\026UpdatePart"
-  "icleFallback\022\025\n\rcontrol_point\030\001 \001(\005\022\035\n\010p"
-  "osition\030\002 \001(\0132\013.CMsgVector\032t\n\024UpdatePart"
-  "icleOffset\022\025\n\rcontrol_point\030\001 \001(\005\022\"\n\rori"
-  "gin_offset\030\002 \001(\0132\013.CMsgVector\022!\n\014angle_o"
-  "ffset\030\003 \001(\0132\013.CMsgQAngle\032\201\002\n\021UpdateParti"
-  "cleEnt\022\025\n\rcontrol_point\030\001 \001(\005\022\037\n\rentity_"
-  "handle\030\002 \001(\r:\01016777215\022\023\n\013attach_type\030\003 "
-  "\001(\005\022\022\n\nattachment\030\004 \001(\005\022&\n\021fallback_posi"
-  "tion\030\005 \001(\0132\013.CMsgVector\022\031\n\021include_weara"
-  "bles\030\006 \001(\010\022$\n\017offset_position\030\007 \001(\0132\013.CM"
-  "sgVector\022\"\n\roffset_angles\030\010 \001(\0132\013.CMsgQA"
-  "ngle\032J\n\027UpdateParticleSetFrozen\022\022\n\nset_f"
-  "rozen\030\001 \001(\010\022\033\n\023transition_duration\030\002 \001(\002"
-  "\032/\n\030UpdateParticleShouldDraw\022\023\n\013should_d"
-  "raw\030\001 \001(\010\032o\n\034ChangeControlPointAttachmen"
-  "t\022\026\n\016attachment_old\030\001 \001(\005\022\026\n\016attachment_"
-  "new\030\002 \001(\005\022\037\n\rentity_handle\030\003 \001(\r:\010167772"
-  "15\032V\n\024UpdateEntityPosition\022\037\n\rentity_han"
-  "dle\030\001 \001(\r:\01016777215\022\035\n\010position\030\002 \001(\0132\013."
-  "CMsgVector\032e\n\030SetParticleFoWProperties\022\031"
-  "\n\021fow_control_point\030\001 \001(\005\022\032\n\022fow_control"
-  "_point2\030\002 \001(\005\022\022\n\nfow_radius\030\003 \001(\002\032.\n\031Set"
-  "ParticleShouldCheckFoW\022\021\n\tcheck_fow\030\001 \001("
-  "\010\032A\n\024SetControlPointModel\022\025\n\rcontrol_poi"
-  "nt\030\001 \001(\005\022\022\n\nmodel_name\030\002 \001(\t\032G\n\027SetContr"
-  "olPointSnapshot\022\025\n\rcontrol_point\030\001 \001(\005\022\025"
-  "\n\rsnapshot_name\030\002 \001(\t\0321\n\017SetParticleText"
-  "\022\014\n\004text\030\001 \001(\t\022\020\n\010localize\030\002 \001(\010\032C\n\023SetT"
-  "extureAttribute\022\026\n\016attribute_name\030\001 \001(\t\022"
-  "\024\n\014texture_name\030\002 \001(\t\032*\n\022SetOverrideText"
-  "ure\022\024\n\014texture_name\030\001 \001(\t\032/\n\031SetSceneObj"
-  "ectGenericFlag\022\022\n\nflag_value\030\001 \001(\010\0329\n\032Se"
-  "tSceneObjectTintAndDesat\022\014\n\004tint\030\001 \001(\007\022\r"
-  "\n\005desat\030\002 \001(\002\032*\n\022ParticleSkipToTime\022\024\n\014s"
-  "kip_to_time\030\001 \001(\002\032\'\n\021ParticleCanFreeze\022\022"
-  "\n\ncan_freeze\030\001 \001(\010\032F\n ParticleFreezeTran"
-  "sitionOverride\022\"\n\032freeze_transition_over"
-  "ride\030\001 \001(\002\032k\n\027FreezeParticleInvolving\022\022\n"
-  "\nset_frozen\030\001 \001(\010\022\033\n\023transition_duration"
-  "\030\002 \001(\002\022\037\n\rentity_handle\030\003 \001(\r:\01016777215\032"
-  "]\n\033AddModellistOverrideElement\022\022\n\nmodel_"
-  "name\030\001 \001(\t\022\031\n\021spawn_probability\030\002 \001(\002\022\017\n"
-  "\007groupid\030\003 \001(\r\032)\n\026ClearModellistOverride"
-  "\022\017\n\007groupid\030\001 \001(\r\032\350\005\n\034SetParticleNamedVa"
-  "lueContext\022^\n\014float_values\030\001 \003(\0132H.CUser"
-  "Msg_ParticleManager.SetParticleNamedValu"
-  "eContext.FloatContextValue\022`\n\rvector_val"
-  "ues\030\002 \003(\0132I.CUserMsg_ParticleManager.Set"
-  "ParticleNamedValueContext.VectorContextV"
-  "alue\022f\n\020transform_values\030\003 \003(\0132L.CUserMs"
-  "g_ParticleManager.SetParticleNamedValueC"
-  "ontext.TransformContextValue\022]\n\016ehandle_"
-  "values\030\004 \003(\0132E.CUserMsg_ParticleManager."
-  "SetParticleNamedValueContext.EHandleCont"
-  "ext\032;\n\021FloatContextValue\022\027\n\017value_name_h"
-  "ash\030\001 \001(\r\022\r\n\005value\030\002 \001(\002\032I\n\022VectorContex"
-  "tValue\022\027\n\017value_name_hash\030\001 \001(\r\022\032\n\005value"
-  "\030\002 \001(\0132\013.CMsgVector\032o\n\025TransformContextV"
-  "alue\022\027\n\017value_name_hash\030\001 \001(\r\022\033\n\006angles\030"
-  "\002 \001(\0132\013.CMsgQAngle\022 \n\013translation\030\003 \001(\0132"
-  "\013.CMsgVector\032F\n\016EHandleContext\022\027\n\017value_"
-  "name_hash\030\001 \001(\r\022\033\n\tent_index\030\002 \001(\r:\0101677"
-  "7215\032l\n\020CreatePhysicsSim\022\027\n\017prop_group_n"
-  "ame\030\001 \001(\t\022#\n\033use_high_quality_simulation"
-  "\030\002 \001(\010\022\032\n\022max_particle_count\030\003 \001(\r\032\023\n\021De"
-  "stroyPhysicsSim\032%\n\017CreateSmokeGrid\022\022\n\nvd"
-  "ata_name\030\001 \001(\t\032\036\n\010SetVData\022\022\n\nvdata_name"
-  "\030\001 \001(\t\032F\n\023SetMaterialOverride\022\025\n\rmateria"
-  "l_name\030\001 \001(\t\022\030\n\020include_children\030\002 \001(\010\032\343"
-  "\003\n\006AddFan\022\016\n\006active\030\001 \001(\010\022 \n\013bounds_mins"
-  "\030\002 \001(\0132\013.CMsgVector\022 \n\013bounds_maxs\030\003 \001(\013"
-  "2\013.CMsgVector\022\037\n\nfan_origin\030\004 \001(\0132\013.CMsg"
-  "Vector\022&\n\021fan_origin_offset\030\005 \001(\0132\013.CMsg"
-  "Vector\022\"\n\rfan_direction\030\006 \001(\0132\013.CMsgVect"
-  "or\022\r\n\005force\030\007 \001(\002\022\027\n\017fan_force_curve\030\010 \001"
-  "(\t\022\017\n\007falloff\030\t \001(\010\022\032\n\022pull_towards_poin"
-  "t\030\n \001(\010\022\026\n\016curve_min_dist\030\013 \001(\002\022\026\n\016curve"
-  "_max_dist\030\014 \001(\002\022\020\n\010fan_type\030\r \001(\r\022\031\n\021con"
-  "e_start_radius\030\016 \001(\002\022\027\n\017cone_end_radius\030"
-  "\017 \001(\002\022\023\n\013cone_length\030\020 \001(\002\022\037\n\rentity_han"
-  "dle\030\021 \001(\r:\01016777215\022\027\n\017attachment_name\030\022"
-  " \001(\t\032\344\001\n\tUpdateFan\022\016\n\006active\030\001 \001(\010\022\037\n\nfa"
-  "n_origin\030\002 \001(\0132\013.CMsgVector\022&\n\021fan_origi"
-  "n_offset\030\003 \001(\0132\013.CMsgVector\022\"\n\rfan_direc"
-  "tion\030\004 \001(\0132\013.CMsgVector\022\026\n\016fan_ramp_rati"
-  "o\030\007 \001(\002\022 \n\013bounds_mins\030\005 \001(\0132\013.CMsgVecto"
-  "r\022 \n\013bounds_maxs\030\006 \001(\0132\013.CMsgVector\032\013\n\tR"
-  "emoveFan\032I\n\030SetParticleClusterGrowth\022\020\n\010"
-  "duration\030\001 \001(\002\022\033\n\006origin\030\002 \001(\0132\013.CMsgVec"
-  "tor*\005\010d\020\312\001:\005\200\265\030\200 \"%\n\021CUserMsg_HudError\022\020"
-  "\n\010order_id\030\001 \001(\005\"<\n\030CUserMsg_CustomGameE"
-  "vent\022\022\n\nevent_name\030\001 \001(\t\022\014\n\004data\030\002 \001(\014\"\177"
-  "\n\037CUserMessageHapticsManagerPulse\022\017\n\007han"
-  "d_id\030\001 \001(\005\022\030\n\020effect_amplitude\030\002 \001(\002\022\030\n\020"
-  "effect_frequency\030\003 \001(\002\022\027\n\017effect_duratio"
-  "n\030\004 \001(\002\"h\n CUserMessageHapticsManagerEff"
-  "ect\022\017\n\007hand_id\030\001 \001(\005\022\035\n\025effect_name_hash"
-  "_code\030\002 \001(\r\022\024\n\014effect_scale\030\003 \001(\002\"E\n\037CUs"
-  "erMessageAnimStateGraphState\022\024\n\014entity_i"
-  "ndex\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\"_\n\034CUserMessage"
-  "UpdateCssClasses\022\032\n\022target_world_panel\030\001"
-  " \001(\005\022\023\n\013css_classes\030\002 \001(\t\022\016\n\006is_add\030\003 \001("
-  "\010\"1\n\033CUserMessageServerFrameTime\022\022\n\nfram"
-  "e_time\030\001 \001(\002\"4\n CUserMessageLagCompensat"
-  "ionError\022\020\n\010distance\030\001 \001(\002\"G\n\034CUserMessa"
-  "geRequestDllStatus\022\022\n\ndll_action\030\001 \001(\t\022\023"
-  "\n\013full_report\030\002 \001(\010\"j\n\035CUserMessageReque"
-  "stUtilAction\022\r\n\005util1\030\002 \001(\005\022\r\n\005util2\030\003 \001"
-  "(\005\022\r\n\005util3\030\004 \001(\005\022\r\n\005util4\030\005 \001(\005\022\r\n\005util"
-  "5\030\006 \001(\005\"\370\002\n\035CUserMessage_UtilMsg_Respons"
-  "e\022\013\n\003crc\030\001 \001(\007\022\022\n\nitem_count\030\002 \001(\005\022\014\n\004cr"
-  "c2\030\003 \001(\007\022\023\n\013item_count2\030\004 \001(\005\022\020\n\010crc_par"
-  "t\030\005 \003(\005\022\021\n\tcrc_part2\030\006 \003(\005\022\030\n\020client_tim"
-  "estamp\030\007 \001(\005\022\020\n\010platform\030\010 \001(\005\022>\n\013itemde"
-  "tails\030\t \003(\0132).CUserMessage_UtilMsg_Respo"
-  "nse.ItemDetail\022\021\n\titemgroup\030\n \001(\005\022\023\n\013tot"
-  "al_count\030\013 \001(\005\022\024\n\014total_count2\030\014 \001(\005\032D\n\n"
-  "ItemDetail\022\r\n\005index\030\001 \001(\005\022\014\n\004hash\030\002 \001(\005\022"
-  "\013\n\003crc\030\003 \001(\005\022\014\n\004name\030\004 \001(\t\"\241\003\n\026CUserMess"
-  "age_DllStatus\022\023\n\013file_report\030\001 \001(\t\022\024\n\014co"
-  "mmand_line\030\002 \001(\t\022\023\n\013total_files\030\003 \001(\r\022\022\n"
-  "\nprocess_id\030\004 \001(\r\022\021\n\tosversion\030\005 \001(\005\022\023\n\013"
-  "client_time\030\006 \001(\004\0229\n\013diagnostics\030\007 \003(\0132$"
-  ".CUserMessage_DllStatus.CVDiagnostic\0220\n\007"
-  "modules\030\010 \003(\0132\037.CUserMessage_DllStatus.C"
-  "Module\032Q\n\014CVDiagnostic\022\n\n\002id\030\001 \001(\r\022\020\n\010ex"
-  "tended\030\002 \001(\r\022\r\n\005value\030\003 \001(\004\022\024\n\014string_va"
-  "lue\030\004 \001(\t\032K\n\007CModule\022\021\n\tbase_addr\030\001 \001(\004\022"
-  "\014\n\004name\030\002 \001(\t\022\014\n\004size\030\003 \001(\r\022\021\n\ttimestamp"
-  "\030\004 \001(\r\"R\n\034CUserMessageRequestInventory\022\021"
-  "\n\tinventory\030\001 \001(\005\022\016\n\006offset\030\002 \001(\005\022\017\n\007opt"
-  "ions\030\003 \001(\005\"\367\004\n\037CUserMessage_Inventory_Re"
-  "sponse\022\013\n\003crc\030\001 \001(\007\022\022\n\nitem_count\030\002 \001(\005\022"
-  "\021\n\tosversion\030\005 \001(\005\022\021\n\tperf_time\030\006 \001(\005\022\030\n"
-  "\020client_timestamp\030\007 \001(\005\022\020\n\010platform\030\010 \001("
-  "\005\022E\n\013inventories\030\t \003(\01320.CUserMessage_In"
-  "ventory_Response.InventoryDetail\022F\n\014inve"
-  "ntories2\030\n \003(\01320.CUserMessage_Inventory_"
-  "Response.InventoryDetail\022F\n\014inventories3"
-  "\030\016 \003(\01320.CUserMessage_Inventory_Response"
-  ".InventoryDetail\022\020\n\010inv_type\030\013 \001(\005\022\025\n\rbu"
-  "ild_version\030\014 \001(\005\022\020\n\010instance\030\r \001(\005\022\022\n\ns"
-  "tart_time\030\017 \001(\003\032\272\001\n\017InventoryDetail\022\r\n\005i"
-  "ndex\030\001 \001(\005\022\017\n\007primary\030\002 \001(\003\022\016\n\006offset\030\003 "
-  "\001(\003\022\r\n\005first\030\004 \001(\003\022\014\n\004base\030\005 \001(\003\022\014\n\004name"
-  "\030\006 \001(\t\022\021\n\tbase_name\030\007 \001(\t\022\023\n\013base_detail"
-  "\030\010 \001(\005\022\021\n\tbase_time\030\t \001(\005\022\021\n\tbase_hash\030\n"
-  " \001(\005\"\270\002\n\035CUserMessageRequestDiagnostic\022>"
-  "\n\013diagnostics\030\001 \003(\0132).CUserMessageReques"
-  "tDiagnostic.Diagnostic\032\326\001\n\nDiagnostic\022\r\n"
-  "\005index\030\001 \001(\005\022\016\n\006offset\030\002 \001(\003\022\r\n\005param\030\003 "
-  "\001(\005\022\016\n\006length\030\004 \001(\005\022\014\n\004type\030\005 \001(\005\022\014\n\004bas"
-  "e\030\006 \001(\003\022\r\n\005range\030\007 \001(\003\022\016\n\006extent\030\010 \001(\003\022\016"
-  "\n\006detail\030\t \001(\003\022\014\n\004name\030\n \001(\t\022\r\n\005alias\030\013 "
-  "\001(\t\022\021\n\tvardetail\030\014 \001(\014\022\017\n\007context\030\r \001(\005\""
-  "\300\003\n CUserMessage_Diagnostic_Response\022A\n\013"
-  "diagnostics\030\001 \003(\0132,.CUserMessage_Diagnos"
-  "tic_Response.Diagnostic\022\025\n\rbuild_version"
-  "\030\002 \001(\005\022\020\n\010instance\030\003 \001(\005\022\022\n\nstart_time\030\004"
-  " \001(\003\022\021\n\tosversion\030\005 \001(\005\022\020\n\010platform\030\006 \001("
-  "\005\032\366\001\n\nDiagnostic\022\r\n\005index\030\001 \001(\005\022\016\n\006offse"
-  "t\030\002 \001(\003\022\r\n\005param\030\003 \001(\005\022\016\n\006length\030\004 \001(\005\022\016"
-  "\n\006detail\030\005 \001(\014\022\014\n\004base\030\006 \001(\003\022\r\n\005range\030\007 "
-  "\001(\003\022\014\n\004type\030\010 \001(\005\022\014\n\004name\030\n \001(\t\022\r\n\005alias"
-  "\030\013 \001(\t\022\016\n\006backup\030\014 \001(\014\022\017\n\007context\030\r \001(\005\022"
-  "\017\n\007control\030\016 \001(\003\022\017\n\007augment\030\017 \001(\003\022\017\n\007pla"
-  "cebo\030\020 \001(\003\"l\n\032CUserMessage_ExtraUserData"
-  "\022\014\n\004item\030\001 \001(\005\022\016\n\006value1\030\002 \001(\003\022\016\n\006value2"
-  "\030\003 \001(\003\022\017\n\007detail1\030\004 \003(\014\022\017\n\007detail2\030\005 \003(\014"
-  "\"\313\003\n CUserMessage_NotifyResponseFound\022\025\n"
-  "\tent_index\030\001 \001(\005:\002-1\022\021\n\trule_name\030\002 \001(\t\022"
-  "\026\n\016response_value\030\003 \001(\t\022\030\n\020response_conc"
-  "ept\030\004 \001(\t\022<\n\010criteria\030\005 \003(\0132*.CUserMessa"
-  "ge_NotifyResponseFound.Criteria\022\036\n\022int_c"
-  "riteria_names\030\006 \003(\rB\002\020\001\022\037\n\023int_criteria_"
-  "values\030\007 \003(\005B\002\020\001\022 \n\024float_criteria_names"
-  "\030\010 \003(\rB\002\020\001\022\035\n\025float_criteria_values\030\t \003("
-  "\002\022!\n\025symbol_criteria_names\030\n \003(\rB\002\020\001\022\"\n\026"
-  "symbol_criteria_values\030\013 \003(\rB\002\020\001\022\024\n\014spea"
-  "k_result\030\014 \001(\005\032.\n\010Criteria\022\023\n\013name_symbo"
-  "l\030\001 \001(\r\022\r\n\005value\030\002 \001(\t\"\257\001\n$CUserMessage_"
-  "PlayResponseConditional\022\025\n\tent_index\030\001 \001"
-  "(\005:\002-1\022\024\n\014player_slots\030\002 \003(\005\022\020\n\010response"
-  "\030\003 \001(\t\022\037\n\nent_origin\030\004 \001(\0132\013.CMsgVector\022"
-  "\021\n\tpre_delay\030\005 \001(\002\022\024\n\014mix_priority\030\006 \001(\005"
-  "\")\n\030CUserMessage_UsageReport\022\r\n\005usage\030\001 "
-  "\001(\t\"\376\001\n CUserMessage_RemoteServerCommand"
-  "\022R\n\010ecommand\030\001 \001(\0162*.CUserMessage_Remote"
-  "ServerCommand.ECommand:\024ECommandChangeCo"
-  "nVar\022\016\n\006convar\030\002 \001(\t\022\r\n\005value\030\003 \001(\t\022\023\n\013c"
-  "ommand_str\030\004 \001(\t\022\024\n\014command_args\030\005 \001(\t\"<"
-  "\n\010ECommand\022\030\n\024ECommandChangeConVar\020\001\022\026\n\022"
-  "ECommandRunCommand\020\002\"\301\002\n CUserMessageRem"
-  "oteServerResponse\022X\n\016command_result\030\001 \001("
-  "\01620.CUserMessageRemoteServerResponse.ECo"
-  "mmandResult:\016EResultSuccess\022\017\n\007request\030\002"
-  " \001(\t\022\017\n\007results\030\003 \001(\t\"\240\001\n\016ECommandResult"
-  "\022\022\n\016EResultSuccess\020\001\022\034\n\030EResultServerDoe"
-  "sntAllow\020\002\022!\n\035EResultClientNotAuthentica"
-  "ted\020\003\022\033\n\027EResultClientNotAllowed\020\004\022\034\n\030ER"
-  "esultCommandNotAllowed\020\005*\311\t\n\021EBaseUserMe"
-  "ssages\022\027\n\023UM_AchievementEvent\020e\022\027\n\023UM_Cu"
-  "rrentTimescale\020h\022\027\n\023UM_DesiredTimescale\020"
-  "i\022\013\n\007UM_Fade\020j\022\020\n\014UM_GameTitle\020k\022\r\n\tUM_H"
-  "udMsg\020n\022\016\n\nUM_HudText\020o\022\022\n\016UM_ColoredTex"
-  "t\020q\022\023\n\017UM_RequestState\020r\022\017\n\013UM_ResetHUD\020"
-  "s\022\r\n\tUM_Rumble\020t\022\016\n\nUM_SayText\020u\022\017\n\013UM_S"
-  "ayText2\020v\022\025\n\021UM_SayTextChannel\020w\022\014\n\010UM_S"
-  "hake\020x\022\017\n\013UM_ShakeDir\020y\022\021\n\rUM_WaterShake"
-  "\020z\022\016\n\nUM_TextMsg\020|\022\021\n\rUM_ScreenTilt\020}\022\021\n"
-  "\014UM_VoiceMask\020\200\001\022\021\n\014UM_SendAudio\020\202\001\022\022\n\rU"
-  "M_ItemPickup\020\203\001\022\022\n\rUM_AmmoDenied\020\204\001\022\020\n\013U"
-  "M_ShowMenu\020\206\001\022\022\n\rUM_CreditsMsg\020\207\001\022\037\n\032UM_"
-  "CloseCaptionPlaceholder\020\216\001\022\030\n\023UM_CameraT"
-  "ransition\020\217\001\022\026\n\021UM_AudioParameter\020\220\001\022\027\n\022"
-  "UM_ParticleManager\020\221\001\022\020\n\013UM_HudError\020\222\001\022"
-  "\027\n\022UM_CustomGameEvent\020\224\001\022\027\n\022UM_AnimGraph"
-  "Update\020\225\001\022\033\n\026UM_HapticsManagerPulse\020\226\001\022\034"
-  "\n\027UM_HapticsManagerEffect\020\227\001\022\030\n\023UM_Updat"
-  "eCssClasses\020\231\001\022\027\n\022UM_ServerFrameTime\020\232\001\022"
-  "\034\n\027UM_LagCompensationError\020\233\001\022\030\n\023UM_Requ"
-  "estDllStatus\020\234\001\022\031\n\024UM_RequestUtilAction\020"
-  "\235\001\022\032\n\025UM_UtilActionResponse\020\236\001\022\031\n\024UM_Dll"
-  "StatusResponse\020\237\001\022\030\n\023UM_RequestInventory"
-  "\020\240\001\022\031\n\024UM_InventoryResponse\020\241\001\022\031\n\024UM_Req"
-  "uestDiagnostic\020\242\001\022\032\n\025UM_DiagnosticRespon"
-  "se\020\243\001\022\025\n\020UM_ExtraUserData\020\244\001\022\033\n\026UM_Notif"
-  "yResponseFound\020\245\001\022\037\n\032UM_PlayResponseCond"
-  "itional\020\246\001\022\026\n\021UM_UserSentBugBug\020\247\001\022\023\n\016UM"
-  "_UsageReport\020\250\001\022\033\n\026UM_RemoteServerComman"
-  "d\020\251\001\022\034\n\027UM_RemoteServerResponse\020\252\001\022\020\n\013UM"
-  "_MAX_BASE\020\310\001*{\n\023EBaseEntityMessages\022\022\n\rE"
-  "M_PlayJingle\020\210\001\022\025\n\020EM_ScreenOverlay\020\211\001\022\026"
-  "\n\021EM_PropagateForce\020\213\001\022\017\n\nEM_DoSpark\020\214\001\022"
-  "\020\n\013EM_FixAngle\020\215\001*o\n\teRollType\022\026\n\tROLL_N"
-  "ONE\020\377\377\377\377\377\377\377\377\377\001\022\016\n\nROLL_STATS\020\000\022\020\n\014ROLL_C"
-  "REDITS\020\001\022\027\n\023ROLL_LATE_JOIN_LOGO\020\002\022\017\n\013ROL"
-  "L_OUTTRO\020\003*\323\020\n\020PARTICLE_MESSAGE\022&\n\"GAME_"
-  "PARTICLE_MANAGER_EVENT_CREATE\020\000\022&\n\"GAME_"
-  "PARTICLE_MANAGER_EVENT_UPDATE\020\001\022.\n*GAME_"
-  "PARTICLE_MANAGER_EVENT_UPDATE_FORWARD\020\002\022"
-  "2\n.GAME_PARTICLE_MANAGER_EVENT_UPDATE_OR"
-  "IENTATION\020\003\022/\n+GAME_PARTICLE_MANAGER_EVE"
-  "NT_UPDATE_FALLBACK\020\004\022*\n&GAME_PARTICLE_MA"
-  "NAGER_EVENT_UPDATE_ENT\020\005\022-\n)GAME_PARTICL"
-  "E_MANAGER_EVENT_UPDATE_OFFSET\020\006\022\'\n#GAME_"
-  "PARTICLE_MANAGER_EVENT_DESTROY\020\007\0221\n-GAME"
-  "_PARTICLE_MANAGER_EVENT_DESTROY_INVOLVIN"
-  "G\020\010\022\'\n#GAME_PARTICLE_MANAGER_EVENT_RELEA"
-  "SE\020\t\022\'\n#GAME_PARTICLE_MANAGER_EVENT_LATE"
-  "NCY\020\n\022+\n\'GAME_PARTICLE_MANAGER_EVENT_SHO"
-  "ULD_DRAW\020\013\022&\n\"GAME_PARTICLE_MANAGER_EVEN"
-  "T_FROZEN\020\014\022\?\n;GAME_PARTICLE_MANAGER_EVEN"
-  "T_CHANGE_CONTROL_POINT_ATTACHMENT\020\r\0226\n2G"
-  "AME_PARTICLE_MANAGER_EVENT_UPDATE_ENTITY"
-  "_POSITION\020\016\0222\n.GAME_PARTICLE_MANAGER_EVE"
-  "NT_SET_FOW_PROPERTIES\020\017\022(\n$GAME_PARTICLE"
-  "_MANAGER_EVENT_SET_TEXT\020\020\0224\n0GAME_PARTIC"
-  "LE_MANAGER_EVENT_SET_SHOULD_CHECK_FOW\020\021\022"
-  "7\n3GAME_PARTICLE_MANAGER_EVENT_SET_CONTR"
-  "OL_POINT_MODEL\020\022\022:\n6GAME_PARTICLE_MANAGE"
-  "R_EVENT_SET_CONTROL_POINT_SNAPSHOT\020\023\0225\n1"
-  "GAME_PARTICLE_MANAGER_EVENT_SET_TEXTURE_"
-  "ATTRIBUTE\020\024\022=\n9GAME_PARTICLE_MANAGER_EVE"
-  "NT_SET_SCENE_OBJECT_GENERIC_FLAG\020\025\022\?\n;GA"
-  "ME_PARTICLE_MANAGER_EVENT_SET_SCENE_OBJE"
-  "CT_TINT_AND_DESAT\020\026\022-\n)GAME_PARTICLE_MAN"
-  "AGER_EVENT_DESTROY_NAMED\020\027\022,\n(GAME_PARTI"
-  "CLE_MANAGER_EVENT_SKIP_TO_TIME\020\030\022*\n&GAME"
-  "_PARTICLE_MANAGER_EVENT_CAN_FREEZE\020\031\0227\n3"
-  "GAME_PARTICLE_MANAGER_EVENT_SET_NAMED_VA"
-  "LUE_CONTEXT\020\032\0220\n,GAME_PARTICLE_MANAGER_E"
-  "VENT_UPDATE_TRANSFORM\020\033\022:\n6GAME_PARTICLE"
-  "_MANAGER_EVENT_FREEZE_TRANSITION_OVERRID"
-  "E\020\034\0220\n,GAME_PARTICLE_MANAGER_EVENT_FREEZ"
-  "E_INVOLVING\020\035\022>\n:GAME_PARTICLE_MANAGER_E"
-  "VENT_ADD_MODELLIST_OVERRIDE_ELEMENT\020\036\0228\n"
-  "4GAME_PARTICLE_MANAGER_EVENT_CLEAR_MODEL"
-  "LIST_OVERRIDE\020\037\0222\n.GAME_PARTICLE_MANAGER"
-  "_EVENT_CREATE_PHYSICS_SIM\020 \0223\n/GAME_PART"
-  "ICLE_MANAGER_EVENT_DESTROY_PHYSICS_SIM\020!"
-  "\022)\n%GAME_PARTICLE_MANAGER_EVENT_SET_VDAT"
-  "A\020\"\0225\n1GAME_PARTICLE_MANAGER_EVENT_SET_M"
-  "ATERIAL_OVERRIDE\020#\022\'\n#GAME_PARTICLE_MANA"
-  "GER_EVENT_ADD_FAN\020$\022*\n&GAME_PARTICLE_MAN"
-  "AGER_EVENT_UPDATE_FAN\020%\0222\n.GAME_PARTICLE"
-  "_MANAGER_EVENT_SET_CLUSTER_GROWTH\020&\022*\n&G"
-  "AME_PARTICLE_MANAGER_EVENT_REMOVE_FAN\020\'\022"
-  "1\n-GAME_PARTICLE_MANAGER_EVENT_CREATE_SM"
-  "OKE_GRID\020(\0224\n0GAME_PARTICLE_MANAGER_EVEN"
-  "T_SET_OVERRIDE_TEXTURE\020)*t\n\020EHapticPulse"
+  "rticleManager.SetOverrideTexture\022b\n!set_"
+  "control_point_client_snapshot\030- \001(\01327.CU"
+  "serMsg_ParticleManager.SetControlPointCl"
+  "ientSnapshot\032\026\n\024ReleaseParticleIndex\032\276\002\n"
+  "\016CreateParticle\022\033\n\023particle_name_index\030\001"
+  " \001(\006\022\023\n\013attach_type\030\002 \001(\005\022\037\n\rentity_hand"
+  "le\030\003 \001(\r:\01016777215\022-\n\033entity_handle_for_"
+  "modifiers\030\004 \001(\r:\01016777215\022\035\n\025apply_voice"
+  "_ban_rules\030\005 \001(\010\022\025\n\rteam_behavior\030\006 \001(\005\022"
+  "#\n\033control_point_configuration\030\007 \001(\t\022\017\n\007"
+  "cluster\030\010 \001(\010\022\023\n\013endcap_time\030\t \001(\002\022)\n\024ag"
+  "gregation_position\030\n \001(\0132\013.CMsgVector\032.\n"
+  "\017DestroyParticle\022\033\n\023destroy_immediately\030"
+  "\001 \001(\010\032X\n\030DestroyParticleInvolving\022\033\n\023des"
+  "troy_immediately\030\001 \001(\010\022\037\n\rentity_handle\030"
+  "\003 \001(\r:\01016777215\032\206\001\n\024DestroyParticleNamed"
+  "\022\033\n\023particle_name_index\030\001 \001(\006\022\037\n\rentity_"
+  "handle\030\002 \001(\r:\01016777215\022\033\n\023destroy_immedi"
+  "ately\030\003 \001(\010\022\023\n\013play_endcap\030\004 \001(\010\032O\n\027Upda"
+  "teParticle_OBSOLETE\022\025\n\rcontrol_point\030\001 \001"
+  "(\005\022\035\n\010position\030\002 \001(\0132\013.CMsgVector\032Q\n\032Upd"
+  "ateParticleFwd_OBSOLETE\022\025\n\rcontrol_point"
+  "\030\001 \001(\005\022\034\n\007forward\030\002 \001(\0132\013.CMsgVector\032\257\001\n"
+  "\035UpdateParticleOrient_OBSOLETE\022\025\n\rcontro"
+  "l_point\030\001 \001(\005\022\034\n\007forward\030\002 \001(\0132\013.CMsgVec"
+  "tor\022%\n\020deprecated_right\030\003 \001(\0132\013.CMsgVect"
+  "or\022\027\n\002up\030\004 \001(\0132\013.CMsgVector\022\031\n\004left\030\005 \001("
+  "\0132\013.CMsgVector\032\225\001\n\027UpdateParticleTransfo"
+  "rm\022\025\n\rcontrol_point\030\001 \001(\005\022\035\n\010position\030\002 "
+  "\001(\0132\013.CMsgVector\022$\n\013orientation\030\003 \001(\0132\017."
+  "CMsgQuaternion\022\036\n\026interpolation_interval"
+  "\030\004 \001(\002\032N\n\026UpdateParticleFallback\022\025\n\rcont"
+  "rol_point\030\001 \001(\005\022\035\n\010position\030\002 \001(\0132\013.CMsg"
+  "Vector\032t\n\024UpdateParticleOffset\022\025\n\rcontro"
+  "l_point\030\001 \001(\005\022\"\n\rorigin_offset\030\002 \001(\0132\013.C"
+  "MsgVector\022!\n\014angle_offset\030\003 \001(\0132\013.CMsgQA"
+  "ngle\032\201\002\n\021UpdateParticleEnt\022\025\n\rcontrol_po"
+  "int\030\001 \001(\005\022\037\n\rentity_handle\030\002 \001(\r:\010167772"
+  "15\022\023\n\013attach_type\030\003 \001(\005\022\022\n\nattachment\030\004 "
+  "\001(\005\022&\n\021fallback_position\030\005 \001(\0132\013.CMsgVec"
+  "tor\022\031\n\021include_wearables\030\006 \001(\010\022$\n\017offset"
+  "_position\030\007 \001(\0132\013.CMsgVector\022\"\n\roffset_a"
+  "ngles\030\010 \001(\0132\013.CMsgQAngle\032J\n\027UpdatePartic"
+  "leSetFrozen\022\022\n\nset_frozen\030\001 \001(\010\022\033\n\023trans"
+  "ition_duration\030\002 \001(\002\032/\n\030UpdateParticleSh"
+  "ouldDraw\022\023\n\013should_draw\030\001 \001(\010\032o\n\034ChangeC"
+  "ontrolPointAttachment\022\026\n\016attachment_old\030"
+  "\001 \001(\005\022\026\n\016attachment_new\030\002 \001(\005\022\037\n\rentity_"
+  "handle\030\003 \001(\r:\01016777215\032V\n\024UpdateEntityPo"
+  "sition\022\037\n\rentity_handle\030\001 \001(\r:\01016777215\022"
+  "\035\n\010position\030\002 \001(\0132\013.CMsgVector\032e\n\030SetPar"
+  "ticleFoWProperties\022\031\n\021fow_control_point\030"
+  "\001 \001(\005\022\032\n\022fow_control_point2\030\002 \001(\005\022\022\n\nfow"
+  "_radius\030\003 \001(\002\032.\n\031SetParticleShouldCheckF"
+  "oW\022\021\n\tcheck_fow\030\001 \001(\010\032A\n\024SetControlPoint"
+  "Model\022\025\n\rcontrol_point\030\001 \001(\005\022\022\n\nmodel_na"
+  "me\030\002 \001(\t\032G\n\027SetControlPointSnapshot\022\025\n\rc"
+  "ontrol_point\030\001 \001(\005\022\025\n\rsnapshot_name\030\002 \001("
+  "\t\0321\n\017SetParticleText\022\014\n\004text\030\001 \001(\t\022\020\n\010lo"
+  "calize\030\002 \001(\010\032C\n\023SetTextureAttribute\022\026\n\016a"
+  "ttribute_name\030\001 \001(\t\022\024\n\014texture_name\030\002 \001("
+  "\t\032*\n\022SetOverrideTexture\022\024\n\014texture_name\030"
+  "\001 \001(\t\032M\n\035SetControlPointClientSnapshot\022\025"
+  "\n\rcontrol_point\030\001 \001(\005\022\025\n\rsnapshot_name\030\002"
+  " \001(\t\032/\n\031SetSceneObjectGenericFlag\022\022\n\nfla"
+  "g_value\030\001 \001(\010\0329\n\032SetSceneObjectTintAndDe"
+  "sat\022\014\n\004tint\030\001 \001(\007\022\r\n\005desat\030\002 \001(\002\032*\n\022Part"
+  "icleSkipToTime\022\024\n\014skip_to_time\030\001 \001(\002\032\'\n\021"
+  "ParticleCanFreeze\022\022\n\ncan_freeze\030\001 \001(\010\032F\n"
+  " ParticleFreezeTransitionOverride\022\"\n\032fre"
+  "eze_transition_override\030\001 \001(\002\032k\n\027FreezeP"
+  "articleInvolving\022\022\n\nset_frozen\030\001 \001(\010\022\033\n\023"
+  "transition_duration\030\002 \001(\002\022\037\n\rentity_hand"
+  "le\030\003 \001(\r:\01016777215\032]\n\033AddModellistOverri"
+  "deElement\022\022\n\nmodel_name\030\001 \001(\t\022\031\n\021spawn_p"
+  "robability\030\002 \001(\002\022\017\n\007groupid\030\003 \001(\r\032)\n\026Cle"
+  "arModellistOverride\022\017\n\007groupid\030\001 \001(\r\032\350\005\n"
+  "\034SetParticleNamedValueContext\022^\n\014float_v"
+  "alues\030\001 \003(\0132H.CUserMsg_ParticleManager.S"
+  "etParticleNamedValueContext.FloatContext"
+  "Value\022`\n\rvector_values\030\002 \003(\0132I.CUserMsg_"
+  "ParticleManager.SetParticleNamedValueCon"
+  "text.VectorContextValue\022f\n\020transform_val"
+  "ues\030\003 \003(\0132L.CUserMsg_ParticleManager.Set"
+  "ParticleNamedValueContext.TransformConte"
+  "xtValue\022]\n\016ehandle_values\030\004 \003(\0132E.CUserM"
+  "sg_ParticleManager.SetParticleNamedValue"
+  "Context.EHandleContext\032;\n\021FloatContextVa"
+  "lue\022\027\n\017value_name_hash\030\001 \001(\r\022\r\n\005value\030\002 "
+  "\001(\002\032I\n\022VectorContextValue\022\027\n\017value_name_"
+  "hash\030\001 \001(\r\022\032\n\005value\030\002 \001(\0132\013.CMsgVector\032o"
+  "\n\025TransformContextValue\022\027\n\017value_name_ha"
+  "sh\030\001 \001(\r\022\033\n\006angles\030\002 \001(\0132\013.CMsgQAngle\022 \n"
+  "\013translation\030\003 \001(\0132\013.CMsgVector\032F\n\016EHand"
+  "leContext\022\027\n\017value_name_hash\030\001 \001(\r\022\033\n\ten"
+  "t_index\030\002 \001(\r:\01016777215\032\211\001\n\020CreatePhysic"
+  "sSim\022\027\n\017prop_group_name\030\001 \001(\t\022#\n\033use_hig"
+  "h_quality_simulation\030\002 \001(\010\022\032\n\022max_partic"
+  "le_count\030\003 \001(\r\022\033\n\023reuse_existing_sims\030\004 "
+  "\001(\010\032\023\n\021DestroyPhysicsSim\032%\n\017CreateSmokeG"
+  "rid\022\022\n\nvdata_name\030\001 \001(\t\032\036\n\010SetVData\022\022\n\nv"
+  "data_name\030\001 \001(\t\032F\n\023SetMaterialOverride\022\025"
+  "\n\rmaterial_name\030\001 \001(\t\022\030\n\020include_childre"
+  "n\030\002 \001(\010\032\343\003\n\006AddFan\022\016\n\006active\030\001 \001(\010\022 \n\013bo"
+  "unds_mins\030\002 \001(\0132\013.CMsgVector\022 \n\013bounds_m"
+  "axs\030\003 \001(\0132\013.CMsgVector\022\037\n\nfan_origin\030\004 \001"
+  "(\0132\013.CMsgVector\022&\n\021fan_origin_offset\030\005 \001"
+  "(\0132\013.CMsgVector\022\"\n\rfan_direction\030\006 \001(\0132\013"
+  ".CMsgVector\022\r\n\005force\030\007 \001(\002\022\027\n\017fan_force_"
+  "curve\030\010 \001(\t\022\017\n\007falloff\030\t \001(\010\022\032\n\022pull_tow"
+  "ards_point\030\n \001(\010\022\026\n\016curve_min_dist\030\013 \001(\002"
+  "\022\026\n\016curve_max_dist\030\014 \001(\002\022\020\n\010fan_type\030\r \001"
+  "(\r\022\031\n\021cone_start_radius\030\016 \001(\002\022\027\n\017cone_en"
+  "d_radius\030\017 \001(\002\022\023\n\013cone_length\030\020 \001(\002\022\037\n\re"
+  "ntity_handle\030\021 \001(\r:\01016777215\022\027\n\017attachme"
+  "nt_name\030\022 \001(\t\032\344\001\n\tUpdateFan\022\016\n\006active\030\001 "
+  "\001(\010\022\037\n\nfan_origin\030\002 \001(\0132\013.CMsgVector\022&\n\021"
+  "fan_origin_offset\030\003 \001(\0132\013.CMsgVector\022\"\n\r"
+  "fan_direction\030\004 \001(\0132\013.CMsgVector\022\026\n\016fan_"
+  "ramp_ratio\030\007 \001(\002\022 \n\013bounds_mins\030\005 \001(\0132\013."
+  "CMsgVector\022 \n\013bounds_maxs\030\006 \001(\0132\013.CMsgVe"
+  "ctor\032\013\n\tRemoveFan\032I\n\030SetParticleClusterG"
+  "rowth\022\020\n\010duration\030\001 \001(\002\022\033\n\006origin\030\002 \001(\0132"
+  "\013.CMsgVector*\005\010d\020\312\001:\005\200\265\030\200 \"%\n\021CUserMsg_H"
+  "udError\022\020\n\010order_id\030\001 \001(\005\"<\n\030CUserMsg_Cu"
+  "stomGameEvent\022\022\n\nevent_name\030\001 \001(\t\022\014\n\004dat"
+  "a\030\002 \001(\014\"\177\n\037CUserMessageHapticsManagerPul"
+  "se\022\017\n\007hand_id\030\001 \001(\005\022\030\n\020effect_amplitude\030"
+  "\002 \001(\002\022\030\n\020effect_frequency\030\003 \001(\002\022\027\n\017effec"
+  "t_duration\030\004 \001(\002\"h\n CUserMessageHapticsM"
+  "anagerEffect\022\017\n\007hand_id\030\001 \001(\005\022\035\n\025effect_"
+  "name_hash_code\030\002 \001(\r\022\024\n\014effect_scale\030\003 \001"
+  "(\002\"E\n\037CUserMessageAnimStateGraphState\022\024\n"
+  "\014entity_index\030\001 \001(\005\022\014\n\004data\030\002 \001(\014\"_\n\034CUs"
+  "erMessageUpdateCssClasses\022\032\n\022target_worl"
+  "d_panel\030\001 \001(\005\022\023\n\013css_classes\030\002 \001(\t\022\016\n\006is"
+  "_add\030\003 \001(\010\"1\n\033CUserMessageServerFrameTim"
+  "e\022\022\n\nframe_time\030\001 \001(\002\"4\n CUserMessageLag"
+  "CompensationError\022\020\n\010distance\030\001 \001(\002\"G\n\034C"
+  "UserMessageRequestDllStatus\022\022\n\ndll_actio"
+  "n\030\001 \001(\t\022\023\n\013full_report\030\002 \001(\010\"j\n\035CUserMes"
+  "sageRequestUtilAction\022\r\n\005util1\030\002 \001(\005\022\r\n\005"
+  "util2\030\003 \001(\005\022\r\n\005util3\030\004 \001(\005\022\r\n\005util4\030\005 \001("
+  "\005\022\r\n\005util5\030\006 \001(\005\"\370\002\n\035CUserMessage_UtilMs"
+  "g_Response\022\013\n\003crc\030\001 \001(\007\022\022\n\nitem_count\030\002 "
+  "\001(\005\022\014\n\004crc2\030\003 \001(\007\022\023\n\013item_count2\030\004 \001(\005\022\020"
+  "\n\010crc_part\030\005 \003(\005\022\021\n\tcrc_part2\030\006 \003(\005\022\030\n\020c"
+  "lient_timestamp\030\007 \001(\005\022\020\n\010platform\030\010 \001(\005\022"
+  ">\n\013itemdetails\030\t \003(\0132).CUserMessage_Util"
+  "Msg_Response.ItemDetail\022\021\n\titemgroup\030\n \001"
+  "(\005\022\023\n\013total_count\030\013 \001(\005\022\024\n\014total_count2\030"
+  "\014 \001(\005\032D\n\nItemDetail\022\r\n\005index\030\001 \001(\005\022\014\n\004ha"
+  "sh\030\002 \001(\005\022\013\n\003crc\030\003 \001(\005\022\014\n\004name\030\004 \001(\t\"\241\003\n\026"
+  "CUserMessage_DllStatus\022\023\n\013file_report\030\001 "
+  "\001(\t\022\024\n\014command_line\030\002 \001(\t\022\023\n\013total_files"
+  "\030\003 \001(\r\022\022\n\nprocess_id\030\004 \001(\r\022\021\n\tosversion\030"
+  "\005 \001(\005\022\023\n\013client_time\030\006 \001(\004\0229\n\013diagnostic"
+  "s\030\007 \003(\0132$.CUserMessage_DllStatus.CVDiagn"
+  "ostic\0220\n\007modules\030\010 \003(\0132\037.CUserMessage_Dl"
+  "lStatus.CModule\032Q\n\014CVDiagnostic\022\n\n\002id\030\001 "
+  "\001(\r\022\020\n\010extended\030\002 \001(\r\022\r\n\005value\030\003 \001(\004\022\024\n\014"
+  "string_value\030\004 \001(\t\032K\n\007CModule\022\021\n\tbase_ad"
+  "dr\030\001 \001(\004\022\014\n\004name\030\002 \001(\t\022\014\n\004size\030\003 \001(\r\022\021\n\t"
+  "timestamp\030\004 \001(\r\"R\n\034CUserMessageRequestIn"
+  "ventory\022\021\n\tinventory\030\001 \001(\005\022\016\n\006offset\030\002 \001"
+  "(\005\022\017\n\007options\030\003 \001(\005\"\367\004\n\037CUserMessage_Inv"
+  "entory_Response\022\013\n\003crc\030\001 \001(\007\022\022\n\nitem_cou"
+  "nt\030\002 \001(\005\022\021\n\tosversion\030\005 \001(\005\022\021\n\tperf_time"
+  "\030\006 \001(\005\022\030\n\020client_timestamp\030\007 \001(\005\022\020\n\010plat"
+  "form\030\010 \001(\005\022E\n\013inventories\030\t \003(\01320.CUserM"
+  "essage_Inventory_Response.InventoryDetai"
+  "l\022F\n\014inventories2\030\n \003(\01320.CUserMessage_I"
+  "nventory_Response.InventoryDetail\022F\n\014inv"
+  "entories3\030\016 \003(\01320.CUserMessage_Inventory"
+  "_Response.InventoryDetail\022\020\n\010inv_type\030\013 "
+  "\001(\005\022\025\n\rbuild_version\030\014 \001(\005\022\020\n\010instance\030\r"
+  " \001(\005\022\022\n\nstart_time\030\017 \001(\003\032\272\001\n\017InventoryDe"
+  "tail\022\r\n\005index\030\001 \001(\005\022\017\n\007primary\030\002 \001(\003\022\016\n\006"
+  "offset\030\003 \001(\003\022\r\n\005first\030\004 \001(\003\022\014\n\004base\030\005 \001("
+  "\003\022\014\n\004name\030\006 \001(\t\022\021\n\tbase_name\030\007 \001(\t\022\023\n\013ba"
+  "se_detail\030\010 \001(\005\022\021\n\tbase_time\030\t \001(\005\022\021\n\tba"
+  "se_hash\030\n \001(\005\"\270\002\n\035CUserMessageRequestDia"
+  "gnostic\022>\n\013diagnostics\030\001 \003(\0132).CUserMess"
+  "ageRequestDiagnostic.Diagnostic\032\326\001\n\nDiag"
+  "nostic\022\r\n\005index\030\001 \001(\005\022\016\n\006offset\030\002 \001(\003\022\r\n"
+  "\005param\030\003 \001(\005\022\016\n\006length\030\004 \001(\005\022\014\n\004type\030\005 \001"
+  "(\005\022\014\n\004base\030\006 \001(\003\022\r\n\005range\030\007 \001(\003\022\016\n\006exten"
+  "t\030\010 \001(\003\022\016\n\006detail\030\t \001(\003\022\014\n\004name\030\n \001(\t\022\r\n"
+  "\005alias\030\013 \001(\t\022\021\n\tvardetail\030\014 \001(\014\022\017\n\007conte"
+  "xt\030\r \001(\005\"\300\003\n CUserMessage_Diagnostic_Res"
+  "ponse\022A\n\013diagnostics\030\001 \003(\0132,.CUserMessag"
+  "e_Diagnostic_Response.Diagnostic\022\025\n\rbuil"
+  "d_version\030\002 \001(\005\022\020\n\010instance\030\003 \001(\005\022\022\n\nsta"
+  "rt_time\030\004 \001(\003\022\021\n\tosversion\030\005 \001(\005\022\020\n\010plat"
+  "form\030\006 \001(\005\032\366\001\n\nDiagnostic\022\r\n\005index\030\001 \001(\005"
+  "\022\016\n\006offset\030\002 \001(\003\022\r\n\005param\030\003 \001(\005\022\016\n\006lengt"
+  "h\030\004 \001(\005\022\016\n\006detail\030\005 \001(\014\022\014\n\004base\030\006 \001(\003\022\r\n"
+  "\005range\030\007 \001(\003\022\014\n\004type\030\010 \001(\005\022\014\n\004name\030\n \001(\t"
+  "\022\r\n\005alias\030\013 \001(\t\022\016\n\006backup\030\014 \001(\014\022\017\n\007conte"
+  "xt\030\r \001(\005\022\017\n\007control\030\016 \001(\003\022\017\n\007augment\030\017 \001"
+  "(\003\022\017\n\007placebo\030\020 \001(\003\"l\n\032CUserMessage_Extr"
+  "aUserData\022\014\n\004item\030\001 \001(\005\022\016\n\006value1\030\002 \001(\003\022"
+  "\016\n\006value2\030\003 \001(\003\022\017\n\007detail1\030\004 \003(\014\022\017\n\007deta"
+  "il2\030\005 \003(\014\"\313\003\n CUserMessage_NotifyRespons"
+  "eFound\022\025\n\tent_index\030\001 \001(\005:\002-1\022\021\n\trule_na"
+  "me\030\002 \001(\t\022\026\n\016response_value\030\003 \001(\t\022\030\n\020resp"
+  "onse_concept\030\004 \001(\t\022<\n\010criteria\030\005 \003(\0132*.C"
+  "UserMessage_NotifyResponseFound.Criteria"
+  "\022\036\n\022int_criteria_names\030\006 \003(\rB\002\020\001\022\037\n\023int_"
+  "criteria_values\030\007 \003(\005B\002\020\001\022 \n\024float_crite"
+  "ria_names\030\010 \003(\rB\002\020\001\022\035\n\025float_criteria_va"
+  "lues\030\t \003(\002\022!\n\025symbol_criteria_names\030\n \003("
+  "\rB\002\020\001\022\"\n\026symbol_criteria_values\030\013 \003(\rB\002\020"
+  "\001\022\024\n\014speak_result\030\014 \001(\005\032.\n\010Criteria\022\023\n\013n"
+  "ame_symbol\030\001 \001(\r\022\r\n\005value\030\002 \001(\t\"\257\001\n$CUse"
+  "rMessage_PlayResponseConditional\022\025\n\tent_"
+  "index\030\001 \001(\005:\002-1\022\024\n\014player_slots\030\002 \003(\005\022\020\n"
+  "\010response\030\003 \001(\t\022\037\n\nent_origin\030\004 \001(\0132\013.CM"
+  "sgVector\022\021\n\tpre_delay\030\005 \001(\002\022\024\n\014mix_prior"
+  "ity\030\006 \001(\005\")\n\030CUserMessage_UsageReport\022\r\n"
+  "\005usage\030\001 \001(\t\"\376\001\n CUserMessage_RemoteServ"
+  "erCommand\022R\n\010ecommand\030\001 \001(\0162*.CUserMessa"
+  "ge_RemoteServerCommand.ECommand:\024EComman"
+  "dChangeConVar\022\016\n\006convar\030\002 \001(\t\022\r\n\005value\030\003"
+  " \001(\t\022\023\n\013command_str\030\004 \001(\t\022\024\n\014command_arg"
+  "s\030\005 \001(\t\"<\n\010ECommand\022\030\n\024ECommandChangeCon"
+  "Var\020\001\022\026\n\022ECommandRunCommand\020\002\"\301\002\n CUserM"
+  "essageRemoteServerResponse\022X\n\016command_re"
+  "sult\030\001 \001(\01620.CUserMessageRemoteServerRes"
+  "ponse.ECommandResult:\016EResultSuccess\022\017\n\007"
+  "request\030\002 \001(\t\022\017\n\007results\030\003 \001(\t\"\240\001\n\016EComm"
+  "andResult\022\022\n\016EResultSuccess\020\001\022\034\n\030EResult"
+  "ServerDoesntAllow\020\002\022!\n\035EResultClientNotA"
+  "uthenticated\020\003\022\033\n\027EResultClientNotAllowe"
+  "d\020\004\022\034\n\030EResultCommandNotAllowed\020\005\"Y\n#CUs"
+  "erMessageEntitySpawnGroupChanged\022\032\n\022spaw"
+  "n_group_handle\030\001 \001(\r\022\026\n\016entity_handles\030\002"
+  " \003(\r*\352\t\n\021EBaseUserMessages\022\027\n\023UM_Achieve"
+  "mentEvent\020e\022\027\n\023UM_CurrentTimescale\020h\022\027\n\023"
+  "UM_DesiredTimescale\020i\022\013\n\007UM_Fade\020j\022\020\n\014UM"
+  "_GameTitle\020k\022\r\n\tUM_HudMsg\020n\022\016\n\nUM_HudTex"
+  "t\020o\022\022\n\016UM_ColoredText\020q\022\023\n\017UM_RequestSta"
+  "te\020r\022\017\n\013UM_ResetHUD\020s\022\r\n\tUM_Rumble\020t\022\016\n\n"
+  "UM_SayText\020u\022\017\n\013UM_SayText2\020v\022\025\n\021UM_SayT"
+  "extChannel\020w\022\014\n\010UM_Shake\020x\022\017\n\013UM_ShakeDi"
+  "r\020y\022\021\n\rUM_WaterShake\020z\022\016\n\nUM_TextMsg\020|\022\021"
+  "\n\rUM_ScreenTilt\020}\022\021\n\014UM_VoiceMask\020\200\001\022\021\n\014"
+  "UM_SendAudio\020\202\001\022\022\n\rUM_ItemPickup\020\203\001\022\022\n\rU"
+  "M_AmmoDenied\020\204\001\022\020\n\013UM_ShowMenu\020\206\001\022\022\n\rUM_"
+  "CreditsMsg\020\207\001\022\037\n\032UM_CloseCaptionPlacehol"
+  "der\020\216\001\022\030\n\023UM_CameraTransition\020\217\001\022\026\n\021UM_A"
+  "udioParameter\020\220\001\022\027\n\022UM_ParticleManager\020\221"
+  "\001\022\020\n\013UM_HudError\020\222\001\022\027\n\022UM_CustomGameEven"
+  "t\020\224\001\022\027\n\022UM_AnimGraphUpdate\020\225\001\022\033\n\026UM_Hapt"
+  "icsManagerPulse\020\226\001\022\034\n\027UM_HapticsManagerE"
+  "ffect\020\227\001\022\030\n\023UM_UpdateCssClasses\020\231\001\022\027\n\022UM"
+  "_ServerFrameTime\020\232\001\022\034\n\027UM_LagCompensatio"
+  "nError\020\233\001\022\030\n\023UM_RequestDllStatus\020\234\001\022\031\n\024U"
+  "M_RequestUtilAction\020\235\001\022\032\n\025UM_UtilActionR"
+  "esponse\020\236\001\022\031\n\024UM_DllStatusResponse\020\237\001\022\030\n"
+  "\023UM_RequestInventory\020\240\001\022\031\n\024UM_InventoryR"
+  "esponse\020\241\001\022\031\n\024UM_RequestDiagnostic\020\242\001\022\032\n"
+  "\025UM_DiagnosticResponse\020\243\001\022\025\n\020UM_ExtraUse"
+  "rData\020\244\001\022\033\n\026UM_NotifyResponseFound\020\245\001\022\037\n"
+  "\032UM_PlayResponseConditional\020\246\001\022\026\n\021UM_Use"
+  "rSentBugBug\020\247\001\022\023\n\016UM_UsageReport\020\250\001\022\033\n\026U"
+  "M_RemoteServerCommand\020\251\001\022\034\n\027UM_RemoteSer"
+  "verResponse\020\252\001\022\037\n\032UM_EntitySpawnGroupCha"
+  "nged\020\253\001\022\020\n\013UM_MAX_BASE\020\310\001*{\n\023EBaseEntity"
+  "Messages\022\022\n\rEM_PlayJingle\020\210\001\022\025\n\020EM_Scree"
+  "nOverlay\020\211\001\022\026\n\021EM_PropagateForce\020\213\001\022\017\n\nE"
+  "M_DoSpark\020\214\001\022\020\n\013EM_FixAngle\020\215\001*o\n\teRollT"
+  "ype\022\026\n\tROLL_NONE\020\377\377\377\377\377\377\377\377\377\001\022\016\n\nROLL_STAT"
+  "S\020\000\022\020\n\014ROLL_CREDITS\020\001\022\027\n\023ROLL_LATE_JOIN_"
+  "LOGO\020\002\022\017\n\013ROLL_OUTTRO\020\003*\226\021\n\020PARTICLE_MES"
+  "SAGE\022&\n\"GAME_PARTICLE_MANAGER_EVENT_CREA"
+  "TE\020\000\022&\n\"GAME_PARTICLE_MANAGER_EVENT_UPDA"
+  "TE\020\001\022.\n*GAME_PARTICLE_MANAGER_EVENT_UPDA"
+  "TE_FORWARD\020\002\0222\n.GAME_PARTICLE_MANAGER_EV"
+  "ENT_UPDATE_ORIENTATION\020\003\022/\n+GAME_PARTICL"
+  "E_MANAGER_EVENT_UPDATE_FALLBACK\020\004\022*\n&GAM"
+  "E_PARTICLE_MANAGER_EVENT_UPDATE_ENT\020\005\022-\n"
+  ")GAME_PARTICLE_MANAGER_EVENT_UPDATE_OFFS"
+  "ET\020\006\022\'\n#GAME_PARTICLE_MANAGER_EVENT_DEST"
+  "ROY\020\007\0221\n-GAME_PARTICLE_MANAGER_EVENT_DES"
+  "TROY_INVOLVING\020\010\022\'\n#GAME_PARTICLE_MANAGE"
+  "R_EVENT_RELEASE\020\t\022\'\n#GAME_PARTICLE_MANAG"
+  "ER_EVENT_LATENCY\020\n\022+\n\'GAME_PARTICLE_MANA"
+  "GER_EVENT_SHOULD_DRAW\020\013\022&\n\"GAME_PARTICLE"
+  "_MANAGER_EVENT_FROZEN\020\014\022\?\n;GAME_PARTICLE"
+  "_MANAGER_EVENT_CHANGE_CONTROL_POINT_ATTA"
+  "CHMENT\020\r\0226\n2GAME_PARTICLE_MANAGER_EVENT_"
+  "UPDATE_ENTITY_POSITION\020\016\0222\n.GAME_PARTICL"
+  "E_MANAGER_EVENT_SET_FOW_PROPERTIES\020\017\022(\n$"
+  "GAME_PARTICLE_MANAGER_EVENT_SET_TEXT\020\020\0224"
+  "\n0GAME_PARTICLE_MANAGER_EVENT_SET_SHOULD"
+  "_CHECK_FOW\020\021\0227\n3GAME_PARTICLE_MANAGER_EV"
+  "ENT_SET_CONTROL_POINT_MODEL\020\022\022:\n6GAME_PA"
+  "RTICLE_MANAGER_EVENT_SET_CONTROL_POINT_S"
+  "NAPSHOT\020\023\0225\n1GAME_PARTICLE_MANAGER_EVENT"
+  "_SET_TEXTURE_ATTRIBUTE\020\024\022=\n9GAME_PARTICL"
+  "E_MANAGER_EVENT_SET_SCENE_OBJECT_GENERIC"
+  "_FLAG\020\025\022\?\n;GAME_PARTICLE_MANAGER_EVENT_S"
+  "ET_SCENE_OBJECT_TINT_AND_DESAT\020\026\022-\n)GAME"
+  "_PARTICLE_MANAGER_EVENT_DESTROY_NAMED\020\027\022"
+  ",\n(GAME_PARTICLE_MANAGER_EVENT_SKIP_TO_T"
+  "IME\020\030\022*\n&GAME_PARTICLE_MANAGER_EVENT_CAN"
+  "_FREEZE\020\031\0227\n3GAME_PARTICLE_MANAGER_EVENT"
+  "_SET_NAMED_VALUE_CONTEXT\020\032\0220\n,GAME_PARTI"
+  "CLE_MANAGER_EVENT_UPDATE_TRANSFORM\020\033\022:\n6"
+  "GAME_PARTICLE_MANAGER_EVENT_FREEZE_TRANS"
+  "ITION_OVERRIDE\020\034\0220\n,GAME_PARTICLE_MANAGE"
+  "R_EVENT_FREEZE_INVOLVING\020\035\022>\n:GAME_PARTI"
+  "CLE_MANAGER_EVENT_ADD_MODELLIST_OVERRIDE"
+  "_ELEMENT\020\036\0228\n4GAME_PARTICLE_MANAGER_EVEN"
+  "T_CLEAR_MODELLIST_OVERRIDE\020\037\0222\n.GAME_PAR"
+  "TICLE_MANAGER_EVENT_CREATE_PHYSICS_SIM\020 "
+  "\0223\n/GAME_PARTICLE_MANAGER_EVENT_DESTROY_"
+  "PHYSICS_SIM\020!\022)\n%GAME_PARTICLE_MANAGER_E"
+  "VENT_SET_VDATA\020\"\0225\n1GAME_PARTICLE_MANAGE"
+  "R_EVENT_SET_MATERIAL_OVERRIDE\020#\022\'\n#GAME_"
+  "PARTICLE_MANAGER_EVENT_ADD_FAN\020$\022*\n&GAME"
+  "_PARTICLE_MANAGER_EVENT_UPDATE_FAN\020%\0222\n."
+  "GAME_PARTICLE_MANAGER_EVENT_SET_CLUSTER_"
+  "GROWTH\020&\022*\n&GAME_PARTICLE_MANAGER_EVENT_"
+  "REMOVE_FAN\020\'\0221\n-GAME_PARTICLE_MANAGER_EV"
+  "ENT_CREATE_SMOKE_GRID\020(\0224\n0GAME_PARTICLE"
+  "_MANAGER_EVENT_SET_OVERRIDE_TEXTURE\020)\022A\n"
+  "=GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL"
+  "_POINT_CLIENT_SNAPSHOT\020**t\n\020EHapticPulse"
   "Type\022\036\n\032VR_HAND_HAPTIC_PULSE_LIGHT\020\000\022\037\n\033"
   "VR_HAND_HAPTIC_PULSE_MEDIUM\020\001\022\037\n\033VR_HAND"
   "_HAPTIC_PULSE_STRONG\020\002"
@@ -4062,9 +4132,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_usermessages_2eprot
 };
 static ::_pbi::once_flag descriptor_table_usermessages_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_usermessages_2eproto = {
-    false, false, 19342, descriptor_table_protodef_usermessages_2eproto,
+    false, false, 19742, descriptor_table_protodef_usermessages_2eproto,
     "usermessages.proto",
-    &descriptor_table_usermessages_2eproto_once, descriptor_table_usermessages_2eproto_deps, 1, 109,
+    &descriptor_table_usermessages_2eproto_once, descriptor_table_usermessages_2eproto_deps, 1, 111,
     schemas, file_default_instances, TableStruct_usermessages_2eproto::offsets,
     file_level_metadata_usermessages_2eproto, file_level_enum_descriptors_usermessages_2eproto,
     file_level_service_descriptors_usermessages_2eproto,
@@ -4181,6 +4251,7 @@ bool EBaseUserMessages_IsValid(int value) {
     case 168:
     case 169:
     case 170:
+    case 171:
     case 200:
       return true;
     default:
@@ -4270,6 +4341,7 @@ bool PARTICLE_MESSAGE_IsValid(int value) {
     case 39:
     case 40:
     case 41:
+    case 42:
       return true;
     default:
       return false;
@@ -19677,6 +19749,263 @@ void CUserMsg_ParticleManager_SetOverrideTexture::InternalSwap(CUserMsg_Particle
 
 // ===================================================================
 
+class CUserMsg_ParticleManager_SetControlPointClientSnapshot::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CUserMsg_ParticleManager_SetControlPointClientSnapshot>()._impl_._has_bits_);
+  static void set_has_control_point(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+  static void set_has_snapshot_name(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+};
+
+CUserMsg_ParticleManager_SetControlPointClientSnapshot::CUserMsg_ParticleManager_SetControlPointClientSnapshot(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+}
+CUserMsg_ParticleManager_SetControlPointClientSnapshot::CUserMsg_ParticleManager_SetControlPointClientSnapshot(const CUserMsg_ParticleManager_SetControlPointClientSnapshot& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CUserMsg_ParticleManager_SetControlPointClientSnapshot* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.snapshot_name_){}
+    , decltype(_impl_.control_point_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.snapshot_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.snapshot_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (from._internal_has_snapshot_name()) {
+    _this->_impl_.snapshot_name_.Set(from._internal_snapshot_name(), 
+      _this->GetArenaForAllocation());
+  }
+  _this->_impl_.control_point_ = from._impl_.control_point_;
+  // @@protoc_insertion_point(copy_constructor:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+}
+
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.snapshot_name_){}
+    , decltype(_impl_.control_point_){0}
+  };
+  _impl_.snapshot_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.snapshot_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+CUserMsg_ParticleManager_SetControlPointClientSnapshot::~CUserMsg_ParticleManager_SetControlPointClientSnapshot() {
+  // @@protoc_insertion_point(destructor:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CUserMsg_ParticleManager_SetControlPointClientSnapshot::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.snapshot_name_.Destroy();
+}
+
+void CUserMsg_ParticleManager_SetControlPointClientSnapshot::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CUserMsg_ParticleManager_SetControlPointClientSnapshot::Clear() {
+// @@protoc_insertion_point(message_clear_start:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    _impl_.snapshot_name_.ClearNonDefaultToEmpty();
+  }
+  _impl_.control_point_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CUserMsg_ParticleManager_SetControlPointClientSnapshot::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional int32 control_point = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _Internal::set_has_control_point(&has_bits);
+          _impl_.control_point_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional string snapshot_name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_snapshot_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          #ifndef NDEBUG
+          ::_pbi::VerifyUTF8(str, "CUserMsg_ParticleManager.SetControlPointClientSnapshot.snapshot_name");
+          #endif  // !NDEBUG
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CUserMsg_ParticleManager_SetControlPointClientSnapshot::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional int32 control_point = 1;
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(1, this->_internal_control_point(), target);
+  }
+
+  // optional string snapshot_name = 2;
+  if (cached_has_bits & 0x00000001u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_snapshot_name().data(), static_cast<int>(this->_internal_snapshot_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CUserMsg_ParticleManager.SetControlPointClientSnapshot.snapshot_name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_snapshot_name(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+  return target;
+}
+
+size_t CUserMsg_ParticleManager_SetControlPointClientSnapshot::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional string snapshot_name = 2;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_snapshot_name());
+    }
+
+    // optional int32 control_point = 1;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_control_point());
+    }
+
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CUserMsg_ParticleManager_SetControlPointClientSnapshot::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CUserMsg_ParticleManager_SetControlPointClientSnapshot::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CUserMsg_ParticleManager_SetControlPointClientSnapshot::GetClassData() const { return &_class_data_; }
+
+
+void CUserMsg_ParticleManager_SetControlPointClientSnapshot::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CUserMsg_ParticleManager_SetControlPointClientSnapshot*>(&to_msg);
+  auto& from = static_cast<const CUserMsg_ParticleManager_SetControlPointClientSnapshot&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_internal_set_snapshot_name(from._internal_snapshot_name());
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.control_point_ = from._impl_.control_point_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CUserMsg_ParticleManager_SetControlPointClientSnapshot::CopyFrom(const CUserMsg_ParticleManager_SetControlPointClientSnapshot& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CUserMsg_ParticleManager_SetControlPointClientSnapshot::IsInitialized() const {
+  return true;
+}
+
+void CUserMsg_ParticleManager_SetControlPointClientSnapshot::InternalSwap(CUserMsg_ParticleManager_SetControlPointClientSnapshot* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.snapshot_name_, lhs_arena,
+      &other->_impl_.snapshot_name_, rhs_arena
+  );
+  swap(_impl_.control_point_, other->_impl_.control_point_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetControlPointClientSnapshot::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
+      file_level_metadata_usermessages_2eproto[57]);
+}
+
+// ===================================================================
+
 class CUserMsg_ParticleManager_SetSceneObjectGenericFlag::_Internal {
  public:
   using HasBits = decltype(std::declval<CUserMsg_ParticleManager_SetSceneObjectGenericFlag>()._impl_._has_bits_);
@@ -19863,7 +20192,7 @@ void CUserMsg_ParticleManager_SetSceneObjectGenericFlag::InternalSwap(CUserMsg_P
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetSceneObjectGenericFlag::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[57]);
+      file_level_metadata_usermessages_2eproto[58]);
 }
 
 // ===================================================================
@@ -20100,7 +20429,7 @@ void CUserMsg_ParticleManager_SetSceneObjectTintAndDesat::InternalSwap(CUserMsg_
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetSceneObjectTintAndDesat::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[58]);
+      file_level_metadata_usermessages_2eproto[59]);
 }
 
 // ===================================================================
@@ -20291,7 +20620,7 @@ void CUserMsg_ParticleManager_ParticleSkipToTime::InternalSwap(CUserMsg_Particle
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_ParticleSkipToTime::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[59]);
+      file_level_metadata_usermessages_2eproto[60]);
 }
 
 // ===================================================================
@@ -20482,7 +20811,7 @@ void CUserMsg_ParticleManager_ParticleCanFreeze::InternalSwap(CUserMsg_ParticleM
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_ParticleCanFreeze::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[60]);
+      file_level_metadata_usermessages_2eproto[61]);
 }
 
 // ===================================================================
@@ -20673,7 +21002,7 @@ void CUserMsg_ParticleManager_ParticleFreezeTransitionOverride::InternalSwap(CUs
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_ParticleFreezeTransitionOverride::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[61]);
+      file_level_metadata_usermessages_2eproto[62]);
 }
 
 // ===================================================================
@@ -20940,7 +21269,7 @@ void CUserMsg_ParticleManager_FreezeParticleInvolving::InternalSwap(CUserMsg_Par
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_FreezeParticleInvolving::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[62]);
+      file_level_metadata_usermessages_2eproto[63]);
 }
 
 // ===================================================================
@@ -21236,7 +21565,7 @@ void CUserMsg_ParticleManager_AddModellistOverrideElement::InternalSwap(CUserMsg
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_AddModellistOverrideElement::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[63]);
+      file_level_metadata_usermessages_2eproto[64]);
 }
 
 // ===================================================================
@@ -21427,7 +21756,7 @@ void CUserMsg_ParticleManager_ClearModellistOverride::InternalSwap(CUserMsg_Part
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_ClearModellistOverride::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[64]);
+      file_level_metadata_usermessages_2eproto[65]);
 }
 
 // ===================================================================
@@ -21664,7 +21993,7 @@ void CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue::In
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetParticleNamedValueContext_FloatContextValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[65]);
+      file_level_metadata_usermessages_2eproto[66]);
 }
 
 // ===================================================================
@@ -21915,7 +22244,7 @@ void CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue::I
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetParticleNamedValueContext_VectorContextValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[66]);
+      file_level_metadata_usermessages_2eproto[67]);
 }
 
 // ===================================================================
@@ -22216,7 +22545,7 @@ void CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformContextValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[67]);
+      file_level_metadata_usermessages_2eproto[68]);
 }
 
 // ===================================================================
@@ -22448,7 +22777,7 @@ void CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext::Inter
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[68]);
+      file_level_metadata_usermessages_2eproto[69]);
 }
 
 // ===================================================================
@@ -22735,7 +23064,7 @@ void CUserMsg_ParticleManager_SetParticleNamedValueContext::InternalSwap(CUserMs
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetParticleNamedValueContext::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[69]);
+      file_level_metadata_usermessages_2eproto[70]);
 }
 
 // ===================================================================
@@ -22747,10 +23076,13 @@ class CUserMsg_ParticleManager_CreatePhysicsSim::_Internal {
     (*has_bits)[0] |= 1u;
   }
   static void set_has_use_high_quality_simulation(HasBits* has_bits) {
-    (*has_bits)[0] |= 2u;
+    (*has_bits)[0] |= 4u;
   }
   static void set_has_max_particle_count(HasBits* has_bits) {
-    (*has_bits)[0] |= 4u;
+    (*has_bits)[0] |= 2u;
+  }
+  static void set_has_reuse_existing_sims(HasBits* has_bits) {
+    (*has_bits)[0] |= 8u;
   }
 };
 
@@ -22767,8 +23099,9 @@ CUserMsg_ParticleManager_CreatePhysicsSim::CUserMsg_ParticleManager_CreatePhysic
       decltype(_impl_._has_bits_){from._impl_._has_bits_}
     , /*decltype(_impl_._cached_size_)*/{}
     , decltype(_impl_.prop_group_name_){}
+    , decltype(_impl_.max_particle_count_){}
     , decltype(_impl_.use_high_quality_simulation_){}
-    , decltype(_impl_.max_particle_count_){}};
+    , decltype(_impl_.reuse_existing_sims_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _impl_.prop_group_name_.InitDefault();
@@ -22779,9 +23112,9 @@ CUserMsg_ParticleManager_CreatePhysicsSim::CUserMsg_ParticleManager_CreatePhysic
     _this->_impl_.prop_group_name_.Set(from._internal_prop_group_name(), 
       _this->GetArenaForAllocation());
   }
-  ::memcpy(&_impl_.use_high_quality_simulation_, &from._impl_.use_high_quality_simulation_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.max_particle_count_) -
-    reinterpret_cast<char*>(&_impl_.use_high_quality_simulation_)) + sizeof(_impl_.max_particle_count_));
+  ::memcpy(&_impl_.max_particle_count_, &from._impl_.max_particle_count_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.reuse_existing_sims_) -
+    reinterpret_cast<char*>(&_impl_.max_particle_count_)) + sizeof(_impl_.reuse_existing_sims_));
   // @@protoc_insertion_point(copy_constructor:CUserMsg_ParticleManager.CreatePhysicsSim)
 }
 
@@ -22793,8 +23126,9 @@ inline void CUserMsg_ParticleManager_CreatePhysicsSim::SharedCtor(
       decltype(_impl_._has_bits_){}
     , /*decltype(_impl_._cached_size_)*/{}
     , decltype(_impl_.prop_group_name_){}
-    , decltype(_impl_.use_high_quality_simulation_){false}
     , decltype(_impl_.max_particle_count_){0u}
+    , decltype(_impl_.use_high_quality_simulation_){false}
+    , decltype(_impl_.reuse_existing_sims_){false}
   };
   _impl_.prop_group_name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -22830,10 +23164,10 @@ void CUserMsg_ParticleManager_CreatePhysicsSim::Clear() {
   if (cached_has_bits & 0x00000001u) {
     _impl_.prop_group_name_.ClearNonDefaultToEmpty();
   }
-  if (cached_has_bits & 0x00000006u) {
-    ::memset(&_impl_.use_high_quality_simulation_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&_impl_.max_particle_count_) -
-        reinterpret_cast<char*>(&_impl_.use_high_quality_simulation_)) + sizeof(_impl_.max_particle_count_));
+  if (cached_has_bits & 0x0000000eu) {
+    ::memset(&_impl_.max_particle_count_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.reuse_existing_sims_) -
+        reinterpret_cast<char*>(&_impl_.max_particle_count_)) + sizeof(_impl_.reuse_existing_sims_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
@@ -22872,6 +23206,15 @@ const char* CUserMsg_ParticleManager_CreatePhysicsSim::_InternalParse(const char
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
           _Internal::set_has_max_particle_count(&has_bits);
           _impl_.max_particle_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional bool reuse_existing_sims = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          _Internal::set_has_reuse_existing_sims(&has_bits);
+          _impl_.reuse_existing_sims_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -22918,15 +23261,21 @@ uint8_t* CUserMsg_ParticleManager_CreatePhysicsSim::_InternalSerialize(
   }
 
   // optional bool use_high_quality_simulation = 2;
-  if (cached_has_bits & 0x00000002u) {
+  if (cached_has_bits & 0x00000004u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteBoolToArray(2, this->_internal_use_high_quality_simulation(), target);
   }
 
   // optional uint32 max_particle_count = 3;
-  if (cached_has_bits & 0x00000004u) {
+  if (cached_has_bits & 0x00000002u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(3, this->_internal_max_particle_count(), target);
+  }
+
+  // optional bool reuse_existing_sims = 4;
+  if (cached_has_bits & 0x00000008u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(4, this->_internal_reuse_existing_sims(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -22946,7 +23295,7 @@ size_t CUserMsg_ParticleManager_CreatePhysicsSim::ByteSizeLong() const {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000007u) {
+  if (cached_has_bits & 0x0000000fu) {
     // optional string prop_group_name = 1;
     if (cached_has_bits & 0x00000001u) {
       total_size += 1 +
@@ -22954,14 +23303,19 @@ size_t CUserMsg_ParticleManager_CreatePhysicsSim::ByteSizeLong() const {
           this->_internal_prop_group_name());
     }
 
-    // optional bool use_high_quality_simulation = 2;
+    // optional uint32 max_particle_count = 3;
     if (cached_has_bits & 0x00000002u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_max_particle_count());
+    }
+
+    // optional bool use_high_quality_simulation = 2;
+    if (cached_has_bits & 0x00000004u) {
       total_size += 1 + 1;
     }
 
-    // optional uint32 max_particle_count = 3;
-    if (cached_has_bits & 0x00000004u) {
-      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_max_particle_count());
+    // optional bool reuse_existing_sims = 4;
+    if (cached_has_bits & 0x00000008u) {
+      total_size += 1 + 1;
     }
 
   }
@@ -22984,15 +23338,18 @@ void CUserMsg_ParticleManager_CreatePhysicsSim::MergeImpl(::PROTOBUF_NAMESPACE_I
   (void) cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000007u) {
+  if (cached_has_bits & 0x0000000fu) {
     if (cached_has_bits & 0x00000001u) {
       _this->_internal_set_prop_group_name(from._internal_prop_group_name());
     }
     if (cached_has_bits & 0x00000002u) {
-      _this->_impl_.use_high_quality_simulation_ = from._impl_.use_high_quality_simulation_;
+      _this->_impl_.max_particle_count_ = from._impl_.max_particle_count_;
     }
     if (cached_has_bits & 0x00000004u) {
-      _this->_impl_.max_particle_count_ = from._impl_.max_particle_count_;
+      _this->_impl_.use_high_quality_simulation_ = from._impl_.use_high_quality_simulation_;
+    }
+    if (cached_has_bits & 0x00000008u) {
+      _this->_impl_.reuse_existing_sims_ = from._impl_.reuse_existing_sims_;
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
@@ -23021,17 +23378,17 @@ void CUserMsg_ParticleManager_CreatePhysicsSim::InternalSwap(CUserMsg_ParticleMa
       &other->_impl_.prop_group_name_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.max_particle_count_)
-      + sizeof(CUserMsg_ParticleManager_CreatePhysicsSim::_impl_.max_particle_count_)
-      - PROTOBUF_FIELD_OFFSET(CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.use_high_quality_simulation_)>(
-          reinterpret_cast<char*>(&_impl_.use_high_quality_simulation_),
-          reinterpret_cast<char*>(&other->_impl_.use_high_quality_simulation_));
+      PROTOBUF_FIELD_OFFSET(CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.reuse_existing_sims_)
+      + sizeof(CUserMsg_ParticleManager_CreatePhysicsSim::_impl_.reuse_existing_sims_)
+      - PROTOBUF_FIELD_OFFSET(CUserMsg_ParticleManager_CreatePhysicsSim, _impl_.max_particle_count_)>(
+          reinterpret_cast<char*>(&_impl_.max_particle_count_),
+          reinterpret_cast<char*>(&other->_impl_.max_particle_count_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_CreatePhysicsSim::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[70]);
+      file_level_metadata_usermessages_2eproto[71]);
 }
 
 // ===================================================================
@@ -23071,7 +23428,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CUserMsg_ParticleManager_Destr
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_DestroyPhysicsSim::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[71]);
+      file_level_metadata_usermessages_2eproto[72]);
 }
 
 // ===================================================================
@@ -23291,7 +23648,7 @@ void CUserMsg_ParticleManager_CreateSmokeGrid::InternalSwap(CUserMsg_ParticleMan
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_CreateSmokeGrid::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[72]);
+      file_level_metadata_usermessages_2eproto[73]);
 }
 
 // ===================================================================
@@ -23511,7 +23868,7 @@ void CUserMsg_ParticleManager_SetVData::InternalSwap(CUserMsg_ParticleManager_Se
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetVData::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[73]);
+      file_level_metadata_usermessages_2eproto[74]);
 }
 
 // ===================================================================
@@ -23768,7 +24125,7 @@ void CUserMsg_ParticleManager_SetMaterialOverride::InternalSwap(CUserMsg_Particl
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetMaterialOverride::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[74]);
+      file_level_metadata_usermessages_2eproto[75]);
 }
 
 // ===================================================================
@@ -24633,7 +24990,7 @@ void CUserMsg_ParticleManager_AddFan::InternalSwap(CUserMsg_ParticleManager_AddF
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_AddFan::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[75]);
+      file_level_metadata_usermessages_2eproto[76]);
 }
 
 // ===================================================================
@@ -25112,7 +25469,7 @@ void CUserMsg_ParticleManager_UpdateFan::InternalSwap(CUserMsg_ParticleManager_U
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_UpdateFan::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[76]);
+      file_level_metadata_usermessages_2eproto[77]);
 }
 
 // ===================================================================
@@ -25152,7 +25509,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CUserMsg_ParticleManager_Remov
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_RemoveFan::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[77]);
+      file_level_metadata_usermessages_2eproto[78]);
 }
 
 // ===================================================================
@@ -25403,7 +25760,7 @@ void CUserMsg_ParticleManager_SetParticleClusterGrowth::InternalSwap(CUserMsg_Pa
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager_SetParticleClusterGrowth::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[78]);
+      file_level_metadata_usermessages_2eproto[79]);
 }
 
 // ===================================================================
@@ -25412,10 +25769,10 @@ class CUserMsg_ParticleManager::_Internal {
  public:
   using HasBits = decltype(std::declval<CUserMsg_ParticleManager>()._impl_._has_bits_);
   static void set_has_type(HasBits* has_bits) {
-    (*has_bits)[1] |= 512u;
+    (*has_bits)[1] |= 1024u;
   }
   static void set_has_index(HasBits* has_bits) {
-    (*has_bits)[1] |= 1024u;
+    (*has_bits)[1] |= 2048u;
   }
   static const ::CUserMsg_ParticleManager_ReleaseParticleIndex& release_particle_index(const CUserMsg_ParticleManager* msg);
   static void set_has_release_particle_index(HasBits* has_bits) {
@@ -25580,6 +25937,10 @@ class CUserMsg_ParticleManager::_Internal {
   static const ::CUserMsg_ParticleManager_SetOverrideTexture& set_override_texture(const CUserMsg_ParticleManager* msg);
   static void set_has_set_override_texture(HasBits* has_bits) {
     (*has_bits)[1] |= 256u;
+  }
+  static const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot& set_control_point_client_snapshot(const CUserMsg_ParticleManager* msg);
+  static void set_has_set_control_point_client_snapshot(HasBits* has_bits) {
+    (*has_bits)[1] |= 512u;
   }
 };
 
@@ -25747,6 +26108,10 @@ const ::CUserMsg_ParticleManager_SetOverrideTexture&
 CUserMsg_ParticleManager::_Internal::set_override_texture(const CUserMsg_ParticleManager* msg) {
   return *msg->_impl_.set_override_texture_;
 }
+const ::CUserMsg_ParticleManager_SetControlPointClientSnapshot&
+CUserMsg_ParticleManager::_Internal::set_control_point_client_snapshot(const CUserMsg_ParticleManager* msg) {
+  return *msg->_impl_.set_control_point_client_snapshot_;
+}
 CUserMsg_ParticleManager::CUserMsg_ParticleManager(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -25801,6 +26166,7 @@ CUserMsg_ParticleManager::CUserMsg_ParticleManager(const CUserMsg_ParticleManage
     , decltype(_impl_.remove_fan_){nullptr}
     , decltype(_impl_.create_smoke_grid_){nullptr}
     , decltype(_impl_.set_override_texture_){nullptr}
+    , decltype(_impl_.set_control_point_client_snapshot_){nullptr}
     , decltype(_impl_.type_){}
     , decltype(_impl_.index_){}};
 
@@ -25929,6 +26295,9 @@ CUserMsg_ParticleManager::CUserMsg_ParticleManager(const CUserMsg_ParticleManage
   if (from._internal_has_set_override_texture()) {
     _this->_impl_.set_override_texture_ = new ::CUserMsg_ParticleManager_SetOverrideTexture(*from._impl_.set_override_texture_);
   }
+  if (from._internal_has_set_control_point_client_snapshot()) {
+    _this->_impl_.set_control_point_client_snapshot_ = new ::CUserMsg_ParticleManager_SetControlPointClientSnapshot(*from._impl_.set_control_point_client_snapshot_);
+  }
   ::memcpy(&_impl_.type_, &from._impl_.type_,
     static_cast<size_t>(reinterpret_cast<char*>(&_impl_.index_) -
     reinterpret_cast<char*>(&_impl_.type_)) + sizeof(_impl_.index_));
@@ -25984,6 +26353,7 @@ inline void CUserMsg_ParticleManager::SharedCtor(
     , decltype(_impl_.remove_fan_){nullptr}
     , decltype(_impl_.create_smoke_grid_){nullptr}
     , decltype(_impl_.set_override_texture_){nullptr}
+    , decltype(_impl_.set_control_point_client_snapshot_){nullptr}
     , decltype(_impl_.type_){0}
     , decltype(_impl_.index_){0u}
   };
@@ -26042,6 +26412,7 @@ inline void CUserMsg_ParticleManager::SharedDtor() {
   if (this != internal_default_instance()) delete _impl_.remove_fan_;
   if (this != internal_default_instance()) delete _impl_.create_smoke_grid_;
   if (this != internal_default_instance()) delete _impl_.set_override_texture_;
+  if (this != internal_default_instance()) delete _impl_.set_control_point_client_snapshot_;
 }
 
 void CUserMsg_ParticleManager::SetCachedSize(int size) const {
@@ -26227,11 +26598,17 @@ void CUserMsg_ParticleManager::Clear() {
       _impl_.create_smoke_grid_->Clear();
     }
   }
-  if (cached_has_bits & 0x00000100u) {
-    GOOGLE_DCHECK(_impl_.set_override_texture_ != nullptr);
-    _impl_.set_override_texture_->Clear();
+  if (cached_has_bits & 0x00000300u) {
+    if (cached_has_bits & 0x00000100u) {
+      GOOGLE_DCHECK(_impl_.set_override_texture_ != nullptr);
+      _impl_.set_override_texture_->Clear();
+    }
+    if (cached_has_bits & 0x00000200u) {
+      GOOGLE_DCHECK(_impl_.set_control_point_client_snapshot_ != nullptr);
+      _impl_.set_control_point_client_snapshot_->Clear();
+    }
   }
-  if (cached_has_bits & 0x00000600u) {
+  if (cached_has_bits & 0x00000c00u) {
     ::memset(&_impl_.type_, 0, static_cast<size_t>(
         reinterpret_cast<char*>(&_impl_.index_) -
         reinterpret_cast<char*>(&_impl_.type_)) + sizeof(_impl_.index_));
@@ -26596,6 +26973,14 @@ const char* CUserMsg_ParticleManager::_InternalParse(const char* ptr, ::_pbi::Pa
         } else
           goto handle_unusual;
         continue;
+      // optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;
+      case 45:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 106)) {
+          ptr = ctx->ParseMessage(_internal_mutable_set_control_point_client_snapshot(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -26632,14 +27017,14 @@ uint8_t* CUserMsg_ParticleManager::_InternalSerialize(
 
   cached_has_bits = _impl_._has_bits_[1];
   // optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];
-  if (cached_has_bits & 0x00000200u) {
+  if (cached_has_bits & 0x00000400u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteEnumToArray(
       1, this->_internal_type(), target);
   }
 
   // optional uint32 index = 2;
-  if (cached_has_bits & 0x00000400u) {
+  if (cached_has_bits & 0x00000800u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_index(), target);
   }
@@ -26931,6 +27316,13 @@ uint8_t* CUserMsg_ParticleManager::_InternalSerialize(
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       InternalWriteMessage(44, _Internal::set_override_texture(this),
         _Internal::set_override_texture(this).GetCachedSize(), target, stream);
+  }
+
+  // optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;
+  if (cached_has_bits & 0x00000200u) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(45, _Internal::set_control_point_client_snapshot(this),
+        _Internal::set_control_point_client_snapshot(this).GetCachedSize(), target, stream);
   }
 
   // Extension range [100, 202)
@@ -27247,7 +27639,7 @@ size_t CUserMsg_ParticleManager::ByteSizeLong() const {
     }
 
   }
-  if (cached_has_bits & 0x00000700u) {
+  if (cached_has_bits & 0x00000f00u) {
     // optional .CUserMsg_ParticleManager.SetOverrideTexture set_override_texture = 44;
     if (cached_has_bits & 0x00000100u) {
       total_size += 2 +
@@ -27255,14 +27647,21 @@ size_t CUserMsg_ParticleManager::ByteSizeLong() const {
           *_impl_.set_override_texture_);
     }
 
-    // optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];
+    // optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;
     if (cached_has_bits & 0x00000200u) {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.set_control_point_client_snapshot_);
+    }
+
+    // optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];
+    if (cached_has_bits & 0x00000400u) {
       total_size += 1 +
         ::_pbi::WireFormatLite::EnumSize(this->_internal_type());
     }
 
     // optional uint32 index = 2;
-    if (cached_has_bits & 0x00000400u) {
+    if (cached_has_bits & 0x00000800u) {
       total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_index());
     }
 
@@ -27457,15 +27856,19 @@ void CUserMsg_ParticleManager::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_ms
           from._internal_create_smoke_grid());
     }
   }
-  if (cached_has_bits & 0x00000700u) {
+  if (cached_has_bits & 0x00000f00u) {
     if (cached_has_bits & 0x00000100u) {
       _this->_internal_mutable_set_override_texture()->::CUserMsg_ParticleManager_SetOverrideTexture::MergeFrom(
           from._internal_set_override_texture());
     }
     if (cached_has_bits & 0x00000200u) {
-      _this->_impl_.type_ = from._impl_.type_;
+      _this->_internal_mutable_set_control_point_client_snapshot()->::CUserMsg_ParticleManager_SetControlPointClientSnapshot::MergeFrom(
+          from._internal_set_control_point_client_snapshot());
     }
     if (cached_has_bits & 0x00000400u) {
+      _this->_impl_.type_ = from._impl_.type_;
+    }
+    if (cached_has_bits & 0x00000800u) {
       _this->_impl_.index_ = from._impl_.index_;
     }
     _this->_impl_._has_bits_[1] |= cached_has_bits;
@@ -27506,7 +27909,7 @@ void CUserMsg_ParticleManager::InternalSwap(CUserMsg_ParticleManager* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_ParticleManager::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[79]);
+      file_level_metadata_usermessages_2eproto[80]);
 }
 
 // ===================================================================
@@ -27697,7 +28100,7 @@ void CUserMsg_HudError::InternalSwap(CUserMsg_HudError* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_HudError::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[80]);
+      file_level_metadata_usermessages_2eproto[81]);
 }
 
 // ===================================================================
@@ -27974,7 +28377,7 @@ void CUserMsg_CustomGameEvent::InternalSwap(CUserMsg_CustomGameEvent* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMsg_CustomGameEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[81]);
+      file_level_metadata_usermessages_2eproto[82]);
 }
 
 // ===================================================================
@@ -28267,7 +28670,7 @@ void CUserMessageHapticsManagerPulse::InternalSwap(CUserMessageHapticsManagerPul
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageHapticsManagerPulse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[82]);
+      file_level_metadata_usermessages_2eproto[83]);
 }
 
 // ===================================================================
@@ -28532,7 +28935,7 @@ void CUserMessageHapticsManagerEffect::InternalSwap(CUserMessageHapticsManagerEf
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageHapticsManagerEffect::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[83]);
+      file_level_metadata_usermessages_2eproto[84]);
 }
 
 // ===================================================================
@@ -28782,7 +29185,7 @@ void CUserMessageAnimStateGraphState::InternalSwap(CUserMessageAnimStateGraphSta
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageAnimStateGraphState::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[84]);
+      file_level_metadata_usermessages_2eproto[85]);
 }
 
 // ===================================================================
@@ -29078,7 +29481,7 @@ void CUserMessageUpdateCssClasses::InternalSwap(CUserMessageUpdateCssClasses* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageUpdateCssClasses::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[85]);
+      file_level_metadata_usermessages_2eproto[86]);
 }
 
 // ===================================================================
@@ -29269,7 +29672,7 @@ void CUserMessageServerFrameTime::InternalSwap(CUserMessageServerFrameTime* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageServerFrameTime::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[86]);
+      file_level_metadata_usermessages_2eproto[87]);
 }
 
 // ===================================================================
@@ -29460,7 +29863,7 @@ void CUserMessageLagCompensationError::InternalSwap(CUserMessageLagCompensationE
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageLagCompensationError::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[87]);
+      file_level_metadata_usermessages_2eproto[88]);
 }
 
 // ===================================================================
@@ -29717,7 +30120,7 @@ void CUserMessageRequestDllStatus::InternalSwap(CUserMessageRequestDllStatus* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageRequestDllStatus::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[88]);
+      file_level_metadata_usermessages_2eproto[89]);
 }
 
 // ===================================================================
@@ -30038,7 +30441,7 @@ void CUserMessageRequestUtilAction::InternalSwap(CUserMessageRequestUtilAction* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageRequestUtilAction::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[89]);
+      file_level_metadata_usermessages_2eproto[90]);
 }
 
 // ===================================================================
@@ -30362,7 +30765,7 @@ void CUserMessage_UtilMsg_Response_ItemDetail::InternalSwap(CUserMessage_UtilMsg
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_UtilMsg_Response_ItemDetail::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[90]);
+      file_level_metadata_usermessages_2eproto[91]);
 }
 
 // ===================================================================
@@ -30904,7 +31307,7 @@ void CUserMessage_UtilMsg_Response::InternalSwap(CUserMessage_UtilMsg_Response* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_UtilMsg_Response::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[91]);
+      file_level_metadata_usermessages_2eproto[92]);
 }
 
 // ===================================================================
@@ -31228,7 +31631,7 @@ void CUserMessage_DllStatus_CVDiagnostic::InternalSwap(CUserMessage_DllStatus_CV
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_DllStatus_CVDiagnostic::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[92]);
+      file_level_metadata_usermessages_2eproto[93]);
 }
 
 // ===================================================================
@@ -31552,7 +31955,7 @@ void CUserMessage_DllStatus_CModule::InternalSwap(CUserMessage_DllStatus_CModule
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_DllStatus_CModule::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[93]);
+      file_level_metadata_usermessages_2eproto[94]);
 }
 
 // ===================================================================
@@ -32031,7 +32434,7 @@ void CUserMessage_DllStatus::InternalSwap(CUserMessage_DllStatus* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_DllStatus::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[94]);
+      file_level_metadata_usermessages_2eproto[95]);
 }
 
 // ===================================================================
@@ -32296,7 +32699,7 @@ void CUserMessageRequestInventory::InternalSwap(CUserMessageRequestInventory* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageRequestInventory::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[95]);
+      file_level_metadata_usermessages_2eproto[96]);
 }
 
 // ===================================================================
@@ -32829,7 +33232,7 @@ void CUserMessage_Inventory_Response_InventoryDetail::InternalSwap(CUserMessage_
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_Inventory_Response_InventoryDetail::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[96]);
+      file_level_metadata_usermessages_2eproto[97]);
 }
 
 // ===================================================================
@@ -33402,7 +33805,7 @@ void CUserMessage_Inventory_Response::InternalSwap(CUserMessage_Inventory_Respon
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_Inventory_Response::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[97]);
+      file_level_metadata_usermessages_2eproto[98]);
 }
 
 // ===================================================================
@@ -34041,7 +34444,7 @@ void CUserMessageRequestDiagnostic_Diagnostic::InternalSwap(CUserMessageRequestD
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageRequestDiagnostic_Diagnostic::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[98]);
+      file_level_metadata_usermessages_2eproto[99]);
 }
 
 // ===================================================================
@@ -34226,7 +34629,7 @@ void CUserMessageRequestDiagnostic::InternalSwap(CUserMessageRequestDiagnostic* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageRequestDiagnostic::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[99]);
+      file_level_metadata_usermessages_2eproto[100]);
 }
 
 // ===================================================================
@@ -34945,7 +35348,7 @@ void CUserMessage_Diagnostic_Response_Diagnostic::InternalSwap(CUserMessage_Diag
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_Diagnostic_Response_Diagnostic::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[100]);
+      file_level_metadata_usermessages_2eproto[101]);
 }
 
 // ===================================================================
@@ -35300,7 +35703,7 @@ void CUserMessage_Diagnostic_Response::InternalSwap(CUserMessage_Diagnostic_Resp
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_Diagnostic_Response::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[101]);
+      file_level_metadata_usermessages_2eproto[102]);
 }
 
 // ===================================================================
@@ -35633,7 +36036,7 @@ void CUserMessage_ExtraUserData::InternalSwap(CUserMessage_ExtraUserData* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_ExtraUserData::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[102]);
+      file_level_metadata_usermessages_2eproto[103]);
 }
 
 // ===================================================================
@@ -35890,7 +36293,7 @@ void CUserMessage_NotifyResponseFound_Criteria::InternalSwap(CUserMessage_Notify
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_NotifyResponseFound_Criteria::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[103]);
+      file_level_metadata_usermessages_2eproto[104]);
 }
 
 // ===================================================================
@@ -36578,7 +36981,7 @@ void CUserMessage_NotifyResponseFound::InternalSwap(CUserMessage_NotifyResponseF
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_NotifyResponseFound::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[104]);
+      file_level_metadata_usermessages_2eproto[105]);
 }
 
 // ===================================================================
@@ -36991,7 +37394,7 @@ void CUserMessage_PlayResponseConditional::InternalSwap(CUserMessage_PlayRespons
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_PlayResponseConditional::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[105]);
+      file_level_metadata_usermessages_2eproto[106]);
 }
 
 // ===================================================================
@@ -37211,7 +37614,7 @@ void CUserMessage_UsageReport::InternalSwap(CUserMessage_UsageReport* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_UsageReport::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[106]);
+      file_level_metadata_usermessages_2eproto[107]);
 }
 
 // ===================================================================
@@ -37647,7 +38050,7 @@ void CUserMessage_RemoteServerCommand::InternalSwap(CUserMessage_RemoteServerCom
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessage_RemoteServerCommand::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[107]);
+      file_level_metadata_usermessages_2eproto[108]);
 }
 
 // ===================================================================
@@ -37969,7 +38372,235 @@ void CUserMessageRemoteServerResponse::InternalSwap(CUserMessageRemoteServerResp
 ::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageRemoteServerResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
-      file_level_metadata_usermessages_2eproto[108]);
+      file_level_metadata_usermessages_2eproto[109]);
+}
+
+// ===================================================================
+
+class CUserMessageEntitySpawnGroupChanged::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CUserMessageEntitySpawnGroupChanged>()._impl_._has_bits_);
+  static void set_has_spawn_group_handle(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+};
+
+CUserMessageEntitySpawnGroupChanged::CUserMessageEntitySpawnGroupChanged(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CUserMessageEntitySpawnGroupChanged)
+}
+CUserMessageEntitySpawnGroupChanged::CUserMessageEntitySpawnGroupChanged(const CUserMessageEntitySpawnGroupChanged& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CUserMessageEntitySpawnGroupChanged* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.entity_handles_){from._impl_.entity_handles_}
+    , decltype(_impl_.spawn_group_handle_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_impl_.spawn_group_handle_ = from._impl_.spawn_group_handle_;
+  // @@protoc_insertion_point(copy_constructor:CUserMessageEntitySpawnGroupChanged)
+}
+
+inline void CUserMessageEntitySpawnGroupChanged::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.entity_handles_){arena}
+    , decltype(_impl_.spawn_group_handle_){0u}
+  };
+}
+
+CUserMessageEntitySpawnGroupChanged::~CUserMessageEntitySpawnGroupChanged() {
+  // @@protoc_insertion_point(destructor:CUserMessageEntitySpawnGroupChanged)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CUserMessageEntitySpawnGroupChanged::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.entity_handles_.~RepeatedField();
+}
+
+void CUserMessageEntitySpawnGroupChanged::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CUserMessageEntitySpawnGroupChanged::Clear() {
+// @@protoc_insertion_point(message_clear_start:CUserMessageEntitySpawnGroupChanged)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.entity_handles_.Clear();
+  _impl_.spawn_group_handle_ = 0u;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CUserMessageEntitySpawnGroupChanged::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional uint32 spawn_group_handle = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _Internal::set_has_spawn_group_handle(&has_bits);
+          _impl_.spawn_group_handle_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated uint32 entity_handles = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            _internal_add_entity_handles(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr));
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<16>(ptr));
+        } else if (static_cast<uint8_t>(tag) == 18) {
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedUInt32Parser(_internal_mutable_entity_handles(), ptr, ctx);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CUserMessageEntitySpawnGroupChanged::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CUserMessageEntitySpawnGroupChanged)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional uint32 spawn_group_handle = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(1, this->_internal_spawn_group_handle(), target);
+  }
+
+  // repeated uint32 entity_handles = 2;
+  for (int i = 0, n = this->_internal_entity_handles_size(); i < n; i++) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_entity_handles(i), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CUserMessageEntitySpawnGroupChanged)
+  return target;
+}
+
+size_t CUserMessageEntitySpawnGroupChanged::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CUserMessageEntitySpawnGroupChanged)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated uint32 entity_handles = 2;
+  {
+    size_t data_size = ::_pbi::WireFormatLite::
+      UInt32Size(this->_impl_.entity_handles_);
+    total_size += 1 *
+                  ::_pbi::FromIntSize(this->_internal_entity_handles_size());
+    total_size += data_size;
+  }
+
+  // optional uint32 spawn_group_handle = 1;
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_spawn_group_handle());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CUserMessageEntitySpawnGroupChanged::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CUserMessageEntitySpawnGroupChanged::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CUserMessageEntitySpawnGroupChanged::GetClassData() const { return &_class_data_; }
+
+
+void CUserMessageEntitySpawnGroupChanged::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CUserMessageEntitySpawnGroupChanged*>(&to_msg);
+  auto& from = static_cast<const CUserMessageEntitySpawnGroupChanged&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CUserMessageEntitySpawnGroupChanged)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.entity_handles_.MergeFrom(from._impl_.entity_handles_);
+  if (from._internal_has_spawn_group_handle()) {
+    _this->_internal_set_spawn_group_handle(from._internal_spawn_group_handle());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CUserMessageEntitySpawnGroupChanged::CopyFrom(const CUserMessageEntitySpawnGroupChanged& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CUserMessageEntitySpawnGroupChanged)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CUserMessageEntitySpawnGroupChanged::IsInitialized() const {
+  return true;
+}
+
+void CUserMessageEntitySpawnGroupChanged::InternalSwap(CUserMessageEntitySpawnGroupChanged* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.entity_handles_.InternalSwap(&other->_impl_.entity_handles_);
+  swap(_impl_.spawn_group_handle_, other->_impl_.spawn_group_handle_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CUserMessageEntitySpawnGroupChanged::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_usermessages_2eproto_getter, &descriptor_table_usermessages_2eproto_once,
+      file_level_metadata_usermessages_2eproto[110]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -38202,6 +38833,10 @@ template<> PROTOBUF_NOINLINE ::CUserMsg_ParticleManager_SetOverrideTexture*
 Arena::CreateMaybeMessage< ::CUserMsg_ParticleManager_SetOverrideTexture >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CUserMsg_ParticleManager_SetOverrideTexture >(arena);
 }
+template<> PROTOBUF_NOINLINE ::CUserMsg_ParticleManager_SetControlPointClientSnapshot*
+Arena::CreateMaybeMessage< ::CUserMsg_ParticleManager_SetControlPointClientSnapshot >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CUserMsg_ParticleManager_SetControlPointClientSnapshot >(arena);
+}
 template<> PROTOBUF_NOINLINE ::CUserMsg_ParticleManager_SetSceneObjectGenericFlag*
 Arena::CreateMaybeMessage< ::CUserMsg_ParticleManager_SetSceneObjectGenericFlag >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CUserMsg_ParticleManager_SetSceneObjectGenericFlag >(arena);
@@ -38409,6 +39044,10 @@ Arena::CreateMaybeMessage< ::CUserMessage_RemoteServerCommand >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::CUserMessageRemoteServerResponse*
 Arena::CreateMaybeMessage< ::CUserMessageRemoteServerResponse >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CUserMessageRemoteServerResponse >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CUserMessageEntitySpawnGroupChanged*
+Arena::CreateMaybeMessage< ::CUserMessageEntitySpawnGroupChanged >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CUserMessageEntitySpawnGroupChanged >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

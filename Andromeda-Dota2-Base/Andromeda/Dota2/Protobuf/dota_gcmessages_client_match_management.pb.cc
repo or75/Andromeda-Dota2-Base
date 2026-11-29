@@ -41,6 +41,7 @@ PROTOBUF_CONSTEXPR CMsgStartFindingMatch::CMsgStartFindingMatch(
   , /*decltype(_impl_.custom_game_difficulty_mask_)*/0u
   , /*decltype(_impl_.bot_difficulty_mask_)*/0u
   , /*decltype(_impl_.bot_script_index_mask_)*/0u
+  , /*decltype(_impl_.custom_game_difficulty_level_)*/0u
   , /*decltype(_impl_.matchlanguages_)*/4294967295u
   , /*decltype(_impl_.matchgroups_)*/4294967295u
   , /*decltype(_impl_.game_modes_)*/4294967295u} {}
@@ -1067,12 +1068,13 @@ const uint32_t TableStruct_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2epro
   PROTOBUF_FIELD_OFFSET(::CMsgStartFindingMatch, _impl_.custom_game_difficulty_mask_),
   PROTOBUF_FIELD_OFFSET(::CMsgStartFindingMatch, _impl_.bot_difficulty_mask_),
   PROTOBUF_FIELD_OFFSET(::CMsgStartFindingMatch, _impl_.bot_script_index_mask_),
+  PROTOBUF_FIELD_OFFSET(::CMsgStartFindingMatch, _impl_.custom_game_difficulty_level_),
   0,
-  18,
-  3,
   19,
+  3,
+  20,
   4,
-  17,
+  18,
   5,
   6,
   1,
@@ -1087,6 +1089,7 @@ const uint32_t TableStruct_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2epro
   14,
   15,
   16,
+  17,
   PROTOBUF_FIELD_OFFSET(::CMsgStartFindingMatchResult, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CMsgStartFindingMatchResult, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1866,68 +1869,68 @@ const uint32_t TableStruct_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2epro
   1,
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, 26, -1, sizeof(::CMsgStartFindingMatch)},
-  { 46, 58, -1, sizeof(::CMsgStartFindingMatchResult)},
-  { 64, 71, -1, sizeof(::CMsgStopFindingMatch)},
-  { 72, 83, -1, sizeof(::CMsgPartyBuilderOptions)},
-  { 88, 97, -1, sizeof(::CMsgReadyUp)},
-  { 100, 112, -1, sizeof(::CMsgReadyUpStatus)},
-  { 118, -1, -1, sizeof(::CMsgAbandonCurrentGame)},
-  { 124, 132, -1, sizeof(::CMsgLobbyScenarioSave)},
-  { 134, 141, -1, sizeof(::CMsgPracticeLobbySetDetails_AbilityDraftSpecificDetails)},
-  { 142, 191, -1, sizeof(::CMsgPracticeLobbySetDetails)},
-  { 234, 244, -1, sizeof(::CMsgPracticeLobbyCreate)},
-  { 248, 257, -1, sizeof(::CMsgPracticeLobbySetTeamSlot)},
-  { 260, 267, -1, sizeof(::CMsgPracticeLobbySetCoach)},
-  { 268, 278, -1, sizeof(::CMsgPracticeLobbyJoinBroadcastChannel)},
-  { 282, 289, -1, sizeof(::CMsgPracticeLobbyCloseBroadcastChannel)},
-  { 290, -1, -1, sizeof(::CMsgPracticeLobbyToggleBroadcastChannelCameramanStatus)},
-  { 296, 303, -1, sizeof(::CMsgPracticeLobbyKick)},
-  { 304, 311, -1, sizeof(::CMsgPracticeLobbyKickFromTeam)},
-  { 312, -1, -1, sizeof(::CMsgPracticeLobbyLeave)},
-  { 318, 326, -1, sizeof(::CMsgPracticeLobbyLaunch)},
-  { 328, 335, -1, sizeof(::CMsgApplyTeamToPracticeLobby)},
-  { 336, 345, -1, sizeof(::CMsgPracticeLobbyList)},
-  { 348, 356, -1, sizeof(::CMsgPracticeLobbyListResponseEntry_CLobbyMember)},
-  { 358, 380, -1, sizeof(::CMsgPracticeLobbyListResponseEntry)},
-  { 396, -1, -1, sizeof(::CMsgPracticeLobbyListResponse)},
-  { 403, 411, -1, sizeof(::CMsgLobbyList)},
-  { 413, -1, -1, sizeof(::CMsgLobbyListResponse)},
-  { 420, 431, -1, sizeof(::CMsgPracticeLobbyJoin)},
-  { 436, 443, -1, sizeof(::CMsgPracticeLobbyJoinResponse)},
-  { 444, -1, -1, sizeof(::CMsgFriendPracticeLobbyListRequest)},
-  { 451, -1, -1, sizeof(::CMsgFriendPracticeLobbyListResponse)},
-  { 458, 465, -1, sizeof(::CMsgJoinableCustomGameModesRequest)},
-  { 466, 475, -1, sizeof(::CMsgJoinableCustomGameModesResponseEntry)},
-  { 478, -1, -1, sizeof(::CMsgJoinableCustomGameModesResponse)},
-  { 485, 493, -1, sizeof(::CMsgJoinableCustomLobbiesRequest)},
-  { 495, 517, -1, sizeof(::CMsgJoinableCustomLobbiesResponseEntry)},
-  { 533, -1, -1, sizeof(::CMsgJoinableCustomLobbiesResponse)},
-  { 540, 549, -1, sizeof(::CMsgQuickJoinCustomLobby_LegacyRegionPing)},
-  { 552, 565, -1, sizeof(::CMsgQuickJoinCustomLobby)},
-  { 572, 579, -1, sizeof(::CMsgQuickJoinCustomLobbyResponse)},
-  { 580, 592, -1, sizeof(::CMsgBotGameCreate)},
-  { 598, 605, -1, sizeof(::CMsgDOTAPartyMemberSetCoach)},
-  { 606, 613, -1, sizeof(::CMsgDOTASetGroupLeader)},
-  { 614, -1, -1, sizeof(::CMsgDOTACancelGroupInvites)},
-  { 622, 629, -1, sizeof(::CMsgDOTASetGroupOpenStatus)},
-  { 630, 637, -1, sizeof(::CMsgDOTAGroupMergeInvite)},
-  { 638, 646, -1, sizeof(::CMsgDOTAGroupMergeResponse)},
-  { 648, 655, -1, sizeof(::CMsgDOTAGroupMergeReply)},
-  { 656, 665, -1, sizeof(::CMsgSpectatorLobbyGameDetails_Team)},
-  { 668, 684, -1, sizeof(::CMsgSpectatorLobbyGameDetails)},
-  { 694, 704, -1, sizeof(::CMsgSetSpectatorLobbyDetails)},
-  { 708, 716, -1, sizeof(::CMsgCreateSpectatorLobby)},
-  { 718, -1, -1, sizeof(::CMsgSpectatorLobbyList)},
-  { 724, 736, -1, sizeof(::CMsgSpectatorLobbyListResponse_SpectatorLobby)},
-  { 742, -1, -1, sizeof(::CMsgSpectatorLobbyListResponse)},
-  { 749, 756, -1, sizeof(::CMsgClientToGCRequestSteamDatagramTicket)},
-  { 757, 765, -1, sizeof(::CMsgClientToGCRequestSteamDatagramTicketResponse)},
-  { 767, 782, -1, sizeof(::CMsgGCToClientSteamDatagramTicket)},
-  { 791, -1, -1, sizeof(::CMsgGCToClientRequestLaneSelection)},
-  { 797, 805, -1, sizeof(::CMsgGCToClientRequestLaneSelectionResponse)},
-  { 807, -1, -1, sizeof(::CMsgGCToClientRequestMMInfo)},
-  { 813, 821, -1, sizeof(::CMsgClientToGCMMInfo)},
+  { 0, 27, -1, sizeof(::CMsgStartFindingMatch)},
+  { 48, 60, -1, sizeof(::CMsgStartFindingMatchResult)},
+  { 66, 73, -1, sizeof(::CMsgStopFindingMatch)},
+  { 74, 85, -1, sizeof(::CMsgPartyBuilderOptions)},
+  { 90, 99, -1, sizeof(::CMsgReadyUp)},
+  { 102, 114, -1, sizeof(::CMsgReadyUpStatus)},
+  { 120, -1, -1, sizeof(::CMsgAbandonCurrentGame)},
+  { 126, 134, -1, sizeof(::CMsgLobbyScenarioSave)},
+  { 136, 143, -1, sizeof(::CMsgPracticeLobbySetDetails_AbilityDraftSpecificDetails)},
+  { 144, 193, -1, sizeof(::CMsgPracticeLobbySetDetails)},
+  { 236, 246, -1, sizeof(::CMsgPracticeLobbyCreate)},
+  { 250, 259, -1, sizeof(::CMsgPracticeLobbySetTeamSlot)},
+  { 262, 269, -1, sizeof(::CMsgPracticeLobbySetCoach)},
+  { 270, 280, -1, sizeof(::CMsgPracticeLobbyJoinBroadcastChannel)},
+  { 284, 291, -1, sizeof(::CMsgPracticeLobbyCloseBroadcastChannel)},
+  { 292, -1, -1, sizeof(::CMsgPracticeLobbyToggleBroadcastChannelCameramanStatus)},
+  { 298, 305, -1, sizeof(::CMsgPracticeLobbyKick)},
+  { 306, 313, -1, sizeof(::CMsgPracticeLobbyKickFromTeam)},
+  { 314, -1, -1, sizeof(::CMsgPracticeLobbyLeave)},
+  { 320, 328, -1, sizeof(::CMsgPracticeLobbyLaunch)},
+  { 330, 337, -1, sizeof(::CMsgApplyTeamToPracticeLobby)},
+  { 338, 347, -1, sizeof(::CMsgPracticeLobbyList)},
+  { 350, 358, -1, sizeof(::CMsgPracticeLobbyListResponseEntry_CLobbyMember)},
+  { 360, 382, -1, sizeof(::CMsgPracticeLobbyListResponseEntry)},
+  { 398, -1, -1, sizeof(::CMsgPracticeLobbyListResponse)},
+  { 405, 413, -1, sizeof(::CMsgLobbyList)},
+  { 415, -1, -1, sizeof(::CMsgLobbyListResponse)},
+  { 422, 433, -1, sizeof(::CMsgPracticeLobbyJoin)},
+  { 438, 445, -1, sizeof(::CMsgPracticeLobbyJoinResponse)},
+  { 446, -1, -1, sizeof(::CMsgFriendPracticeLobbyListRequest)},
+  { 453, -1, -1, sizeof(::CMsgFriendPracticeLobbyListResponse)},
+  { 460, 467, -1, sizeof(::CMsgJoinableCustomGameModesRequest)},
+  { 468, 477, -1, sizeof(::CMsgJoinableCustomGameModesResponseEntry)},
+  { 480, -1, -1, sizeof(::CMsgJoinableCustomGameModesResponse)},
+  { 487, 495, -1, sizeof(::CMsgJoinableCustomLobbiesRequest)},
+  { 497, 519, -1, sizeof(::CMsgJoinableCustomLobbiesResponseEntry)},
+  { 535, -1, -1, sizeof(::CMsgJoinableCustomLobbiesResponse)},
+  { 542, 551, -1, sizeof(::CMsgQuickJoinCustomLobby_LegacyRegionPing)},
+  { 554, 567, -1, sizeof(::CMsgQuickJoinCustomLobby)},
+  { 574, 581, -1, sizeof(::CMsgQuickJoinCustomLobbyResponse)},
+  { 582, 594, -1, sizeof(::CMsgBotGameCreate)},
+  { 600, 607, -1, sizeof(::CMsgDOTAPartyMemberSetCoach)},
+  { 608, 615, -1, sizeof(::CMsgDOTASetGroupLeader)},
+  { 616, -1, -1, sizeof(::CMsgDOTACancelGroupInvites)},
+  { 624, 631, -1, sizeof(::CMsgDOTASetGroupOpenStatus)},
+  { 632, 639, -1, sizeof(::CMsgDOTAGroupMergeInvite)},
+  { 640, 648, -1, sizeof(::CMsgDOTAGroupMergeResponse)},
+  { 650, 657, -1, sizeof(::CMsgDOTAGroupMergeReply)},
+  { 658, 667, -1, sizeof(::CMsgSpectatorLobbyGameDetails_Team)},
+  { 670, 686, -1, sizeof(::CMsgSpectatorLobbyGameDetails)},
+  { 696, 706, -1, sizeof(::CMsgSetSpectatorLobbyDetails)},
+  { 710, 718, -1, sizeof(::CMsgCreateSpectatorLobby)},
+  { 720, -1, -1, sizeof(::CMsgSpectatorLobbyList)},
+  { 726, 738, -1, sizeof(::CMsgSpectatorLobbyListResponse_SpectatorLobby)},
+  { 744, -1, -1, sizeof(::CMsgSpectatorLobbyListResponse)},
+  { 751, 758, -1, sizeof(::CMsgClientToGCRequestSteamDatagramTicket)},
+  { 759, 767, -1, sizeof(::CMsgClientToGCRequestSteamDatagramTicketResponse)},
+  { 769, 784, -1, sizeof(::CMsgGCToClientSteamDatagramTicket)},
+  { 793, -1, -1, sizeof(::CMsgGCToClientRequestLaneSelection)},
+  { 799, 807, -1, sizeof(::CMsgGCToClientRequestLaneSelectionResponse)},
+  { 809, -1, -1, sizeof(::CMsgGCToClientRequestMMInfo)},
+  { 815, 823, -1, sizeof(::CMsgClientToGCMMInfo)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -2000,7 +2003,7 @@ const char descriptor_table_protodef_dota_5fgcmessages_5fclient_5fmatch_5fmanage
   "t.proto\032\023steammessages.proto\032\027dota_share"
   "d_enums.proto\032\027dota_client_enums.proto\032\025"
   "base_gcmessages.proto\032\"dota_gcmessages_c"
-  "ommon_lobby.proto\"\240\005\n\025CMsgStartFindingMa"
+  "ommon_lobby.proto\"\306\005\n\025CMsgStartFindingMa"
   "tch\022\013\n\003key\030\001 \001(\t\022\037\n\013matchgroups\030\002 \001(\r:\n4"
   "294967295\022\026\n\016client_version\030\003 \001(\r\022\036\n\ngam"
   "e_modes\030\004 \001(\r:\n4294967295\0221\n\nmatch_type\030"
@@ -2017,278 +2020,279 @@ const char descriptor_table_protodef_dota_5fgcmessages_5fclient_5fmatch_5fmanage
   "disable_experimental_gameplay\030\024 \001(\010\022#\n\033c"
   "ustom_game_difficulty_mask\030\025 \001(\r\022\033\n\023bot_"
   "difficulty_mask\030\026 \001(\r\022\035\n\025bot_script_inde"
-  "x_mask\030\027 \001(\r\"\367\001\n\033CMsgStartFindingMatchRe"
-  "sult\022!\n\026legacy_generic_eresult\030\001 \001(\r:\0012\022"
-  "M\n\006result\030\002 \001(\0162\031.EStartFindingMatchResu"
-  "lt:\"k_EStartFindingMatchResult_Invalid\022\023"
-  "\n\013error_token\030\003 \001(\t\022\025\n\rdebug_message\030\004 \001"
-  "(\t\022!\n\031responsible_party_members\030\005 \003(\006\022\027\n"
-  "\017result_metadata\030\006 \001(\r\"/\n\024CMsgStopFindin"
-  "gMatch\022\027\n\017accept_cooldown\030\001 \001(\010\"\316\001\n\027CMsg"
-  "PartyBuilderOptions\022\030\n\020additional_slots\030"
-  "\001 \001(\r\0221\n\nmatch_type\030\002 \001(\0162\n.MatchType:\021M"
-  "ATCH_TYPE_CASUAL\022\023\n\013matchgroups\030\003 \001(\r\022\026\n"
-  "\016client_version\030\004 \001(\r\0229\n\010language\030\005 \001(\0162"
-  "\017.MatchLanguages:\026MATCH_LANGUAGE_INVALID"
-  "\"\233\001\n\013CMsgReadyUp\022C\n\005state\030\001 \001(\0162\024.DOTALo"
-  "bbyReadyState:\036DOTALobbyReadyState_UNDEC"
-  "LARED\022\024\n\014ready_up_key\030\002 \001(\006\0221\n\016hardware_"
-  "specs\030\003 \001(\0132\031.CDOTAClientHardwareSpecs\"\326"
-  "\001\n\021CMsgReadyUpStatus\022\020\n\010lobby_id\030\001 \001(\006\022\024"
-  "\n\014accepted_ids\030\002 \003(\r\022\024\n\014declined_ids\030\003 \003"
-  "(\r\022\030\n\020accepted_indices\030\004 \003(\r\022\030\n\020declined"
-  "_indices\030\005 \003(\r\022O\n\021local_ready_state\030\006 \001("
-  "\0162\024.DOTALobbyReadyState:\036DOTALobbyReadyS"
-  "tate_UNDECLARED\"\030\n\026CMsgAbandonCurrentGam"
-  "e\"6\n\025CMsgLobbyScenarioSave\022\017\n\007version\030\001 "
-  "\001(\005\022\014\n\004data\030\002 \001(\014\"\275\014\n\033CMsgPracticeLobbyS"
-  "etDetails\022\020\n\010lobby_id\030\001 \001(\004\022\021\n\tgame_name"
-  "\030\002 \001(\t\022(\n\014team_details\030\003 \003(\0132\022.CLobbyTea"
-  "mDetails\022\025\n\rserver_region\030\004 \001(\r\022\021\n\tgame_"
-  "mode\030\005 \001(\r\022.\n\007cm_pick\030\006 \001(\0162\r.DOTA_CM_PI"
-  "CK:\016DOTA_CM_RANDOM\022J\n\026bot_difficulty_rad"
-  "iant\030\t \001(\0162\022.DOTABotDifficulty:\026BOT_DIFF"
-  "ICULTY_PASSIVE\022\024\n\014allow_cheats\030\n \001(\010\022\026\n\016"
-  "fill_with_bots\030\013 \001(\010\022\030\n\020allow_spectating"
-  "\030\r \001(\010\022\020\n\010pass_key\030\017 \001(\t\022\020\n\010leagueid\030\020 \001"
-  "(\r\022\035\n\025penalty_level_radiant\030\021 \001(\r\022\032\n\022pen"
-  "alty_level_dire\030\022 \001(\r\022\023\n\013series_type\030\024 \001"
-  "(\r\022\033\n\023radiant_series_wins\030\025 \001(\r\022\030\n\020dire_"
-  "series_wins\030\026 \001(\r\022\026\n\007allchat\030\027 \001(\010:\005fals"
-  "e\0229\n\rdota_tv_delay\030\030 \001(\0162\021.LobbyDotaTVDe"
-  "lay:\017LobbyDotaTV_120\022\013\n\003lan\030\031 \001(\010\022\030\n\020cus"
-  "tom_game_mode\030\032 \001(\t\022\027\n\017custom_map_name\030\033"
-  " \001(\t\022\031\n\021custom_difficulty\030\034 \001(\r\022\026\n\016custo"
-  "m_game_id\030\035 \001(\004\022\032\n\022custom_min_players\030\036 "
-  "\001(\r\022\032\n\022custom_max_players\030\037 \001(\r\022D\n\nvisib"
-  "ility\030! \001(\0162\024.DOTALobbyVisibility:\032DOTAL"
-  "obbyVisibility_Public\022\027\n\017custom_game_crc"
-  "\030\" \001(\006\022\035\n\025custom_game_timestamp\030% \001(\007\022\037\n"
-  "\027previous_match_override\030& \001(\004\022N\n\rpause_"
-  "setting\030* \001(\0162\026.LobbyDotaPauseSetting:\037L"
-  "obbyDotaPauseSetting_Unlimited\022G\n\023bot_di"
-  "fficulty_dire\030+ \001(\0162\022.DOTABotDifficulty:"
-  "\026BOT_DIFFICULTY_PASSIVE\022\023\n\013bot_radiant\030,"
-  " \001(\004\022\020\n\010bot_dire\030- \001(\004\022b\n\030selection_prio"
-  "rity_rules\030. \001(\0162\033.DOTASelectionPriority"
-  "Rules:#k_DOTASelectionPriorityRules_Manu"
-  "al\022\035\n\025custom_game_penalties\030/ \001(\010\022\036\n\026lan"
-  "_host_ping_location\0300 \001(\t\022\026\n\016league_node"
-  "_id\0301 \001(\r\022\032\n\022requested_hero_ids\0302 \003(\005\022-\n"
-  "\rscenario_save\0303 \001(\0132\026.CMsgLobbyScenario"
-  "Save\022`\n\036ability_draft_specific_details\0304"
-  " \001(\01328.CMsgPracticeLobbySetDetails.Abili"
-  "tyDraftSpecificDetails\022\027\n\017do_player_draf"
-  "t\0305 \001(\010\022\034\n\024requested_hero_teams\0306 \003(\005\032:\n"
-  "\033AbilityDraftSpecificDetails\022\033\n\023shuffle_"
-  "draft_order\030\001 \001(\010\"\214\001\n\027CMsgPracticeLobbyC"
-  "reate\022\022\n\nsearch_key\030\001 \001(\t\022\020\n\010pass_key\030\005 "
-  "\001(\t\022\026\n\016client_version\030\006 \001(\r\0223\n\rlobby_det"
-  "ails\030\007 \001(\0132\034.CMsgPracticeLobbySetDetails"
-  "\"\245\001\n\034CMsgPracticeLobbySetTeamSlot\0223\n\004tea"
-  "m\030\001 \001(\0162\r.DOTA_GC_TEAM:\026DOTA_GC_TEAM_GOO"
-  "D_GUYS\022\014\n\004slot\030\002 \001(\r\022B\n\016bot_difficulty\030\003"
-  " \001(\0162\022.DOTABotDifficulty:\026BOT_DIFFICULTY"
-  "_PASSIVE\"P\n\031CMsgPracticeLobbySetCoach\0223\n"
-  "\004team\030\001 \001(\0162\r.DOTA_GC_TEAM:\026DOTA_GC_TEAM"
-  "_GOOD_GUYS\"\230\001\n%CMsgPracticeLobbyJoinBroa"
-  "dcastChannel\022\017\n\007channel\030\001 \001(\r\022\035\n\025preferr"
-  "ed_description\030\002 \001(\t\022\036\n\026preferred_countr"
-  "y_code\030\003 \001(\t\022\037\n\027preferred_language_code\030"
-  "\004 \001(\t\"9\n&CMsgPracticeLobbyCloseBroadcast"
-  "Channel\022\017\n\007channel\030\001 \001(\r\"8\n6CMsgPractice"
-  "LobbyToggleBroadcastChannelCameramanStat"
-  "us\"+\n\025CMsgPracticeLobbyKick\022\022\n\naccount_i"
-  "d\030\003 \001(\r\"3\n\035CMsgPracticeLobbyKickFromTeam"
-  "\022\022\n\naccount_id\030\001 \001(\r\"\030\n\026CMsgPracticeLobb"
-  "yLeave\"@\n\027CMsgPracticeLobbyLaunch\022\026\n\016cli"
-  "ent_version\030\005 \001(\r\022\r\n\005nonce\030\006 \001(\006\"/\n\034CMsg"
-  "ApplyTeamToPracticeLobby\022\017\n\007team_id\030\001 \001("
-  "\r\"p\n\025CMsgPracticeLobbyList\022\020\n\010pass_key\030\002"
-  " \001(\t\022\016\n\006region\030\003 \001(\r\0225\n\tgame_mode\030\004 \001(\0162"
-  "\016.DOTA_GameMode:\022DOTA_GAMEMODE_NONE\"\242\004\n\""
-  "CMsgPracticeLobbyListResponseEntry\022\020\n\002id"
-  "\030\001 \001(\004B\004\200\246\035\001\022A\n\007members\030\005 \003(\01320.CMsgPrac"
-  "ticeLobbyListResponseEntry.CLobbyMember\022"
-  "\031\n\021requires_pass_key\030\006 \001(\010\022\031\n\021leader_acc"
-  "ount_id\030\007 \001(\r\022\014\n\004name\030\n \001(\t\022\030\n\020custom_ga"
-  "me_mode\030\013 \001(\t\0225\n\tgame_mode\030\014 \001(\0162\016.DOTA_"
-  "GameMode:\022DOTA_GAMEMODE_NONE\022\026\n\016friend_p"
-  "resent\030\r \001(\010\022\017\n\007players\030\016 \001(\r\022\027\n\017custom_"
-  "map_name\030\017 \001(\t\022\030\n\020max_player_count\030\020 \001(\r"
-  "\022\025\n\rserver_region\030\021 \001(\r\022\021\n\tleague_id\030\023 \001"
-  "(\r\022\036\n\026lan_host_ping_location\030\024 \001(\t\022\030\n\020mi"
-  "n_player_count\030\025 \001(\r\022\031\n\021penalties_enable"
-  "d\030\026 \001(\010\0327\n\014CLobbyMember\022\022\n\naccount_id\030\001 "
-  "\001(\r\022\023\n\013player_name\030\002 \001(\t\"U\n\035CMsgPractice"
-  "LobbyListResponse\0224\n\007lobbies\030\002 \003(\0132#.CMs"
-  "gPracticeLobbyListResponseEntry\"`\n\rCMsgL"
-  "obbyList\022\030\n\rserver_region\030\001 \001(\r:\0010\0225\n\tga"
-  "me_mode\030\002 \001(\0162\016.DOTA_GameMode:\022DOTA_GAME"
-  "MODE_NONE\"M\n\025CMsgLobbyListResponse\0224\n\007lo"
-  "bbies\030\001 \003(\0132#.CMsgPracticeLobbyListRespo"
-  "nseEntry\"\213\001\n\025CMsgPracticeLobbyJoin\022\020\n\010lo"
-  "bby_id\030\001 \001(\004\022\026\n\016client_version\030\002 \001(\r\022\020\n\010"
-  "pass_key\030\003 \001(\t\022\027\n\017custom_game_crc\030\004 \001(\006\022"
-  "\035\n\025custom_game_timestamp\030\005 \001(\007\"_\n\035CMsgPr"
-  "acticeLobbyJoinResponse\022>\n\006result\030\001 \001(\0162"
+  "x_mask\030\027 \001(\r\022$\n\034custom_game_difficulty_l"
+  "evel\030\030 \001(\r\"\367\001\n\033CMsgStartFindingMatchResu"
+  "lt\022!\n\026legacy_generic_eresult\030\001 \001(\r:\0012\022M\n"
+  "\006result\030\002 \001(\0162\031.EStartFindingMatchResult"
+  ":\"k_EStartFindingMatchResult_Invalid\022\023\n\013"
+  "error_token\030\003 \001(\t\022\025\n\rdebug_message\030\004 \001(\t"
+  "\022!\n\031responsible_party_members\030\005 \003(\006\022\027\n\017r"
+  "esult_metadata\030\006 \001(\r\"/\n\024CMsgStopFindingM"
+  "atch\022\027\n\017accept_cooldown\030\001 \001(\010\"\316\001\n\027CMsgPa"
+  "rtyBuilderOptions\022\030\n\020additional_slots\030\001 "
+  "\001(\r\0221\n\nmatch_type\030\002 \001(\0162\n.MatchType:\021MAT"
+  "CH_TYPE_CASUAL\022\023\n\013matchgroups\030\003 \001(\r\022\026\n\016c"
+  "lient_version\030\004 \001(\r\0229\n\010language\030\005 \001(\0162\017."
+  "MatchLanguages:\026MATCH_LANGUAGE_INVALID\"\233"
+  "\001\n\013CMsgReadyUp\022C\n\005state\030\001 \001(\0162\024.DOTALobb"
+  "yReadyState:\036DOTALobbyReadyState_UNDECLA"
+  "RED\022\024\n\014ready_up_key\030\002 \001(\006\0221\n\016hardware_sp"
+  "ecs\030\003 \001(\0132\031.CDOTAClientHardwareSpecs\"\326\001\n"
+  "\021CMsgReadyUpStatus\022\020\n\010lobby_id\030\001 \001(\006\022\024\n\014"
+  "accepted_ids\030\002 \003(\r\022\024\n\014declined_ids\030\003 \003(\r"
+  "\022\030\n\020accepted_indices\030\004 \003(\r\022\030\n\020declined_i"
+  "ndices\030\005 \003(\r\022O\n\021local_ready_state\030\006 \001(\0162"
+  "\024.DOTALobbyReadyState:\036DOTALobbyReadySta"
+  "te_UNDECLARED\"\030\n\026CMsgAbandonCurrentGame\""
+  "6\n\025CMsgLobbyScenarioSave\022\017\n\007version\030\001 \001("
+  "\005\022\014\n\004data\030\002 \001(\014\"\275\014\n\033CMsgPracticeLobbySet"
+  "Details\022\020\n\010lobby_id\030\001 \001(\004\022\021\n\tgame_name\030\002"
+  " \001(\t\022(\n\014team_details\030\003 \003(\0132\022.CLobbyTeamD"
+  "etails\022\025\n\rserver_region\030\004 \001(\r\022\021\n\tgame_mo"
+  "de\030\005 \001(\r\022.\n\007cm_pick\030\006 \001(\0162\r.DOTA_CM_PICK"
+  ":\016DOTA_CM_RANDOM\022J\n\026bot_difficulty_radia"
+  "nt\030\t \001(\0162\022.DOTABotDifficulty:\026BOT_DIFFIC"
+  "ULTY_PASSIVE\022\024\n\014allow_cheats\030\n \001(\010\022\026\n\016fi"
+  "ll_with_bots\030\013 \001(\010\022\030\n\020allow_spectating\030\r"
+  " \001(\010\022\020\n\010pass_key\030\017 \001(\t\022\020\n\010leagueid\030\020 \001(\r"
+  "\022\035\n\025penalty_level_radiant\030\021 \001(\r\022\032\n\022penal"
+  "ty_level_dire\030\022 \001(\r\022\023\n\013series_type\030\024 \001(\r"
+  "\022\033\n\023radiant_series_wins\030\025 \001(\r\022\030\n\020dire_se"
+  "ries_wins\030\026 \001(\r\022\026\n\007allchat\030\027 \001(\010:\005false\022"
+  "9\n\rdota_tv_delay\030\030 \001(\0162\021.LobbyDotaTVDela"
+  "y:\017LobbyDotaTV_120\022\013\n\003lan\030\031 \001(\010\022\030\n\020custo"
+  "m_game_mode\030\032 \001(\t\022\027\n\017custom_map_name\030\033 \001"
+  "(\t\022\031\n\021custom_difficulty\030\034 \001(\r\022\026\n\016custom_"
+  "game_id\030\035 \001(\004\022\032\n\022custom_min_players\030\036 \001("
+  "\r\022\032\n\022custom_max_players\030\037 \001(\r\022D\n\nvisibil"
+  "ity\030! \001(\0162\024.DOTALobbyVisibility:\032DOTALob"
+  "byVisibility_Public\022\027\n\017custom_game_crc\030\""
+  " \001(\006\022\035\n\025custom_game_timestamp\030% \001(\007\022\037\n\027p"
+  "revious_match_override\030& \001(\004\022N\n\rpause_se"
+  "tting\030* \001(\0162\026.LobbyDotaPauseSetting:\037Lob"
+  "byDotaPauseSetting_Unlimited\022G\n\023bot_diff"
+  "iculty_dire\030+ \001(\0162\022.DOTABotDifficulty:\026B"
+  "OT_DIFFICULTY_PASSIVE\022\023\n\013bot_radiant\030, \001"
+  "(\004\022\020\n\010bot_dire\030- \001(\004\022b\n\030selection_priori"
+  "ty_rules\030. \001(\0162\033.DOTASelectionPriorityRu"
+  "les:#k_DOTASelectionPriorityRules_Manual"
+  "\022\035\n\025custom_game_penalties\030/ \001(\010\022\036\n\026lan_h"
+  "ost_ping_location\0300 \001(\t\022\026\n\016league_node_i"
+  "d\0301 \001(\r\022\032\n\022requested_hero_ids\0302 \003(\005\022-\n\rs"
+  "cenario_save\0303 \001(\0132\026.CMsgLobbyScenarioSa"
+  "ve\022`\n\036ability_draft_specific_details\0304 \001"
+  "(\01328.CMsgPracticeLobbySetDetails.Ability"
+  "DraftSpecificDetails\022\027\n\017do_player_draft\030"
+  "5 \001(\010\022\034\n\024requested_hero_teams\0306 \003(\005\032:\n\033A"
+  "bilityDraftSpecificDetails\022\033\n\023shuffle_dr"
+  "aft_order\030\001 \001(\010\"\214\001\n\027CMsgPracticeLobbyCre"
+  "ate\022\022\n\nsearch_key\030\001 \001(\t\022\020\n\010pass_key\030\005 \001("
+  "\t\022\026\n\016client_version\030\006 \001(\r\0223\n\rlobby_detai"
+  "ls\030\007 \001(\0132\034.CMsgPracticeLobbySetDetails\"\245"
+  "\001\n\034CMsgPracticeLobbySetTeamSlot\0223\n\004team\030"
+  "\001 \001(\0162\r.DOTA_GC_TEAM:\026DOTA_GC_TEAM_GOOD_"
+  "GUYS\022\014\n\004slot\030\002 \001(\r\022B\n\016bot_difficulty\030\003 \001"
+  "(\0162\022.DOTABotDifficulty:\026BOT_DIFFICULTY_P"
+  "ASSIVE\"P\n\031CMsgPracticeLobbySetCoach\0223\n\004t"
+  "eam\030\001 \001(\0162\r.DOTA_GC_TEAM:\026DOTA_GC_TEAM_G"
+  "OOD_GUYS\"\230\001\n%CMsgPracticeLobbyJoinBroadc"
+  "astChannel\022\017\n\007channel\030\001 \001(\r\022\035\n\025preferred"
+  "_description\030\002 \001(\t\022\036\n\026preferred_country_"
+  "code\030\003 \001(\t\022\037\n\027preferred_language_code\030\004 "
+  "\001(\t\"9\n&CMsgPracticeLobbyCloseBroadcastCh"
+  "annel\022\017\n\007channel\030\001 \001(\r\"8\n6CMsgPracticeLo"
+  "bbyToggleBroadcastChannelCameramanStatus"
+  "\"+\n\025CMsgPracticeLobbyKick\022\022\n\naccount_id\030"
+  "\003 \001(\r\"3\n\035CMsgPracticeLobbyKickFromTeam\022\022"
+  "\n\naccount_id\030\001 \001(\r\"\030\n\026CMsgPracticeLobbyL"
+  "eave\"@\n\027CMsgPracticeLobbyLaunch\022\026\n\016clien"
+  "t_version\030\005 \001(\r\022\r\n\005nonce\030\006 \001(\006\"/\n\034CMsgAp"
+  "plyTeamToPracticeLobby\022\017\n\007team_id\030\001 \001(\r\""
+  "p\n\025CMsgPracticeLobbyList\022\020\n\010pass_key\030\002 \001"
+  "(\t\022\016\n\006region\030\003 \001(\r\0225\n\tgame_mode\030\004 \001(\0162\016."
+  "DOTA_GameMode:\022DOTA_GAMEMODE_NONE\"\242\004\n\"CM"
+  "sgPracticeLobbyListResponseEntry\022\020\n\002id\030\001"
+  " \001(\004B\004\200\246\035\001\022A\n\007members\030\005 \003(\01320.CMsgPracti"
+  "ceLobbyListResponseEntry.CLobbyMember\022\031\n"
+  "\021requires_pass_key\030\006 \001(\010\022\031\n\021leader_accou"
+  "nt_id\030\007 \001(\r\022\014\n\004name\030\n \001(\t\022\030\n\020custom_game"
+  "_mode\030\013 \001(\t\0225\n\tgame_mode\030\014 \001(\0162\016.DOTA_Ga"
+  "meMode:\022DOTA_GAMEMODE_NONE\022\026\n\016friend_pre"
+  "sent\030\r \001(\010\022\017\n\007players\030\016 \001(\r\022\027\n\017custom_ma"
+  "p_name\030\017 \001(\t\022\030\n\020max_player_count\030\020 \001(\r\022\025"
+  "\n\rserver_region\030\021 \001(\r\022\021\n\tleague_id\030\023 \001(\r"
+  "\022\036\n\026lan_host_ping_location\030\024 \001(\t\022\030\n\020min_"
+  "player_count\030\025 \001(\r\022\031\n\021penalties_enabled\030"
+  "\026 \001(\010\0327\n\014CLobbyMember\022\022\n\naccount_id\030\001 \001("
+  "\r\022\023\n\013player_name\030\002 \001(\t\"U\n\035CMsgPracticeLo"
+  "bbyListResponse\0224\n\007lobbies\030\002 \003(\0132#.CMsgP"
+  "racticeLobbyListResponseEntry\"`\n\rCMsgLob"
+  "byList\022\030\n\rserver_region\030\001 \001(\r:\0010\0225\n\tgame"
+  "_mode\030\002 \001(\0162\016.DOTA_GameMode:\022DOTA_GAMEMO"
+  "DE_NONE\"M\n\025CMsgLobbyListResponse\0224\n\007lobb"
+  "ies\030\001 \003(\0132#.CMsgPracticeLobbyListRespons"
+  "eEntry\"\213\001\n\025CMsgPracticeLobbyJoin\022\020\n\010lobb"
+  "y_id\030\001 \001(\004\022\026\n\016client_version\030\002 \001(\r\022\020\n\010pa"
+  "ss_key\030\003 \001(\t\022\027\n\017custom_game_crc\030\004 \001(\006\022\035\n"
+  "\025custom_game_timestamp\030\005 \001(\007\"_\n\035CMsgPrac"
+  "ticeLobbyJoinResponse\022>\n\006result\030\001 \001(\0162\024."
+  "DOTAJoinLobbyResult:\030DOTA_JOIN_RESULT_SU"
+  "CCESS\"5\n\"CMsgFriendPracticeLobbyListRequ"
+  "est\022\017\n\007friends\030\001 \003(\r\"[\n#CMsgFriendPracti"
+  "ceLobbyListResponse\0224\n\007lobbies\030\001 \003(\0132#.C"
+  "MsgPracticeLobbyListResponseEntry\";\n\"CMs"
+  "gJoinableCustomGameModesRequest\022\025\n\rserve"
+  "r_region\030\001 \001(\r\"m\n(CMsgJoinableCustomGame"
+  "ModesResponseEntry\022\026\n\016custom_game_id\030\001 \001"
+  "(\004\022\023\n\013lobby_count\030\002 \001(\r\022\024\n\014player_count\030"
+  "\003 \001(\r\"d\n#CMsgJoinableCustomGameModesResp"
+  "onse\022=\n\ngame_modes\030\001 \003(\0132).CMsgJoinableC"
+  "ustomGameModesResponseEntry\"Q\n CMsgJoina"
+  "bleCustomLobbiesRequest\022\025\n\rserver_region"
+  "\030\001 \001(\r\022\026\n\016custom_game_id\030\002 \001(\004\"\266\003\n&CMsgJ"
+  "oinableCustomLobbiesResponseEntry\022\020\n\010lob"
+  "by_id\030\001 \001(\006\022\026\n\016custom_game_id\030\002 \001(\004\022\022\n\nl"
+  "obby_name\030\003 \001(\t\022\024\n\014member_count\030\004 \001(\r\022\031\n"
+  "\021leader_account_id\030\005 \001(\r\022\023\n\013leader_name\030"
+  "\006 \001(\t\022\027\n\017custom_map_name\030\007 \001(\t\022\030\n\020max_pl"
+  "ayer_count\030\010 \001(\r\022\025\n\rserver_region\030\t \001(\r\022"
+  "\024\n\014has_pass_key\030\013 \001(\010\022\036\n\026lan_host_ping_l"
+  "ocation\030\014 \001(\t\022\033\n\023lobby_creation_time\030\r \001"
+  "(\r\022\035\n\025custom_game_timestamp\030\016 \001(\r\022\027\n\017cus"
+  "tom_game_crc\030\017 \001(\004\022\030\n\020min_player_count\030\020"
+  " \001(\r\022\031\n\021penalties_enabled\030\021 \001(\010\"]\n!CMsgJ"
+  "oinableCustomLobbiesResponse\0228\n\007lobbies\030"
+  "\001 \003(\0132\'.CMsgJoinableCustomLobbiesRespons"
+  "eEntry\"\372\002\n\030CMsgQuickJoinCustomLobby\022\034\n\024l"
+  "egacy_server_region\030\001 \001(\r\022\026\n\016custom_game"
+  "_id\030\002 \001(\004\022\026\n\016client_version\030\003 \001(\r\022:\n\024cre"
+  "ate_lobby_details\030\004 \001(\0132\034.CMsgPracticeLo"
+  "bbySetDetails\022\025\n\rallow_any_map\030\005 \001(\010\022G\n\023"
+  "legacy_region_pings\030\006 \003(\0132*.CMsgQuickJoi"
+  "nCustomLobby.LegacyRegionPing\022&\n\tping_da"
+  "ta\030\007 \001(\0132\023.CMsgClientPingData\032L\n\020LegacyR"
+  "egionPing\022\025\n\rserver_region\030\001 \001(\r\022\014\n\004ping"
+  "\030\002 \001(\r\022\023\n\013region_code\030\003 \001(\007\"b\n CMsgQuick"
+  "JoinCustomLobbyResponse\022>\n\006result\030\001 \001(\0162"
   "\024.DOTAJoinLobbyResult:\030DOTA_JOIN_RESULT_"
-  "SUCCESS\"5\n\"CMsgFriendPracticeLobbyListRe"
-  "quest\022\017\n\007friends\030\001 \003(\r\"[\n#CMsgFriendPrac"
-  "ticeLobbyListResponse\0224\n\007lobbies\030\001 \003(\0132#"
-  ".CMsgPracticeLobbyListResponseEntry\";\n\"C"
-  "MsgJoinableCustomGameModesRequest\022\025\n\rser"
-  "ver_region\030\001 \001(\r\"m\n(CMsgJoinableCustomGa"
-  "meModesResponseEntry\022\026\n\016custom_game_id\030\001"
-  " \001(\004\022\023\n\013lobby_count\030\002 \001(\r\022\024\n\014player_coun"
-  "t\030\003 \001(\r\"d\n#CMsgJoinableCustomGameModesRe"
-  "sponse\022=\n\ngame_modes\030\001 \003(\0132).CMsgJoinabl"
-  "eCustomGameModesResponseEntry\"Q\n CMsgJoi"
-  "nableCustomLobbiesRequest\022\025\n\rserver_regi"
-  "on\030\001 \001(\r\022\026\n\016custom_game_id\030\002 \001(\004\"\266\003\n&CMs"
-  "gJoinableCustomLobbiesResponseEntry\022\020\n\010l"
-  "obby_id\030\001 \001(\006\022\026\n\016custom_game_id\030\002 \001(\004\022\022\n"
-  "\nlobby_name\030\003 \001(\t\022\024\n\014member_count\030\004 \001(\r\022"
-  "\031\n\021leader_account_id\030\005 \001(\r\022\023\n\013leader_nam"
-  "e\030\006 \001(\t\022\027\n\017custom_map_name\030\007 \001(\t\022\030\n\020max_"
-  "player_count\030\010 \001(\r\022\025\n\rserver_region\030\t \001("
-  "\r\022\024\n\014has_pass_key\030\013 \001(\010\022\036\n\026lan_host_ping"
-  "_location\030\014 \001(\t\022\033\n\023lobby_creation_time\030\r"
-  " \001(\r\022\035\n\025custom_game_timestamp\030\016 \001(\r\022\027\n\017c"
-  "ustom_game_crc\030\017 \001(\004\022\030\n\020min_player_count"
-  "\030\020 \001(\r\022\031\n\021penalties_enabled\030\021 \001(\010\"]\n!CMs"
-  "gJoinableCustomLobbiesResponse\0228\n\007lobbie"
-  "s\030\001 \003(\0132\'.CMsgJoinableCustomLobbiesRespo"
-  "nseEntry\"\372\002\n\030CMsgQuickJoinCustomLobby\022\034\n"
-  "\024legacy_server_region\030\001 \001(\r\022\026\n\016custom_ga"
-  "me_id\030\002 \001(\004\022\026\n\016client_version\030\003 \001(\r\022:\n\024c"
-  "reate_lobby_details\030\004 \001(\0132\034.CMsgPractice"
-  "LobbySetDetails\022\025\n\rallow_any_map\030\005 \001(\010\022G"
-  "\n\023legacy_region_pings\030\006 \003(\0132*.CMsgQuickJ"
-  "oinCustomLobby.LegacyRegionPing\022&\n\tping_"
-  "data\030\007 \001(\0132\023.CMsgClientPingData\032L\n\020Legac"
-  "yRegionPing\022\025\n\rserver_region\030\001 \001(\r\022\014\n\004pi"
-  "ng\030\002 \001(\r\022\023\n\013region_code\030\003 \001(\007\"b\n CMsgQui"
-  "ckJoinCustomLobbyResponse\022>\n\006result\030\001 \001("
-  "\0162\024.DOTAJoinLobbyResult:\030DOTA_JOIN_RESUL"
-  "T_SUCCESS\"\224\002\n\021CMsgBotGameCreate\022\022\n\nsearc"
-  "h_key\030\001 \001(\t\022\026\n\016client_version\030\002 \001(\r\022F\n\022d"
-  "ifficulty_radiant\030\003 \001(\0162\022.DOTABotDifficu"
-  "lty:\026BOT_DIFFICULTY_PASSIVE\0223\n\004team\030\004 \001("
-  "\0162\r.DOTA_GC_TEAM:\026DOTA_GC_TEAM_GOOD_GUYS"
-  "\022\021\n\tgame_mode\030\005 \001(\r\022C\n\017difficulty_dire\030\006"
-  " \001(\0162\022.DOTABotDifficulty:\026BOT_DIFFICULTY"
-  "_PASSIVE\"2\n\033CMsgDOTAPartyMemberSetCoach\022"
-  "\023\n\013wants_coach\030\001 \001(\010\"4\n\026CMsgDOTASetGroup"
-  "Leader\022\032\n\022new_leader_steamid\030\001 \001(\006\"P\n\032CM"
-  "sgDOTACancelGroupInvites\022\030\n\020invited_stea"
-  "mids\030\001 \003(\006\022\030\n\020invited_groupids\030\002 \003(\006\"*\n\032"
-  "CMsgDOTASetGroupOpenStatus\022\014\n\004open\030\001 \001(\010"
-  "\"2\n\030CMsgDOTAGroupMergeInvite\022\026\n\016other_gr"
-  "oup_id\030\001 \001(\006\"H\n\032CMsgDOTAGroupMergeRespon"
-  "se\022\032\n\022initiator_group_id\030\001 \001(\006\022\016\n\006accept"
-  "\030\002 \001(\010\"]\n\027CMsgDOTAGroupMergeReply\022B\n\006res"
-  "ult\030\001 \001(\0162\026.EDOTAGroupMergeResult:\032k_EDO"
-  "TAGroupMergeResult_OK\"\364\002\n\035CMsgSpectatorL"
-  "obbyGameDetails\022\020\n\010language\030\001 \001(\r\022\020\n\010mat"
-  "ch_id\030\002 \001(\004\022\027\n\017server_steam_id\030\003 \001(\006\022\022\n\n"
-  "stream_url\030\004 \001(\t\022\023\n\013stream_name\030\005 \001(\t\022\021\n"
-  "\tleague_id\030\006 \001(\r\022\023\n\013series_type\030\007 \001(\r\022\023\n"
-  "\013series_game\030\010 \001(\r\0229\n\014radiant_team\030\t \001(\013"
-  "2#.CMsgSpectatorLobbyGameDetails.Team\0226\n"
-  "\tdire_team\030\n \001(\0132#.CMsgSpectatorLobbyGam"
-  "eDetails.Team\032=\n\004Team\022\017\n\007team_id\030\001 \001(\r\022\021"
-  "\n\tteam_name\030\002 \001(\t\022\021\n\tteam_logo\030\003 \001(\006\"\214\001\n"
-  "\034CMsgSetSpectatorLobbyDetails\022\020\n\010lobby_i"
-  "d\030\001 \001(\004\022\022\n\nlobby_name\030\002 \001(\t\022\020\n\010pass_key\030"
-  "\003 \001(\t\0224\n\014game_details\030\004 \001(\0132\036.CMsgSpecta"
-  "torLobbyGameDetails\"b\n\030CMsgCreateSpectat"
-  "orLobby\022\026\n\016client_version\030\001 \001(\r\022.\n\007detai"
-  "ls\030\002 \001(\0132\035.CMsgSetSpectatorLobbyDetails\""
-  "\030\n\026CMsgSpectatorLobbyList\"\233\002\n\036CMsgSpecta"
-  "torLobbyListResponse\022\?\n\007lobbies\030\001 \003(\0132.."
-  "CMsgSpectatorLobbyListResponse.Spectator"
-  "Lobby\032\267\001\n\016SpectatorLobby\022\020\n\010lobby_id\030\001 \001"
-  "(\004\022\021\n\tgame_name\030\002 \001(\t\022\031\n\021requires_pass_k"
-  "ey\030\003 \001(\010\022\031\n\021leader_account_id\030\004 \001(\r\022\024\n\014m"
-  "ember_count\030\005 \001(\r\0224\n\014game_details\030\007 \001(\0132"
-  "\036.CMsgSpectatorLobbyGameDetails\"C\n(CMsgC"
-  "lientToGCRequestSteamDatagramTicket\022\027\n\017s"
-  "erver_steam_id\030\001 \001(\006\"^\n0CMsgClientToGCRe"
-  "questSteamDatagramTicketResponse\022\031\n\021seri"
-  "alized_ticket\030\001 \001(\014\022\017\n\007message\030\002 \001(\t\"\267\002\n"
-  "!CMsgGCToClientSteamDatagramTicket\022\032\n\022le"
-  "gacy_time_expiry\030\001 \001(\007\022\"\n\032legacy_authori"
-  "zed_steam_id\030\002 \001(\006\022#\n\033legacy_authorized_"
-  "public_ip\030\003 \001(\007\022\"\n\032legacy_gameserver_ste"
-  "am_id\030\004 \001(\006\022 \n\030legacy_gameserver_net_id\030"
-  "\005 \001(\006\022\030\n\020legacy_signature\030\006 \001(\014\022\025\n\rlegac"
-  "y_app_id\030\007 \001(\r\022\033\n\023legacy_extra_fields\030\010 "
-  "\003(\014\022\031\n\021serialized_ticket\030\020 \001(\014\"$\n\"CMsgGC"
-  "ToClientRequestLaneSelection\"j\n*CMsgGCTo"
-  "ClientRequestLaneSelectionResponse\022\034\n\024la"
-  "ne_selection_flags\030\001 \001(\r\022\036\n\026high_priorit"
-  "y_disabled\030\002 \001(\010\"\035\n\033CMsgGCToClientReques"
-  "tMMInfo\"T\n\024CMsgClientToGCMMInfo\022\034\n\024lane_"
-  "selection_flags\030\001 \001(\r\022\036\n\026high_priority_d"
-  "isabled\030\002 \001(\010*\337\021\n\030EStartFindingMatchResu"
-  "lt\022&\n\"k_EStartFindingMatchResult_Invalid"
-  "\020\000\022!\n\035k_EStartFindingMatchResult_OK\020\001\022/\n"
-  "+k_EStartFindingMatchResult_AlreadySearc"
-  "hing\020\002\022*\n&k_EStartFindingMatchResult_Fai"
-  "lGeneric\020d\022+\n\'k_EStartFindingMatchResult"
-  "_FailedIgnore\020e\0222\n.k_EStartFindingMatchR"
-  "esult_MatchmakingDisabled\020f\022,\n(k_EStartF"
-  "indingMatchResult_RegionOffline\020g\0222\n.k_E"
-  "StartFindingMatchResult_MatchmakingCoold"
-  "own\020h\022.\n*k_EStartFindingMatchResult_Clie"
-  "ntOutOfDate\020i\0227\n3k_EStartFindingMatchRes"
-  "ult_CompetitiveNoLowPriority\020j\0225\n1k_ESta"
-  "rtFindingMatchResult_CompetitiveNotUnloc"
-  "ked\020k\0222\n.k_EStartFindingMatchResult_Game"
-  "ModeNotUnlocked\020l\022;\n7k_EStartFindingMatc"
-  "hResult_CompetitiveNotEnoughPlayTime\020m\0222"
-  "\n.k_EStartFindingMatchResult_MissingInit"
-  "ialSkill\020n\022<\n8k_EStartFindingMatchResult"
-  "_CompetitiveRankSpreadTooLarge\020o\0223\n/k_ES"
-  "tartFindingMatchResult_MemberAlreadyInLo"
-  "bby\020p\0223\n/k_EStartFindingMatchResult_Memb"
-  "erNotVACVerified\020q\0229\n5k_EStartFindingMat"
-  "chResult_WeekendTourneyBadPartySize\020r\022>\n"
-  ":k_EStartFindingMatchResult_WeekendTourn"
-  "eyTeamBuyInTooSmall\020s\022D\n@k_EStartFinding"
-  "MatchResult_WeekendTourneyIndividualBuyI"
-  "nTooLarge\020t\022>\n:k_EStartFindingMatchResul"
-  "t_WeekendTourneyTeamBuyInTooLarge\020u\022:\n6k"
-  "_EStartFindingMatchResult_MemberMissingE"
-  "ventOwnership\020v\0228\n4k_EStartFindingMatchR"
-  "esult_WeekendTourneyNotUnlocked\020w\022@\n<k_E"
-  "StartFindingMatchResult_WeekendTourneyRe"
-  "centParticipation\020x\022\?\n;k_EStartFindingMa"
-  "tchResult_MemberMissingAnchoredPhoneNumb"
-  "er\020y\022.\n*k_EStartFindingMatchResult_NotMe"
-  "mberOfClan\020z\022;\n7k_EStartFindingMatchResu"
-  "lt_CoachesChallengeBadPartySize\020{\022A\n=k_E"
-  "StartFindingMatchResult_CoachesChallenge"
-  "RequirementsNotMet\020|\0224\n0k_EStartFindingM"
-  "atchResult_InvalidRoleSelections\020}\0225\n1k_"
-  "EStartFindingMatchResult_PhoneNumberDisc"
-  "repancy\020~\022,\n(k_EStartFindingMatchResult_"
-  "NoQueuePoints\020\177\0229\n4k_EStartFindingMatchR"
-  "esult_MemberMissingGauntletFlag\020\200\001\0227\n2k_"
-  "EStartFindingMatchResult_MemberGauntletT"
-  "ooRecent\020\201\001\0225\n0k_EStartFindingMatchResul"
-  "t_DifficultyNotUnlocked\020\202\001\0228\n3k_EStartFi"
-  "ndingMatchResult_CoachesNotAllowedInPart"
-  "y\020\203\001\022/\n*k_EStartFindingMatchResult_Match"
-  "makingBusy\020\204\001\0220\n+k_EStartFindingMatchRes"
-  "ult_SteamChinaBanned\020\205\001\022;\n6k_EStartFindi"
-  "ngMatchResult_SteamChinaInvalidMixedPart"
-  "y\020\206\001\0224\n/k_EStartFindingMatchResult_Restr"
-  "ictedFromRanked\020\207\001\0223\n.k_EStartFindingMat"
-  "chResult_RankPreventsParties\020\210\001\0226\n1k_ESt"
-  "artFindingMatchResult_RegisteredNameRequ"
-  "ired\020\211\001"
+  "SUCCESS\"\224\002\n\021CMsgBotGameCreate\022\022\n\nsearch_"
+  "key\030\001 \001(\t\022\026\n\016client_version\030\002 \001(\r\022F\n\022dif"
+  "ficulty_radiant\030\003 \001(\0162\022.DOTABotDifficult"
+  "y:\026BOT_DIFFICULTY_PASSIVE\0223\n\004team\030\004 \001(\0162"
+  "\r.DOTA_GC_TEAM:\026DOTA_GC_TEAM_GOOD_GUYS\022\021"
+  "\n\tgame_mode\030\005 \001(\r\022C\n\017difficulty_dire\030\006 \001"
+  "(\0162\022.DOTABotDifficulty:\026BOT_DIFFICULTY_P"
+  "ASSIVE\"2\n\033CMsgDOTAPartyMemberSetCoach\022\023\n"
+  "\013wants_coach\030\001 \001(\010\"4\n\026CMsgDOTASetGroupLe"
+  "ader\022\032\n\022new_leader_steamid\030\001 \001(\006\"P\n\032CMsg"
+  "DOTACancelGroupInvites\022\030\n\020invited_steami"
+  "ds\030\001 \003(\006\022\030\n\020invited_groupids\030\002 \003(\006\"*\n\032CM"
+  "sgDOTASetGroupOpenStatus\022\014\n\004open\030\001 \001(\010\"2"
+  "\n\030CMsgDOTAGroupMergeInvite\022\026\n\016other_grou"
+  "p_id\030\001 \001(\006\"H\n\032CMsgDOTAGroupMergeResponse"
+  "\022\032\n\022initiator_group_id\030\001 \001(\006\022\016\n\006accept\030\002"
+  " \001(\010\"]\n\027CMsgDOTAGroupMergeReply\022B\n\006resul"
+  "t\030\001 \001(\0162\026.EDOTAGroupMergeResult:\032k_EDOTA"
+  "GroupMergeResult_OK\"\364\002\n\035CMsgSpectatorLob"
+  "byGameDetails\022\020\n\010language\030\001 \001(\r\022\020\n\010match"
+  "_id\030\002 \001(\004\022\027\n\017server_steam_id\030\003 \001(\006\022\022\n\nst"
+  "ream_url\030\004 \001(\t\022\023\n\013stream_name\030\005 \001(\t\022\021\n\tl"
+  "eague_id\030\006 \001(\r\022\023\n\013series_type\030\007 \001(\r\022\023\n\013s"
+  "eries_game\030\010 \001(\r\0229\n\014radiant_team\030\t \001(\0132#"
+  ".CMsgSpectatorLobbyGameDetails.Team\0226\n\td"
+  "ire_team\030\n \001(\0132#.CMsgSpectatorLobbyGameD"
+  "etails.Team\032=\n\004Team\022\017\n\007team_id\030\001 \001(\r\022\021\n\t"
+  "team_name\030\002 \001(\t\022\021\n\tteam_logo\030\003 \001(\006\"\214\001\n\034C"
+  "MsgSetSpectatorLobbyDetails\022\020\n\010lobby_id\030"
+  "\001 \001(\004\022\022\n\nlobby_name\030\002 \001(\t\022\020\n\010pass_key\030\003 "
+  "\001(\t\0224\n\014game_details\030\004 \001(\0132\036.CMsgSpectato"
+  "rLobbyGameDetails\"b\n\030CMsgCreateSpectator"
+  "Lobby\022\026\n\016client_version\030\001 \001(\r\022.\n\007details"
+  "\030\002 \001(\0132\035.CMsgSetSpectatorLobbyDetails\"\030\n"
+  "\026CMsgSpectatorLobbyList\"\233\002\n\036CMsgSpectato"
+  "rLobbyListResponse\022\?\n\007lobbies\030\001 \003(\0132..CM"
+  "sgSpectatorLobbyListResponse.SpectatorLo"
+  "bby\032\267\001\n\016SpectatorLobby\022\020\n\010lobby_id\030\001 \001(\004"
+  "\022\021\n\tgame_name\030\002 \001(\t\022\031\n\021requires_pass_key"
+  "\030\003 \001(\010\022\031\n\021leader_account_id\030\004 \001(\r\022\024\n\014mem"
+  "ber_count\030\005 \001(\r\0224\n\014game_details\030\007 \001(\0132\036."
+  "CMsgSpectatorLobbyGameDetails\"C\n(CMsgCli"
+  "entToGCRequestSteamDatagramTicket\022\027\n\017ser"
+  "ver_steam_id\030\001 \001(\006\"^\n0CMsgClientToGCRequ"
+  "estSteamDatagramTicketResponse\022\031\n\021serial"
+  "ized_ticket\030\001 \001(\014\022\017\n\007message\030\002 \001(\t\"\267\002\n!C"
+  "MsgGCToClientSteamDatagramTicket\022\032\n\022lega"
+  "cy_time_expiry\030\001 \001(\007\022\"\n\032legacy_authorize"
+  "d_steam_id\030\002 \001(\006\022#\n\033legacy_authorized_pu"
+  "blic_ip\030\003 \001(\007\022\"\n\032legacy_gameserver_steam"
+  "_id\030\004 \001(\006\022 \n\030legacy_gameserver_net_id\030\005 "
+  "\001(\006\022\030\n\020legacy_signature\030\006 \001(\014\022\025\n\rlegacy_"
+  "app_id\030\007 \001(\r\022\033\n\023legacy_extra_fields\030\010 \003("
+  "\014\022\031\n\021serialized_ticket\030\020 \001(\014\"$\n\"CMsgGCTo"
+  "ClientRequestLaneSelection\"j\n*CMsgGCToCl"
+  "ientRequestLaneSelectionResponse\022\034\n\024lane"
+  "_selection_flags\030\001 \001(\r\022\036\n\026high_priority_"
+  "disabled\030\002 \001(\010\"\035\n\033CMsgGCToClientRequestM"
+  "MInfo\"T\n\024CMsgClientToGCMMInfo\022\034\n\024lane_se"
+  "lection_flags\030\001 \001(\r\022\036\n\026high_priority_dis"
+  "abled\030\002 \001(\010*\337\021\n\030EStartFindingMatchResult"
+  "\022&\n\"k_EStartFindingMatchResult_Invalid\020\000"
+  "\022!\n\035k_EStartFindingMatchResult_OK\020\001\022/\n+k"
+  "_EStartFindingMatchResult_AlreadySearchi"
+  "ng\020\002\022*\n&k_EStartFindingMatchResult_FailG"
+  "eneric\020d\022+\n\'k_EStartFindingMatchResult_F"
+  "ailedIgnore\020e\0222\n.k_EStartFindingMatchRes"
+  "ult_MatchmakingDisabled\020f\022,\n(k_EStartFin"
+  "dingMatchResult_RegionOffline\020g\0222\n.k_ESt"
+  "artFindingMatchResult_MatchmakingCooldow"
+  "n\020h\022.\n*k_EStartFindingMatchResult_Client"
+  "OutOfDate\020i\0227\n3k_EStartFindingMatchResul"
+  "t_CompetitiveNoLowPriority\020j\0225\n1k_EStart"
+  "FindingMatchResult_CompetitiveNotUnlocke"
+  "d\020k\0222\n.k_EStartFindingMatchResult_GameMo"
+  "deNotUnlocked\020l\022;\n7k_EStartFindingMatchR"
+  "esult_CompetitiveNotEnoughPlayTime\020m\0222\n."
+  "k_EStartFindingMatchResult_MissingInitia"
+  "lSkill\020n\022<\n8k_EStartFindingMatchResult_C"
+  "ompetitiveRankSpreadTooLarge\020o\0223\n/k_ESta"
+  "rtFindingMatchResult_MemberAlreadyInLobb"
+  "y\020p\0223\n/k_EStartFindingMatchResult_Member"
+  "NotVACVerified\020q\0229\n5k_EStartFindingMatch"
+  "Result_WeekendTourneyBadPartySize\020r\022>\n:k"
+  "_EStartFindingMatchResult_WeekendTourney"
+  "TeamBuyInTooSmall\020s\022D\n@k_EStartFindingMa"
+  "tchResult_WeekendTourneyIndividualBuyInT"
+  "ooLarge\020t\022>\n:k_EStartFindingMatchResult_"
+  "WeekendTourneyTeamBuyInTooLarge\020u\022:\n6k_E"
+  "StartFindingMatchResult_MemberMissingEve"
+  "ntOwnership\020v\0228\n4k_EStartFindingMatchRes"
+  "ult_WeekendTourneyNotUnlocked\020w\022@\n<k_ESt"
+  "artFindingMatchResult_WeekendTourneyRece"
+  "ntParticipation\020x\022\?\n;k_EStartFindingMatc"
+  "hResult_MemberMissingAnchoredPhoneNumber"
+  "\020y\022.\n*k_EStartFindingMatchResult_NotMemb"
+  "erOfClan\020z\022;\n7k_EStartFindingMatchResult"
+  "_CoachesChallengeBadPartySize\020{\022A\n=k_ESt"
+  "artFindingMatchResult_CoachesChallengeRe"
+  "quirementsNotMet\020|\0224\n0k_EStartFindingMat"
+  "chResult_InvalidRoleSelections\020}\0225\n1k_ES"
+  "tartFindingMatchResult_PhoneNumberDiscre"
+  "pancy\020~\022,\n(k_EStartFindingMatchResult_No"
+  "QueuePoints\020\177\0229\n4k_EStartFindingMatchRes"
+  "ult_MemberMissingGauntletFlag\020\200\001\0227\n2k_ES"
+  "tartFindingMatchResult_MemberGauntletToo"
+  "Recent\020\201\001\0225\n0k_EStartFindingMatchResult_"
+  "DifficultyNotUnlocked\020\202\001\0228\n3k_EStartFind"
+  "ingMatchResult_CoachesNotAllowedInParty\020"
+  "\203\001\022/\n*k_EStartFindingMatchResult_Matchma"
+  "kingBusy\020\204\001\0220\n+k_EStartFindingMatchResul"
+  "t_SteamChinaBanned\020\205\001\022;\n6k_EStartFinding"
+  "MatchResult_SteamChinaInvalidMixedParty\020"
+  "\206\001\0224\n/k_EStartFindingMatchResult_Restric"
+  "tedFromRanked\020\207\001\0223\n.k_EStartFindingMatch"
+  "Result_RankPreventsParties\020\210\001\0226\n1k_EStar"
+  "tFindingMatchResult_RegisteredNameRequir"
+  "ed\020\211\001"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto_deps[5] = {
   &::descriptor_table_base_5fgcmessages_2eproto,
@@ -2299,7 +2303,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fgcmessages_5
 };
 static ::_pbi::once_flag descriptor_table_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto = {
-    false, false, 11687, descriptor_table_protodef_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto,
+    false, false, 11725, descriptor_table_protodef_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto,
     "dota_gcmessages_client_match_management.proto",
     &descriptor_table_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto_once, descriptor_table_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto_deps, 5, 62,
     schemas, file_default_instances, TableStruct_dota_5fgcmessages_5fclient_5fmatch_5fmanagement_2eproto::offsets,
@@ -2375,19 +2379,19 @@ class CMsgStartFindingMatch::_Internal {
     (*has_bits)[0] |= 1u;
   }
   static void set_has_matchgroups(HasBits* has_bits) {
-    (*has_bits)[0] |= 262144u;
+    (*has_bits)[0] |= 524288u;
   }
   static void set_has_client_version(HasBits* has_bits) {
     (*has_bits)[0] |= 8u;
   }
   static void set_has_game_modes(HasBits* has_bits) {
-    (*has_bits)[0] |= 524288u;
+    (*has_bits)[0] |= 1048576u;
   }
   static void set_has_match_type(HasBits* has_bits) {
     (*has_bits)[0] |= 16u;
   }
   static void set_has_matchlanguages(HasBits* has_bits) {
-    (*has_bits)[0] |= 131072u;
+    (*has_bits)[0] |= 262144u;
   }
   static void set_has_team_id(HasBits* has_bits) {
     (*has_bits)[0] |= 32u;
@@ -2432,6 +2436,9 @@ class CMsgStartFindingMatch::_Internal {
   static void set_has_bot_script_index_mask(HasBits* has_bits) {
     (*has_bits)[0] |= 65536u;
   }
+  static void set_has_custom_game_difficulty_level(HasBits* has_bits) {
+    (*has_bits)[0] |= 131072u;
+  }
 };
 
 const ::CMsgClientPingData&
@@ -2471,6 +2478,7 @@ CMsgStartFindingMatch::CMsgStartFindingMatch(const CMsgStartFindingMatch& from)
     , decltype(_impl_.custom_game_difficulty_mask_){}
     , decltype(_impl_.bot_difficulty_mask_){}
     , decltype(_impl_.bot_script_index_mask_){}
+    , decltype(_impl_.custom_game_difficulty_level_){}
     , decltype(_impl_.matchlanguages_){}
     , decltype(_impl_.matchgroups_){}
     , decltype(_impl_.game_modes_){}};
@@ -2525,6 +2533,7 @@ inline void CMsgStartFindingMatch::SharedCtor(
     , decltype(_impl_.custom_game_difficulty_mask_){0u}
     , decltype(_impl_.bot_difficulty_mask_){0u}
     , decltype(_impl_.bot_script_index_mask_){0u}
+    , decltype(_impl_.custom_game_difficulty_level_){0u}
     , decltype(_impl_.matchlanguages_){4294967295u}
     , decltype(_impl_.matchgroups_){4294967295u}
     , decltype(_impl_.game_modes_){4294967295u}
@@ -2588,8 +2597,10 @@ void CMsgStartFindingMatch::Clear() {
         reinterpret_cast<char*>(&_impl_.bot_difficulty_mask_) -
         reinterpret_cast<char*>(&_impl_.steam_clan_account_id_)) + sizeof(_impl_.bot_difficulty_mask_));
   }
-  if (cached_has_bits & 0x000f0000u) {
-    _impl_.bot_script_index_mask_ = 0u;
+  if (cached_has_bits & 0x001f0000u) {
+    ::memset(&_impl_.bot_script_index_mask_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.custom_game_difficulty_level_) -
+        reinterpret_cast<char*>(&_impl_.bot_script_index_mask_)) + sizeof(_impl_.custom_game_difficulty_level_));
     _impl_.matchlanguages_ = 4294967295u;
     _impl_.matchgroups_ = 4294967295u;
     _impl_.game_modes_ = 4294967295u;
@@ -2798,6 +2809,15 @@ const char* CMsgStartFindingMatch::_InternalParse(const char* ptr, ::_pbi::Parse
         } else
           goto handle_unusual;
         continue;
+      // optional uint32 custom_game_difficulty_level = 24;
+      case 24:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 192)) {
+          _Internal::set_has_custom_game_difficulty_level(&has_bits);
+          _impl_.custom_game_difficulty_level_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -2840,7 +2860,7 @@ uint8_t* CMsgStartFindingMatch::_InternalSerialize(
   }
 
   // optional uint32 matchgroups = 2 [default = 4294967295];
-  if (cached_has_bits & 0x00040000u) {
+  if (cached_has_bits & 0x00080000u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_matchgroups(), target);
   }
@@ -2852,7 +2872,7 @@ uint8_t* CMsgStartFindingMatch::_InternalSerialize(
   }
 
   // optional uint32 game_modes = 4 [default = 4294967295];
-  if (cached_has_bits & 0x00080000u) {
+  if (cached_has_bits & 0x00100000u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(4, this->_internal_game_modes(), target);
   }
@@ -2865,7 +2885,7 @@ uint8_t* CMsgStartFindingMatch::_InternalSerialize(
   }
 
   // optional uint32 matchlanguages = 7 [default = 4294967295];
-  if (cached_has_bits & 0x00020000u) {
+  if (cached_has_bits & 0x00040000u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(7, this->_internal_matchlanguages(), target);
   }
@@ -2958,6 +2978,12 @@ uint8_t* CMsgStartFindingMatch::_InternalSerialize(
   if (cached_has_bits & 0x00010000u) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(23, this->_internal_bot_script_index_mask(), target);
+  }
+
+  // optional uint32 custom_game_difficulty_level = 24;
+  if (cached_has_bits & 0x00020000u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(24, this->_internal_custom_game_difficulty_level(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -3077,7 +3103,7 @@ size_t CMsgStartFindingMatch::ByteSizeLong() const {
     }
 
   }
-  if (cached_has_bits & 0x000f0000u) {
+  if (cached_has_bits & 0x001f0000u) {
     // optional uint32 bot_script_index_mask = 23;
     if (cached_has_bits & 0x00010000u) {
       total_size += 2 +
@@ -3085,18 +3111,25 @@ size_t CMsgStartFindingMatch::ByteSizeLong() const {
           this->_internal_bot_script_index_mask());
     }
 
-    // optional uint32 matchlanguages = 7 [default = 4294967295];
+    // optional uint32 custom_game_difficulty_level = 24;
     if (cached_has_bits & 0x00020000u) {
+      total_size += 2 +
+        ::_pbi::WireFormatLite::UInt32Size(
+          this->_internal_custom_game_difficulty_level());
+    }
+
+    // optional uint32 matchlanguages = 7 [default = 4294967295];
+    if (cached_has_bits & 0x00040000u) {
       total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_matchlanguages());
     }
 
     // optional uint32 matchgroups = 2 [default = 4294967295];
-    if (cached_has_bits & 0x00040000u) {
+    if (cached_has_bits & 0x00080000u) {
       total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_matchgroups());
     }
 
     // optional uint32 game_modes = 4 [default = 4294967295];
-    if (cached_has_bits & 0x00080000u) {
+    if (cached_has_bits & 0x00100000u) {
       total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_game_modes());
     }
 
@@ -3175,17 +3208,20 @@ void CMsgStartFindingMatch::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, 
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x000f0000u) {
+  if (cached_has_bits & 0x001f0000u) {
     if (cached_has_bits & 0x00010000u) {
       _this->_impl_.bot_script_index_mask_ = from._impl_.bot_script_index_mask_;
     }
     if (cached_has_bits & 0x00020000u) {
-      _this->_impl_.matchlanguages_ = from._impl_.matchlanguages_;
+      _this->_impl_.custom_game_difficulty_level_ = from._impl_.custom_game_difficulty_level_;
     }
     if (cached_has_bits & 0x00040000u) {
-      _this->_impl_.matchgroups_ = from._impl_.matchgroups_;
+      _this->_impl_.matchlanguages_ = from._impl_.matchlanguages_;
     }
     if (cached_has_bits & 0x00080000u) {
+      _this->_impl_.matchgroups_ = from._impl_.matchgroups_;
+    }
+    if (cached_has_bits & 0x00100000u) {
       _this->_impl_.game_modes_ = from._impl_.game_modes_;
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -3219,8 +3255,8 @@ void CMsgStartFindingMatch::InternalSwap(CMsgStartFindingMatch* other) {
       &other->_impl_.game_language_name_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CMsgStartFindingMatch, _impl_.bot_script_index_mask_)
-      + sizeof(CMsgStartFindingMatch::_impl_.bot_script_index_mask_)
+      PROTOBUF_FIELD_OFFSET(CMsgStartFindingMatch, _impl_.custom_game_difficulty_level_)
+      + sizeof(CMsgStartFindingMatch::_impl_.custom_game_difficulty_level_)
       - PROTOBUF_FIELD_OFFSET(CMsgStartFindingMatch, _impl_.ping_data_)>(
           reinterpret_cast<char*>(&_impl_.ping_data_),
           reinterpret_cast<char*>(&other->_impl_.ping_data_));

@@ -677,7 +677,8 @@ PROTOBUF_CONSTEXPR CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::CDOTAMatc
   , /*decltype(_impl_.abilities_)*/0u
   , /*decltype(_impl_.wards_)*/0u
   , /*decltype(_impl_.other_)*/0u
-  , /*decltype(_impl_.summons_)*/0u} {}
+  , /*decltype(_impl_.summons_)*/0u
+  , /*decltype(_impl_.midas_)*/0u} {}
 struct CDOTAMatchPrivateMetadata_Team_Player_GoldReceivedDefaultTypeInternal {
   PROTOBUF_CONSTEXPR CDOTAMatchPrivateMetadata_Team_Player_GoldReceivedDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -1573,6 +1574,7 @@ const uint32_t TableStruct_dota_5fmatch_5fmetadata_2eproto::offsets[] PROTOBUF_S
   PROTOBUF_FIELD_OFFSET(::CDOTAMatchPrivateMetadata_Team_Player_GoldReceived, _impl_.wards_),
   PROTOBUF_FIELD_OFFSET(::CDOTAMatchPrivateMetadata_Team_Player_GoldReceived, _impl_.other_),
   PROTOBUF_FIELD_OFFSET(::CDOTAMatchPrivateMetadata_Team_Player_GoldReceived, _impl_.summons_),
+  PROTOBUF_FIELD_OFFSET(::CDOTAMatchPrivateMetadata_Team_Player_GoldReceived, _impl_.midas_),
   0,
   1,
   2,
@@ -1582,6 +1584,7 @@ const uint32_t TableStruct_dota_5fmatch_5fmetadata_2eproto::offsets[] PROTOBUF_S
   6,
   7,
   8,
+  9,
   PROTOBUF_FIELD_OFFSET(::CDOTAMatchPrivateMetadata_Team_Player_XPReceived, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CDOTAMatchPrivateMetadata_Team_Player_XPReceived, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1846,19 +1849,19 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 592, 601, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player_CombatSegment)},
   { 604, 614, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player_BuffRecord_ByHeroTarget)},
   { 618, 627, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player_BuffRecord)},
-  { 630, 645, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player_GoldReceived)},
-  { 654, 668, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player_XPReceived)},
-  { 676, 696, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player)},
-  { 710, 720, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Building)},
-  { 724, 733, -1, sizeof(::CDOTAMatchPrivateMetadata_Team)},
-  { 736, 750, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageContributionRecord)},
-  { 758, 772, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageMitigationRecord)},
-  { 780, 794, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingContributionRecord)},
-  { 802, 816, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingReductionRecord)},
-  { 824, 833, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_KillingBlow)},
-  { 836, 847, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_Dispel)},
-  { 852, 865, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment)},
-  { 872, -1, -1, sizeof(::CDOTAMatchPrivateMetadata)},
+  { 630, 646, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player_GoldReceived)},
+  { 656, 670, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player_XPReceived)},
+  { 678, 698, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Player)},
+  { 712, 722, -1, sizeof(::CDOTAMatchPrivateMetadata_Team_Building)},
+  { 726, 735, -1, sizeof(::CDOTAMatchPrivateMetadata_Team)},
+  { 738, 752, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageContributionRecord)},
+  { 760, 774, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageMitigationRecord)},
+  { 782, 796, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingContributionRecord)},
+  { 804, 818, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingReductionRecord)},
+  { 826, 835, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_KillingBlow)},
+  { 838, 849, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment_Dispel)},
+  { 854, 867, -1, sizeof(::CDOTAMatchPrivateMetadata_ContributionsCombatSegment)},
+  { 874, -1, -1, sizeof(::CDOTAMatchPrivateMetadata)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -2088,7 +2091,7 @@ const char descriptor_table_protodef_dota_5fmatch_5fmetadata_2eproto[] PROTOBUF_
   "s\030\002 \001(\r\022\023\n\013player_slot\030\003 \001(\r\032{\n\003Tip\022\032\n\022s"
   "ource_player_slot\030\001 \001(\r\022\032\n\022target_player"
   "_slot\030\002 \001(\r\022\022\n\ntip_amount\030\003 \001(\r\022(\n\010event"
-  "_id\030\004 \001(\0162\007.EEvent:\rEVENT_ID_NONE\"\255!\n\031CD"
+  "_id\030\004 \001(\0162\007.EEvent:\rEVENT_ID_NONE\"\274!\n\031CD"
   "OTAMatchPrivateMetadata\022.\n\005teams\030\001 \003(\0132\037"
   ".CDOTAMatchPrivateMetadata.Team\022\035\n\025graph"
   "_win_probability\030\002 \003(\002\022;\n\014string_names\030\003"
@@ -2096,11 +2099,11 @@ const char descriptor_table_protodef_dota_5fmatch_5fmetadata_2eproto[] PROTOBUF_
   "ame\022L\n\rcontributions\030\004 \003(\01325.CDOTAMatchP"
   "rivateMetadata.ContributionsCombatSegmen"
   "t\022\037\n\027contribution_unit_names\030\005 \003(\t\032&\n\nSt"
-  "ringName\022\n\n\002id\030\001 \001(\r\022\014\n\004name\030\002 \001(\t\032\271\020\n\004T"
+  "ringName\022\n\n\002id\030\001 \001(\r\022\014\n\004name\030\002 \001(\t\032\310\020\n\004T"
   "eam\022\021\n\tdota_team\030\001 \001(\r\0227\n\007players\030\002 \003(\0132"
   "&.CDOTAMatchPrivateMetadata.Team.Player\022"
   ";\n\tbuildings\030\003 \003(\0132(.CDOTAMatchPrivateMe"
-  "tadata.Team.Building\032\300\016\n\006Player\022\023\n\013playe"
+  "tadata.Team.Building\032\317\016\n\006Player\022\023\n\013playe"
   "r_slot\030\002 \001(\r\022\027\n\017position_stream\030\003 \001(\014\022M\n"
   "\017combat_segments\030\004 \003(\01324.CDOTAMatchPriva"
   "teMetadata.Team.Player.CombatSegment\022\031\n\021"
@@ -2138,67 +2141,68 @@ const char descriptor_table_protodef_dota_5fmatch_5fmetadata_2eproto[] PROTOBUF_
   "vateMetadata.Team.Player.BuffRecord.ByHe"
   "roTarget\032d\n\014ByHeroTarget\022\017\n\007hero_id\030\001 \001("
   "\005\022\030\n\020elapsed_duration\030\002 \001(\002\022\021\n\tis_hidden"
-  "\030\003 \001(\010\022\026\n\016instance_count\030\004 \001(\005\032\251\001\n\014GoldR"
+  "\030\003 \001(\010\022\026\n\016instance_count\030\004 \001(\005\032\270\001\n\014GoldR"
   "eceived\022\r\n\005creep\030\001 \001(\r\022\016\n\006heroes\030\002 \001(\r\022\024"
   "\n\014bounty_runes\030\003 \001(\r\022\017\n\007passive\030\004 \001(\r\022\021\n"
   "\tbuildings\030\005 \001(\r\022\021\n\tabilities\030\006 \001(\r\022\r\n\005w"
   "ards\030\007 \001(\r\022\r\n\005other\030\010 \001(\r\022\017\n\007summons\030\t \001"
-  "(\r\032\232\001\n\nXPReceived\022\r\n\005creep\030\001 \001(\r\022\016\n\006hero"
-  "es\030\002 \001(\r\022\016\n\006roshan\030\003 \001(\r\022\031\n\021tome_of_know"
-  "ledge\030\004 \001(\r\022\017\n\007outpost\030\005 \001(\r\022\r\n\005other\030\006 "
-  "\001(\r\022\021\n\tabilities\030\007 \001(\r\022\017\n\007summons\030\010 \001(\r\032"
-  "e\n\010Building\022\021\n\tunit_name\030\001 \001(\t\022\030\n\020positi"
-  "on_quant_x\030\002 \001(\r\022\030\n\020position_quant_y\030\003 \001"
-  "(\r\022\022\n\ndeath_time\030\004 \001(\002\032\260\016\n\032Contributions"
-  "CombatSegment\022\021\n\tgame_time\030\001 \001(\005\022l\n\024dama"
-  "ge_contributions\030\002 \003(\0132N.CDOTAMatchPriva"
-  "teMetadata.ContributionsCombatSegment.Da"
-  "mageContributionRecord\022h\n\022damage_mitigat"
-  "ions\030\003 \003(\0132L.CDOTAMatchPrivateMetadata.C"
-  "ontributionsCombatSegment.DamageMitigati"
-  "onRecord\022n\n\025healing_contributions\030\004 \003(\0132"
-  "O.CDOTAMatchPrivateMetadata.Contribution"
-  "sCombatSegment.HealingContributionRecord"
-  "\022h\n\022healing_reductions\030\005 \003(\0132L.CDOTAMatc"
+  "(\r\022\r\n\005midas\030\n \001(\r\032\232\001\n\nXPReceived\022\r\n\005cree"
+  "p\030\001 \001(\r\022\016\n\006heroes\030\002 \001(\r\022\016\n\006roshan\030\003 \001(\r\022"
+  "\031\n\021tome_of_knowledge\030\004 \001(\r\022\017\n\007outpost\030\005 "
+  "\001(\r\022\r\n\005other\030\006 \001(\r\022\021\n\tabilities\030\007 \001(\r\022\017\n"
+  "\007summons\030\010 \001(\r\032e\n\010Building\022\021\n\tunit_name\030"
+  "\001 \001(\t\022\030\n\020position_quant_x\030\002 \001(\r\022\030\n\020posit"
+  "ion_quant_y\030\003 \001(\r\022\022\n\ndeath_time\030\004 \001(\002\032\260\016"
+  "\n\032ContributionsCombatSegment\022\021\n\tgame_tim"
+  "e\030\001 \001(\005\022l\n\024damage_contributions\030\002 \003(\0132N."
+  "CDOTAMatchPrivateMetadata.ContributionsC"
+  "ombatSegment.DamageContributionRecord\022h\n"
+  "\022damage_mitigations\030\003 \003(\0132L.CDOTAMatchPr"
+  "ivateMetadata.ContributionsCombatSegment"
+  ".DamageMitigationRecord\022n\n\025healing_contr"
+  "ibutions\030\004 \003(\0132O.CDOTAMatchPrivateMetada"
+  "ta.ContributionsCombatSegment.HealingCon"
+  "tributionRecord\022h\n\022healing_reductions\030\005 "
+  "\003(\0132L.CDOTAMatchPrivateMetadata.Contribu"
+  "tionsCombatSegment.HealingReductionRecor"
+  "d\022X\n\rkilling_blows\030\006 \003(\0132A.CDOTAMatchPri"
+  "vateMetadata.ContributionsCombatSegment."
+  "KillingBlow\022M\n\007dispels\030\007 \003(\0132<.CDOTAMatc"
   "hPrivateMetadata.ContributionsCombatSegm"
-  "ent.HealingReductionRecord\022X\n\rkilling_bl"
-  "ows\030\006 \003(\0132A.CDOTAMatchPrivateMetadata.Co"
-  "ntributionsCombatSegment.KillingBlow\022M\n\007"
-  "dispels\030\007 \003(\0132<.CDOTAMatchPrivateMetadat"
-  "a.ContributionsCombatSegment.Dispel\032\350\001\n\030"
-  "DamageContributionRecord\022\037\n\023attacker_abi"
-  "lity_id\030\001 \001(\005:\002-1\022\030\n\020attacker_hero_id\030\002 "
-  "\001(\005\022\026\n\016target_hero_id\030\003 \001(\005\022\"\n\026contribut"
-  "or_ability_id\030\004 \001(\005:\002-1\022\033\n\023contributor_h"
-  "ero_id\030\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001("
-  "\r\022\033\n\023attacker_unit_index\030\010 \001(\r\032\346\001\n\026Damag"
-  "eMitigationRecord\022\037\n\023attacker_ability_id"
-  "\030\001 \001(\005:\002-1\022\030\n\020attacker_hero_id\030\002 \001(\005\022\026\n\016"
-  "target_hero_id\030\003 \001(\005\022\"\n\026contributor_abil"
-  "ity_id\030\004 \001(\005:\002-1\022\033\n\023contributor_hero_id\030"
-  "\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\022\033\n\023at"
-  "tacker_unit_index\030\010 \001(\r\032\351\001\n\031HealingContr"
-  "ibutionRecord\022\037\n\023attacker_ability_id\030\001 \001"
-  "(\005:\002-1\022\030\n\020attacker_hero_id\030\002 \001(\005\022\026\n\016targ"
-  "et_hero_id\030\003 \001(\005\022\"\n\026contributor_ability_"
-  "id\030\004 \001(\005:\002-1\022\033\n\023contributor_hero_id\030\005 \001("
-  "\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\022\033\n\023attack"
-  "er_unit_index\030\010 \001(\r\032\346\001\n\026HealingReduction"
-  "Record\022\037\n\023attacker_ability_id\030\001 \001(\005:\002-1\022"
-  "\030\n\020attacker_hero_id\030\002 \001(\005\022\026\n\016target_hero"
-  "_id\030\003 \001(\005\022\"\n\026contributor_ability_id\030\004 \001("
-  "\005:\002-1\022\033\n\023contributor_hero_id\030\005 \001(\005\022\r\n\005va"
-  "lue\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\022\033\n\023attacker_unit"
-  "_index\030\010 \001(\r\032a\n\013KillingBlow\022\030\n\020attacker_"
-  "hero_id\030\001 \001(\005\022\026\n\016target_hero_id\030\002 \001(\005\022 \n"
-  "\024inflictor_ability_id\030\003 \001(\005:\002-1\032\227\001\n\006Disp"
-  "el\022\030\n\020attacker_hero_id\030\001 \001(\005\022\026\n\016target_h"
+  "ent.Dispel\032\350\001\n\030DamageContributionRecord\022"
+  "\037\n\023attacker_ability_id\030\001 \001(\005:\002-1\022\030\n\020atta"
+  "cker_hero_id\030\002 \001(\005\022\026\n\016target_hero_id\030\003 \001"
+  "(\005\022\"\n\026contributor_ability_id\030\004 \001(\005:\002-1\022\033"
+  "\n\023contributor_hero_id\030\005 \001(\005\022\r\n\005value\030\006 \001"
+  "(\r\022\014\n\004type\030\007 \001(\r\022\033\n\023attacker_unit_index\030"
+  "\010 \001(\r\032\346\001\n\026DamageMitigationRecord\022\037\n\023atta"
+  "cker_ability_id\030\001 \001(\005:\002-1\022\030\n\020attacker_he"
+  "ro_id\030\002 \001(\005\022\026\n\016target_hero_id\030\003 \001(\005\022\"\n\026c"
+  "ontributor_ability_id\030\004 \001(\005:\002-1\022\033\n\023contr"
+  "ibutor_hero_id\030\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004t"
+  "ype\030\007 \001(\r\022\033\n\023attacker_unit_index\030\010 \001(\r\032\351"
+  "\001\n\031HealingContributionRecord\022\037\n\023attacker"
+  "_ability_id\030\001 \001(\005:\002-1\022\030\n\020attacker_hero_i"
+  "d\030\002 \001(\005\022\026\n\016target_hero_id\030\003 \001(\005\022\"\n\026contr"
+  "ibutor_ability_id\030\004 \001(\005:\002-1\022\033\n\023contribut"
+  "or_hero_id\030\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030"
+  "\007 \001(\r\022\033\n\023attacker_unit_index\030\010 \001(\r\032\346\001\n\026H"
+  "ealingReductionRecord\022\037\n\023attacker_abilit"
+  "y_id\030\001 \001(\005:\002-1\022\030\n\020attacker_hero_id\030\002 \001(\005"
+  "\022\026\n\016target_hero_id\030\003 \001(\005\022\"\n\026contributor_"
+  "ability_id\030\004 \001(\005:\002-1\022\033\n\023contributor_hero"
+  "_id\030\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\022\033"
+  "\n\023attacker_unit_index\030\010 \001(\r\032a\n\013KillingBl"
+  "ow\022\030\n\020attacker_hero_id\030\001 \001(\005\022\026\n\016target_h"
   "ero_id\030\002 \001(\005\022 \n\024inflictor_ability_id\030\003 \001"
-  "(\005:\002-1\022\037\n\023modifier_ability_id\030\004 \001(\005:\002-1\022"
-  "\030\n\020duration_reduced\030\005 \001(\002*y\n\035EPlayerInve"
-  "ntorySnapshotFlags\022,\n(EPlayerInventorySn"
-  "apshotFlags_HasScepter\020\001\022*\n&EPlayerInven"
-  "torySnapshotFlags_HasShard\020\002"
+  "(\005:\002-1\032\227\001\n\006Dispel\022\030\n\020attacker_hero_id\030\001 "
+  "\001(\005\022\026\n\016target_hero_id\030\002 \001(\005\022 \n\024inflictor"
+  "_ability_id\030\003 \001(\005:\002-1\022\037\n\023modifier_abilit"
+  "y_id\030\004 \001(\005:\002-1\022\030\n\020duration_reduced\030\005 \001(\002"
+  "*y\n\035EPlayerInventorySnapshotFlags\022,\n(EPl"
+  "ayerInventorySnapshotFlags_HasScepter\020\001\022"
+  "*\n&EPlayerInventorySnapshotFlags_HasShar"
+  "d\020\002"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fmatch_5fmetadata_2eproto_deps[10] = {
   &::descriptor_table_base_5fgcmessages_2eproto,
@@ -2214,7 +2218,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fmatch_5fmeta
 };
 static ::_pbi::once_flag descriptor_table_dota_5fmatch_5fmetadata_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_dota_5fmatch_5fmetadata_2eproto = {
-    false, false, 11508, descriptor_table_protodef_dota_5fmatch_5fmetadata_2eproto,
+    false, false, 11523, descriptor_table_protodef_dota_5fmatch_5fmetadata_2eproto,
     "dota_match_metadata.proto",
     &descriptor_table_dota_5fmatch_5fmetadata_2eproto_once, descriptor_table_dota_5fmatch_5fmetadata_2eproto_deps, 10, 46,
     schemas, file_default_instances, TableStruct_dota_5fmatch_5fmetadata_2eproto::offsets,
@@ -15019,6 +15023,9 @@ class CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_Internal {
   static void set_has_summons(HasBits* has_bits) {
     (*has_bits)[0] |= 256u;
   }
+  static void set_has_midas(HasBits* has_bits) {
+    (*has_bits)[0] |= 512u;
+  }
 };
 
 CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::CDOTAMatchPrivateMetadata_Team_Player_GoldReceived(::PROTOBUF_NAMESPACE_ID::Arena* arena,
@@ -15041,12 +15048,13 @@ CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::CDOTAMatchPrivateMetadata_Te
     , decltype(_impl_.abilities_){}
     , decltype(_impl_.wards_){}
     , decltype(_impl_.other_){}
-    , decltype(_impl_.summons_){}};
+    , decltype(_impl_.summons_){}
+    , decltype(_impl_.midas_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   ::memcpy(&_impl_.creep_, &from._impl_.creep_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.summons_) -
-    reinterpret_cast<char*>(&_impl_.creep_)) + sizeof(_impl_.summons_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.midas_) -
+    reinterpret_cast<char*>(&_impl_.creep_)) + sizeof(_impl_.midas_));
   // @@protoc_insertion_point(copy_constructor:CDOTAMatchPrivateMetadata.Team.Player.GoldReceived)
 }
 
@@ -15066,6 +15074,7 @@ inline void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::SharedCtor(
     , decltype(_impl_.wards_){0u}
     , decltype(_impl_.other_){0u}
     , decltype(_impl_.summons_){0u}
+    , decltype(_impl_.midas_){0u}
   };
 }
 
@@ -15098,7 +15107,11 @@ void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::Clear() {
         reinterpret_cast<char*>(&_impl_.other_) -
         reinterpret_cast<char*>(&_impl_.creep_)) + sizeof(_impl_.other_));
   }
-  _impl_.summons_ = 0u;
+  if (cached_has_bits & 0x00000300u) {
+    ::memset(&_impl_.summons_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.midas_) -
+        reinterpret_cast<char*>(&_impl_.summons_)) + sizeof(_impl_.midas_));
+  }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -15191,6 +15204,15 @@ const char* CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_InternalParse(c
         } else
           goto handle_unusual;
         continue;
+      // optional uint32 midas = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _Internal::set_has_midas(&has_bits);
+          _impl_.midas_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -15276,6 +15298,12 @@ uint8_t* CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(9, this->_internal_summons(), target);
   }
 
+  // optional uint32 midas = 10;
+  if (cached_has_bits & 0x00000200u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(10, this->_internal_midas(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -15335,11 +15363,18 @@ size_t CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::ByteSizeLong() const 
     }
 
   }
-  // optional uint32 summons = 9;
-  if (cached_has_bits & 0x00000100u) {
-    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_summons());
-  }
+  if (cached_has_bits & 0x00000300u) {
+    // optional uint32 summons = 9;
+    if (cached_has_bits & 0x00000100u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_summons());
+    }
 
+    // optional uint32 midas = 10;
+    if (cached_has_bits & 0x00000200u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_midas());
+    }
+
+  }
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -15386,8 +15421,14 @@ void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::MergeImpl(::PROTOBUF_NA
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x00000100u) {
-    _this->_internal_set_summons(from._internal_summons());
+  if (cached_has_bits & 0x00000300u) {
+    if (cached_has_bits & 0x00000100u) {
+      _this->_impl_.summons_ = from._impl_.summons_;
+    }
+    if (cached_has_bits & 0x00000200u) {
+      _this->_impl_.midas_ = from._impl_.midas_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -15408,8 +15449,8 @@ void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::InternalSwap(CDOTAMatch
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CDOTAMatchPrivateMetadata_Team_Player_GoldReceived, _impl_.summons_)
-      + sizeof(CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_impl_.summons_)
+      PROTOBUF_FIELD_OFFSET(CDOTAMatchPrivateMetadata_Team_Player_GoldReceived, _impl_.midas_)
+      + sizeof(CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_impl_.midas_)
       - PROTOBUF_FIELD_OFFSET(CDOTAMatchPrivateMetadata_Team_Player_GoldReceived, _impl_.creep_)>(
           reinterpret_cast<char*>(&_impl_.creep_),
           reinterpret_cast<char*>(&other->_impl_.creep_));

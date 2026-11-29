@@ -1114,7 +1114,7 @@ const char descriptor_table_protodef_networkbasetypes_2eproto[] PROTOBUF_SECTION
   "!\n\035net_SpawnGroup_ManifestUpdate\020\t\022\"\n\036ne"
   "t_SpawnGroup_SetCreationTick\020\013\022\031\n\025net_Sp"
   "awnGroup_Unload\020\014\022 \n\034net_SpawnGroup_Load"
-  "Completed\020\r\022\024\n\020net_DebugOverlay\020\017*\314\002\n\021Sp"
+  "Completed\020\r\022\024\n\020net_DebugOverlay\020\017*\360\002\n\021Sp"
   "awnGroupFlags_t\022\'\n#SPAWN_GROUP_LOAD_ENTI"
   "TIES_FROM_SAVE\020\001\022#\n\037SPAWN_GROUP_DONT_SPA"
   "WN_ENTITIES\020\002\022!\n\035SPAWN_GROUP_SYNCHRONOUS"
@@ -1123,8 +1123,9 @@ const char descriptor_table_protodef_networkbasetypes_2eproto[] PROTOBUF_SECTION
   "LY_ENTITIES\020\020\022\"\n\036SPAWN_GROUP_BLOCK_UNTIL"
   "_LOADED\020@\022$\n\037SPAWN_GROUP_LOAD_STREAMING_"
   "DATA\020\200\001\022\'\n\"SPAWN_GROUP_CREATE_NEW_SCENE_"
-  "WORLD\020\200\002:=\n\022maximum_size_bytes\022\037.google."
-  "protobuf.MessageOptions\030\320\206\003 \001(\005"
+  "WORLD\020\200\002\022\"\n\035SPAWN_GROUP_DONT_SAVE_RESTOR"
+  "E\020\200\004:=\n\022maximum_size_bytes\022\037.google.prot"
+  "obuf.MessageOptions\030\320\206\003 \001(\005"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_networkbasetypes_2eproto_deps[3] = {
   &::descriptor_table_google_2fprotobuf_2fdescriptor_2eproto,
@@ -1133,7 +1134,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_networkbasetypes_2e
 };
 static ::_pbi::once_flag descriptor_table_networkbasetypes_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_networkbasetypes_2eproto = {
-    false, false, 4671, descriptor_table_protodef_networkbasetypes_2eproto,
+    false, false, 4707, descriptor_table_protodef_networkbasetypes_2eproto,
     "networkbasetypes.proto",
     &descriptor_table_networkbasetypes_2eproto_once, descriptor_table_networkbasetypes_2eproto_deps, 3, 28,
     schemas, file_default_instances, TableStruct_networkbasetypes_2eproto::offsets,
@@ -1205,6 +1206,7 @@ bool SpawnGroupFlags_t_IsValid(int value) {
     case 64:
     case 128:
     case 256:
+    case 512:
       return true;
     default:
       return false;

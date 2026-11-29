@@ -1803,6 +1803,21 @@ struct CDOTAClientMsg_ChooseAbilityImbueDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CDOTAClientMsg_ChooseAbilityImbueDefaultTypeInternal _CDOTAClientMsg_ChooseAbilityImbue_default_instance_;
+PROTOBUF_CONSTEXPR CDOTAClientMsg_BrewmasterAssignScepterItem::CDOTAClientMsg_BrewmasterAssignScepterItem(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.brewling_)*/0
+  , /*decltype(_impl_.item_entindex_)*/-1} {}
+struct CDOTAClientMsg_BrewmasterAssignScepterItemDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CDOTAClientMsg_BrewmasterAssignScepterItemDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CDOTAClientMsg_BrewmasterAssignScepterItemDefaultTypeInternal() {}
+  union {
+    CDOTAClientMsg_BrewmasterAssignScepterItem _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CDOTAClientMsg_BrewmasterAssignScepterItemDefaultTypeInternal _CDOTAClientMsg_BrewmasterAssignScepterItem_default_instance_;
 PROTOBUF_CONSTEXPR CDOTAClientMsg_NetworkStats::CDOTAClientMsg_NetworkStats(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -1818,7 +1833,7 @@ struct CDOTAClientMsg_NetworkStatsDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CDOTAClientMsg_NetworkStatsDefaultTypeInternal _CDOTAClientMsg_NetworkStats_default_instance_;
-static ::_pb::Metadata file_level_metadata_dota_5fclientmessages_2eproto[120];
+static ::_pb::Metadata file_level_metadata_dota_5fclientmessages_2eproto[121];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_dota_5fclientmessages_2eproto[4];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_dota_5fclientmessages_2eproto = nullptr;
 
@@ -3036,6 +3051,16 @@ const uint32_t TableStruct_dota_5fclientmessages_2eproto::offsets[] PROTOBUF_SEC
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::CDOTAClientMsg_ChooseAbilityImbue, _impl_.ability_to_imbue_),
   0,
+  PROTOBUF_FIELD_OFFSET(::CDOTAClientMsg_BrewmasterAssignScepterItem, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CDOTAClientMsg_BrewmasterAssignScepterItem, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CDOTAClientMsg_BrewmasterAssignScepterItem, _impl_.brewling_),
+  PROTOBUF_FIELD_OFFSET(::CDOTAClientMsg_BrewmasterAssignScepterItem, _impl_.item_entindex_),
+  0,
+  1,
   PROTOBUF_FIELD_OFFSET(::CDOTAClientMsg_NetworkStats, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CDOTAClientMsg_NetworkStats, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -3167,7 +3192,8 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 1185, 1192, -1, sizeof(::CDOTAClientMsg_ChooseDeityBlessing)},
   { 1193, 1202, -1, sizeof(::CDOTAClientMsg_ChooseAghanimUpgrade)},
   { 1205, 1212, -1, sizeof(::CDOTAClientMsg_ChooseAbilityImbue)},
-  { 1213, 1221, -1, sizeof(::CDOTAClientMsg_NetworkStats)},
+  { 1213, 1221, -1, sizeof(::CDOTAClientMsg_BrewmasterAssignScepterItem)},
+  { 1223, 1231, -1, sizeof(::CDOTAClientMsg_NetworkStats)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -3290,6 +3316,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::_CDOTAClientMsg_ChooseDeityBlessing_default_instance_._instance,
   &::_CDOTAClientMsg_ChooseAghanimUpgrade_default_instance_._instance,
   &::_CDOTAClientMsg_ChooseAbilityImbue_default_instance_._instance,
+  &::_CDOTAClientMsg_BrewmasterAssignScepterItem_default_instance_._instance,
   &::_CDOTAClientMsg_NetworkStats_default_instance_._instance,
 };
 
@@ -3583,109 +3610,113 @@ const char descriptor_table_protodef_dota_5fclientmessages_2eproto[] PROTOBUF_SE
   "ooseAghanimUpgrade\022\022\n\naghanim_id\030\001 \001(\r\022\017"
   "\n\007scepter\030\002 \001(\010\022\033\n\017target_entindex\030\003 \001(\005"
   ":\002-1\"A\n!CDOTAClientMsg_ChooseAbilityImbu"
-  "e\022\034\n\020ability_to_imbue\030\001 \001(\005:\002-1\"I\n\033CDOTA"
-  "ClientMsg_NetworkStats\022\014\n\004tick\030\001 \001(\r\022\034\n\024"
-  "missed_snapshot_rate\030\002 \001(\002*\252\037\n\023EDotaClie"
-  "ntMessages\022\024\n\017DOTA_CM_MapLine\020\255\002\022\030\n\023DOTA"
-  "_CM_AspectRatio\020\256\002\022\024\n\017DOTA_CM_MapPing\020\257\002"
-  "\022\034\n\027DOTA_CM_UnitsAutoAttack\020\260\002\022\031\n\024DOTA_C"
-  "M_SearchString\020\263\002\022\022\n\rDOTA_CM_Pause\020\264\002\022\031\n"
-  "\024DOTA_CM_ShopViewMode\020\265\002\022\035\n\030DOTA_CM_SetU"
-  "nitShareFlag\020\266\002\022\030\n\023DOTA_CM_SwapRequest\020\267"
-  "\002\022\027\n\022DOTA_CM_SwapAccept\020\270\002\022\026\n\021DOTA_CM_Wo"
-  "rldLine\020\271\002\022\037\n\032DOTA_CM_RequestGraphUpdate"
-  "\020\272\002\022\026\n\021DOTA_CM_ItemAlert\020\273\002\022\026\n\021DOTA_CM_C"
-  "hatWheel\020\274\002\022\032\n\025DOTA_CM_SendStatPopup\020\275\002\022"
-  "\"\n\035DOTA_CM_BeginLastHitChallenge\020\276\002\022\033\n\026D"
-  "OTA_CM_UpdateQuickBuy\020\277\002\022\036\n\031DOTA_CM_Upda"
-  "teCoachListen\020\300\002\022\031\n\024DOTA_CM_CoachHUDPing"
-  "\020\301\002\022\027\n\022DOTA_CM_RecordVote\020\302\002\022&\n!DOTA_CM_"
-  "UnitsAutoAttackAfterSpell\020\303\002\022\036\n\031DOTA_CM_"
-  "WillPurchaseAlert\020\304\002\022\033\n\026DOTA_CM_PlayerSh"
-  "owCase\020\305\002\022!\n\034DOTA_CM_TeleportRequiresHal"
-  "t\020\306\002\022\035\n\030DOTA_CM_CameraZoomAmount\020\307\002\022%\n D"
-  "OTA_CM_BroadcasterUsingCamerman\020\310\002\0223\n.DO"
-  "TA_CM_BroadcasterUsingAssistedCameraOper"
-  "ator\020\311\002\022\033\n\026DOTA_CM_EnemyItemAlert\020\312\002\022\032\n\025"
-  "DOTA_CM_FreeInventory\020\313\002\022\036\n\031DOTA_CM_BuyB"
-  "ackStateAlert\020\314\002\022\032\n\025DOTA_CM_QuickBuyAler"
-  "t\020\315\002\022\033\n\026DOTA_CM_HeroStatueLike\020\316\002\022\032\n\025DOT"
-  "A_CM_ModifierAlert\020\317\002\022\037\n\032DOTA_CM_TeamSho"
-  "wcaseEditor\020\320\002\022\030\n\023DOTA_CM_HPManaAlert\020\321\002"
-  "\022\027\n\022DOTA_CM_GlyphAlert\020\322\002\022#\n\036DOTA_CM_Tea"
-  "mShowcaseClientData\020\323\002\022\035\n\030DOTA_CM_PlayTe"
-  "amShowcase\020\324\002\022\034\n\027DOTA_CM_EventCNY2015Cmd"
-  "\020\325\002\022#\n\036DOTA_CM_FillEmptySlotsWithBots\020\326\002"
-  "\022\025\n\020DOTA_CM_DemoHero\020\327\002\022$\n\037DOTA_CM_Abili"
-  "tyLearnModeToggled\020\330\002\022\034\n\027DOTA_CM_Ability"
-  "StartUse\020\331\002\022\034\n\027DOTA_CM_ChallengeSelect\020\332"
-  "\002\022\034\n\027DOTA_CM_ChallengeReroll\020\333\002\022\030\n\023DOTA_"
-  "CM_ClickedBuff\020\334\002\022\026\n\021DOTA_CM_CoinWager\020\335"
-  "\002\022\032\n\025DOTA_CM_ExecuteOrders\020\336\002\022\024\n\017DOTA_CM"
-  "_XPAlert\020\337\002\022\033\n\026DOTA_CM_EventPointsTip\020\341\002"
-  "\022\027\n\022DOTA_CM_KillMyHero\020\343\002\022\030\n\023DOTA_CM_Que"
-  "stStatus\020\344\002\022\035\n\030DOTA_CM_ToggleAutoattack\020"
-  "\345\002\022\033\n\026DOTA_CM_SpecialAbility\020\346\002\022\037\n\032DOTA_"
-  "CM_KillcamDamageTaken\020\347\002\022%\n DOTA_CM_SetE"
-  "nemyStartingPosition\020\350\002\022$\n\037DOTA_CM_SetDe"
-  "siredWardPlacement\020\351\002\022\025\n\020DOTA_CM_RollDic"
-  "e\020\352\002\022\025\n\020DOTA_CM_FlipCoin\020\353\002\022#\n\036DOTA_CM_R"
-  "equestItemSuggestions\020\354\002\022\034\n\027DOTA_CM_Make"
-  "TeamCaptain\020\355\002\022\033\n\026DOTA_CM_CoinWagerToken"
-  "\020\356\002\022\026\n\021DOTA_CM_RankWager\020\357\002\022!\n\034DOTA_CM_D"
-  "ismissAllStatPopups\020\360\002\022&\n!DOTA_CM_HelpTi"
-  "pSystemStateChanged\020\361\002\022 \n\033DOTA_CM_Channe"
-  "lRequiresHalt\020\362\002\022!\n\034DOTA_CM_RequestBulkC"
-  "ombatLog\020\363\002\022\'\n\"DOTA_CM_AbilityDraftReque"
-  "stAbility\020\364\002\022\036\n\031DOTA_CM_GuideSelectOptio"
-  "n\020\365\002\022\032\n\025DOTA_CM_GuideSelected\020\366\002\022\031\n\024DOTA"
-  "_CM_DamageReport\020\367\002\022\031\n\024DOTA_CM_SalutePla"
-  "yer\020\370\002\022\027\n\022DOTA_CM_SprayWheel\020\371\002\022\025\n\020DOTA_"
-  "CM_TipAlert\020\372\002\022\037\n\032DOTA_CM_EmptyTeleportA"
-  "lert\020\373\002\022\027\n\022DOTA_CM_RadarAlert\020\374\002\022\034\n\027DOTA"
-  "_CM_TalentTreeAlert\020\375\002\022 \n\033DOTA_CM_SetCav"
-  "ernMapVariant\020\376\002\022\033\n\026DOTA_CM_PauseGameOrd"
-  "er\020\377\002\022\'\n\"DOTA_CM_VersusScene_PlayerBehav"
-  "ior\020\200\003\022\031\n\024DOTA_CM_PlayerBounty\020\201\003\022\037\n\032DOT"
-  "A_CM_PlayerBountyCancel\020\202\003\022\037\n\032DOTA_CM_Em"
-  "ptyItemSlotAlert\020\204\003\022%\n DOTA_CM_AddOverwa"
-  "tchReportMarker\020\205\003\022\034\n\027DOTA_CM_AghsStatus"
-  "Alert\020\206\003\022\027\n\022DOTA_CM_PerfReport\020\207\003\022%\n DOT"
-  "A_CM_ContextualTips_Subscribe\020\211\003\022\030\n\023DOTA"
-  "_CM_ChatMessage\020\212\003\022*\n%DOTA_CM_AddCommuni"
-  "cationsReportMarker\020\213\003\022)\n$DOTA_CM_AddCom"
-  "municationsBlockMarker\020\214\003\022\035\n\030DOTA_CM_Neu"
-  "tralCampAlert\020\215\003\022\031\n\024DOTA_CM_DuelAccepted"
-  "\020\216\003\022\036\n\031DOTA_CM_ChooseNeutralItem\020\217\003\022\034\n\027D"
-  "OTA_CM_PlayerDraftPick\020\240\006\022\037\n\032DOTA_CM_Pla"
-  "yerDraftSuggest\020\241\006\022\"\n\035DOTA_CM_PlayerDraf"
-  "tPreferRole\020\242\006\022\"\n\035DOTA_CM_PlayerDraftPre"
-  "ferTeam\020\243\006\022\033\n\026DOTA_CM_ChatWheelAlert\020\244\006\022"
-  "\031\n\024DOTA_CM_AbilityAlert\020\245\006\022\035\n\030DOTA_CM_Al"
-  "lyAbilityAlert\020\246\006\022\027\n\022DOTA_CM_GiftPlayer\020"
-  "\247\006\022\031\n\024DOTA_CM_GiftEveryone\020\250\006\022(\n#DOTA_CM"
-  "_SelectOverworldTokenRewards\020\251\006\022\027\n\022DOTA_"
-  "CM_FacetAlert\020\252\006\022\030\n\023DOTA_CM_InnateAlert\020"
-  "\253\006\022\036\n\031DOTA_CM_SelectOverworldID\020\254\006\022\036\n\031DO"
-  "TA_CM_RerollNeutralItem\020\255\006\022\030\n\023DOTA_CM_Ro"
-  "shanTimer\020\256\006\022\"\n\035DOTA_CM_SuggestItemPrefe"
-  "rence\020\257\006\022\035\n\030DOTA_CM_CraftNeutralItem\020\260\006\022"
-  "!\n\034DOTA_CM_ChooseCraftedNeutral\020\261\006\022\027\n\022DO"
-  "TA_CM_TimerAlert\020\262\006\022\032\n\025DOTA_CM_MadstoneA"
-  "lert\020\263\006\022&\n!DOTA_CM_UpdateAutoCourierSett"
-  "ings\020\264\006\022\037\n\032DOTA_CM_AutoCourierExecute\020\265\006"
-  "\022\033\n\026DOTA_CM_QuickBuyAction\020\266\006\022+\n&DOTA_CM"
-  "_InteractionChannelsRequireHalt\020\267\006\022\037\n\032DO"
-  "TA_CM_SuggestItemRefresh\020\270\006\022&\n!DOTA_CM_S"
-  "uggestItemVariantRequest\020\271\006\022%\n DOTA_CM_S"
-  "uggestItemVariantSelect\020\272\006\022.\n)DOTA_CM_Mo"
-  "nsterHunter_SelectInvestigation\020\273\006\022$\n\037DO"
-  "TA_CM_MonsterHunter_HuntAlert\020\274\006\022/\n*DOTA"
-  "_CM_AbilitySpecificChannelRequiresHalt\020\275"
-  "\006\022\033\n\026DOTA_CM_TormentorTimer\020\276\006\022 \n\033DOTA_C"
-  "M_ChooseDeityBlessing\020\277\006\022!\n\034DOTA_CM_Choo"
-  "seAghanimUpgrade\020\300\006\022\037\n\032DOTA_CM_ChooseAbi"
-  "lityImbue\020\301\006\022\031\n\024DOTA_CM_NetworkStats\020\302\006"
+  "e\022\034\n\020ability_to_imbue\030\001 \001(\005:\002-1\"Y\n*CDOTA"
+  "ClientMsg_BrewmasterAssignScepterItem\022\020\n"
+  "\010brewling\030\001 \001(\005\022\031\n\ritem_entindex\030\002 \001(\005:\002"
+  "-1\"I\n\033CDOTAClientMsg_NetworkStats\022\014\n\004tic"
+  "k\030\001 \001(\r\022\034\n\024missed_snapshot_rate\030\002 \001(\002*\324\037"
+  "\n\023EDotaClientMessages\022\024\n\017DOTA_CM_MapLine"
+  "\020\255\002\022\030\n\023DOTA_CM_AspectRatio\020\256\002\022\024\n\017DOTA_CM"
+  "_MapPing\020\257\002\022\034\n\027DOTA_CM_UnitsAutoAttack\020\260"
+  "\002\022\031\n\024DOTA_CM_SearchString\020\263\002\022\022\n\rDOTA_CM_"
+  "Pause\020\264\002\022\031\n\024DOTA_CM_ShopViewMode\020\265\002\022\035\n\030D"
+  "OTA_CM_SetUnitShareFlag\020\266\002\022\030\n\023DOTA_CM_Sw"
+  "apRequest\020\267\002\022\027\n\022DOTA_CM_SwapAccept\020\270\002\022\026\n"
+  "\021DOTA_CM_WorldLine\020\271\002\022\037\n\032DOTA_CM_Request"
+  "GraphUpdate\020\272\002\022\026\n\021DOTA_CM_ItemAlert\020\273\002\022\026"
+  "\n\021DOTA_CM_ChatWheel\020\274\002\022\032\n\025DOTA_CM_SendSt"
+  "atPopup\020\275\002\022\"\n\035DOTA_CM_BeginLastHitChalle"
+  "nge\020\276\002\022\033\n\026DOTA_CM_UpdateQuickBuy\020\277\002\022\036\n\031D"
+  "OTA_CM_UpdateCoachListen\020\300\002\022\031\n\024DOTA_CM_C"
+  "oachHUDPing\020\301\002\022\027\n\022DOTA_CM_RecordVote\020\302\002\022"
+  "&\n!DOTA_CM_UnitsAutoAttackAfterSpell\020\303\002\022"
+  "\036\n\031DOTA_CM_WillPurchaseAlert\020\304\002\022\033\n\026DOTA_"
+  "CM_PlayerShowCase\020\305\002\022!\n\034DOTA_CM_Teleport"
+  "RequiresHalt\020\306\002\022\035\n\030DOTA_CM_CameraZoomAmo"
+  "unt\020\307\002\022%\n DOTA_CM_BroadcasterUsingCamerm"
+  "an\020\310\002\0223\n.DOTA_CM_BroadcasterUsingAssiste"
+  "dCameraOperator\020\311\002\022\033\n\026DOTA_CM_EnemyItemA"
+  "lert\020\312\002\022\032\n\025DOTA_CM_FreeInventory\020\313\002\022\036\n\031D"
+  "OTA_CM_BuyBackStateAlert\020\314\002\022\032\n\025DOTA_CM_Q"
+  "uickBuyAlert\020\315\002\022\033\n\026DOTA_CM_HeroStatueLik"
+  "e\020\316\002\022\032\n\025DOTA_CM_ModifierAlert\020\317\002\022\037\n\032DOTA"
+  "_CM_TeamShowcaseEditor\020\320\002\022\030\n\023DOTA_CM_HPM"
+  "anaAlert\020\321\002\022\027\n\022DOTA_CM_GlyphAlert\020\322\002\022#\n\036"
+  "DOTA_CM_TeamShowcaseClientData\020\323\002\022\035\n\030DOT"
+  "A_CM_PlayTeamShowcase\020\324\002\022\034\n\027DOTA_CM_Even"
+  "tCNY2015Cmd\020\325\002\022#\n\036DOTA_CM_FillEmptySlots"
+  "WithBots\020\326\002\022\025\n\020DOTA_CM_DemoHero\020\327\002\022$\n\037DO"
+  "TA_CM_AbilityLearnModeToggled\020\330\002\022\034\n\027DOTA"
+  "_CM_AbilityStartUse\020\331\002\022\034\n\027DOTA_CM_Challe"
+  "ngeSelect\020\332\002\022\034\n\027DOTA_CM_ChallengeReroll\020"
+  "\333\002\022\030\n\023DOTA_CM_ClickedBuff\020\334\002\022\026\n\021DOTA_CM_"
+  "CoinWager\020\335\002\022\032\n\025DOTA_CM_ExecuteOrders\020\336\002"
+  "\022\024\n\017DOTA_CM_XPAlert\020\337\002\022\033\n\026DOTA_CM_EventP"
+  "ointsTip\020\341\002\022\027\n\022DOTA_CM_KillMyHero\020\343\002\022\030\n\023"
+  "DOTA_CM_QuestStatus\020\344\002\022\035\n\030DOTA_CM_Toggle"
+  "Autoattack\020\345\002\022\033\n\026DOTA_CM_SpecialAbility\020"
+  "\346\002\022\037\n\032DOTA_CM_KillcamDamageTaken\020\347\002\022%\n D"
+  "OTA_CM_SetEnemyStartingPosition\020\350\002\022$\n\037DO"
+  "TA_CM_SetDesiredWardPlacement\020\351\002\022\025\n\020DOTA"
+  "_CM_RollDice\020\352\002\022\025\n\020DOTA_CM_FlipCoin\020\353\002\022#"
+  "\n\036DOTA_CM_RequestItemSuggestions\020\354\002\022\034\n\027D"
+  "OTA_CM_MakeTeamCaptain\020\355\002\022\033\n\026DOTA_CM_Coi"
+  "nWagerToken\020\356\002\022\026\n\021DOTA_CM_RankWager\020\357\002\022!"
+  "\n\034DOTA_CM_DismissAllStatPopups\020\360\002\022&\n!DOT"
+  "A_CM_HelpTipSystemStateChanged\020\361\002\022 \n\033DOT"
+  "A_CM_ChannelRequiresHalt\020\362\002\022!\n\034DOTA_CM_R"
+  "equestBulkCombatLog\020\363\002\022\'\n\"DOTA_CM_Abilit"
+  "yDraftRequestAbility\020\364\002\022\036\n\031DOTA_CM_Guide"
+  "SelectOption\020\365\002\022\032\n\025DOTA_CM_GuideSelected"
+  "\020\366\002\022\031\n\024DOTA_CM_DamageReport\020\367\002\022\031\n\024DOTA_C"
+  "M_SalutePlayer\020\370\002\022\027\n\022DOTA_CM_SprayWheel\020"
+  "\371\002\022\025\n\020DOTA_CM_TipAlert\020\372\002\022\037\n\032DOTA_CM_Emp"
+  "tyTeleportAlert\020\373\002\022\027\n\022DOTA_CM_RadarAlert"
+  "\020\374\002\022\034\n\027DOTA_CM_TalentTreeAlert\020\375\002\022 \n\033DOT"
+  "A_CM_SetCavernMapVariant\020\376\002\022\033\n\026DOTA_CM_P"
+  "auseGameOrder\020\377\002\022\'\n\"DOTA_CM_VersusScene_"
+  "PlayerBehavior\020\200\003\022\031\n\024DOTA_CM_PlayerBount"
+  "y\020\201\003\022\037\n\032DOTA_CM_PlayerBountyCancel\020\202\003\022\037\n"
+  "\032DOTA_CM_EmptyItemSlotAlert\020\204\003\022%\n DOTA_C"
+  "M_AddOverwatchReportMarker\020\205\003\022\034\n\027DOTA_CM"
+  "_AghsStatusAlert\020\206\003\022\027\n\022DOTA_CM_PerfRepor"
+  "t\020\207\003\022%\n DOTA_CM_ContextualTips_Subscribe"
+  "\020\211\003\022\030\n\023DOTA_CM_ChatMessage\020\212\003\022*\n%DOTA_CM"
+  "_AddCommunicationsReportMarker\020\213\003\022)\n$DOT"
+  "A_CM_AddCommunicationsBlockMarker\020\214\003\022\035\n\030"
+  "DOTA_CM_NeutralCampAlert\020\215\003\022\031\n\024DOTA_CM_D"
+  "uelAccepted\020\216\003\022\036\n\031DOTA_CM_ChooseNeutralI"
+  "tem\020\217\003\022\034\n\027DOTA_CM_PlayerDraftPick\020\240\006\022\037\n\032"
+  "DOTA_CM_PlayerDraftSuggest\020\241\006\022\"\n\035DOTA_CM"
+  "_PlayerDraftPreferRole\020\242\006\022\"\n\035DOTA_CM_Pla"
+  "yerDraftPreferTeam\020\243\006\022\033\n\026DOTA_CM_ChatWhe"
+  "elAlert\020\244\006\022\031\n\024DOTA_CM_AbilityAlert\020\245\006\022\035\n"
+  "\030DOTA_CM_AllyAbilityAlert\020\246\006\022\027\n\022DOTA_CM_"
+  "GiftPlayer\020\247\006\022\031\n\024DOTA_CM_GiftEveryone\020\250\006"
+  "\022(\n#DOTA_CM_SelectOverworldTokenRewards\020"
+  "\251\006\022\027\n\022DOTA_CM_FacetAlert\020\252\006\022\030\n\023DOTA_CM_I"
+  "nnateAlert\020\253\006\022\036\n\031DOTA_CM_SelectOverworld"
+  "ID\020\254\006\022\036\n\031DOTA_CM_RerollNeutralItem\020\255\006\022\030\n"
+  "\023DOTA_CM_RoshanTimer\020\256\006\022\"\n\035DOTA_CM_Sugge"
+  "stItemPreference\020\257\006\022\035\n\030DOTA_CM_CraftNeut"
+  "ralItem\020\260\006\022!\n\034DOTA_CM_ChooseCraftedNeutr"
+  "al\020\261\006\022\027\n\022DOTA_CM_TimerAlert\020\262\006\022\032\n\025DOTA_C"
+  "M_MadstoneAlert\020\263\006\022&\n!DOTA_CM_UpdateAuto"
+  "CourierSettings\020\264\006\022\037\n\032DOTA_CM_AutoCourie"
+  "rExecute\020\265\006\022\033\n\026DOTA_CM_QuickBuyAction\020\266\006"
+  "\022+\n&DOTA_CM_InteractionChannelsRequireHa"
+  "lt\020\267\006\022\037\n\032DOTA_CM_SuggestItemRefresh\020\270\006\022&"
+  "\n!DOTA_CM_SuggestItemVariantRequest\020\271\006\022%"
+  "\n DOTA_CM_SuggestItemVariantSelect\020\272\006\022.\n"
+  ")DOTA_CM_MonsterHunter_SelectInvestigati"
+  "on\020\273\006\022$\n\037DOTA_CM_MonsterHunter_HuntAlert"
+  "\020\274\006\022/\n*DOTA_CM_AbilitySpecificChannelReq"
+  "uiresHalt\020\275\006\022\033\n\026DOTA_CM_TormentorTimer\020\276"
+  "\006\022 \n\033DOTA_CM_ChooseDeityBlessing\020\277\006\022!\n\034D"
+  "OTA_CM_ChooseAghanimUpgrade\020\300\006\022\037\n\032DOTA_C"
+  "M_ChooseAbilityImbue\020\301\006\022\031\n\024DOTA_CM_Netwo"
+  "rkStats\020\302\006\022(\n#DOTA_CM_BrewmasterAssignSc"
+  "epterItem\020\303\006"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fclientmessages_2eproto_deps[3] = {
   &::descriptor_table_base_5fgcmessages_2eproto,
@@ -3694,9 +3725,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fclientmessag
 };
 static ::_pbi::once_flag descriptor_table_dota_5fclientmessages_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_dota_5fclientmessages_2eproto = {
-    false, false, 15679, descriptor_table_protodef_dota_5fclientmessages_2eproto,
+    false, false, 15812, descriptor_table_protodef_dota_5fclientmessages_2eproto,
     "dota_clientmessages.proto",
-    &descriptor_table_dota_5fclientmessages_2eproto_once, descriptor_table_dota_5fclientmessages_2eproto_deps, 3, 120,
+    &descriptor_table_dota_5fclientmessages_2eproto_once, descriptor_table_dota_5fclientmessages_2eproto_deps, 3, 121,
     schemas, file_default_instances, TableStruct_dota_5fclientmessages_2eproto::offsets,
     file_level_metadata_dota_5fclientmessages_2eproto, file_level_enum_descriptors_dota_5fclientmessages_2eproto,
     file_level_service_descriptors_dota_5fclientmessages_2eproto,
@@ -3928,6 +3959,7 @@ bool EDotaClientMessages_IsValid(int value) {
     case 832:
     case 833:
     case 834:
+    case 835:
       return true;
     default:
       return false;
@@ -31020,6 +31052,238 @@ void CDOTAClientMsg_ChooseAbilityImbue::InternalSwap(CDOTAClientMsg_ChooseAbilit
 
 // ===================================================================
 
+class CDOTAClientMsg_BrewmasterAssignScepterItem::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CDOTAClientMsg_BrewmasterAssignScepterItem>()._impl_._has_bits_);
+  static void set_has_brewling(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_item_entindex(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+CDOTAClientMsg_BrewmasterAssignScepterItem::CDOTAClientMsg_BrewmasterAssignScepterItem(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CDOTAClientMsg_BrewmasterAssignScepterItem)
+}
+CDOTAClientMsg_BrewmasterAssignScepterItem::CDOTAClientMsg_BrewmasterAssignScepterItem(const CDOTAClientMsg_BrewmasterAssignScepterItem& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CDOTAClientMsg_BrewmasterAssignScepterItem* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.brewling_){}
+    , decltype(_impl_.item_entindex_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.brewling_, &from._impl_.brewling_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.item_entindex_) -
+    reinterpret_cast<char*>(&_impl_.brewling_)) + sizeof(_impl_.item_entindex_));
+  // @@protoc_insertion_point(copy_constructor:CDOTAClientMsg_BrewmasterAssignScepterItem)
+}
+
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.brewling_){0}
+    , decltype(_impl_.item_entindex_){-1}
+  };
+}
+
+CDOTAClientMsg_BrewmasterAssignScepterItem::~CDOTAClientMsg_BrewmasterAssignScepterItem() {
+  // @@protoc_insertion_point(destructor:CDOTAClientMsg_BrewmasterAssignScepterItem)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CDOTAClientMsg_BrewmasterAssignScepterItem::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void CDOTAClientMsg_BrewmasterAssignScepterItem::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CDOTAClientMsg_BrewmasterAssignScepterItem::Clear() {
+// @@protoc_insertion_point(message_clear_start:CDOTAClientMsg_BrewmasterAssignScepterItem)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    _impl_.brewling_ = 0;
+    _impl_.item_entindex_ = -1;
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CDOTAClientMsg_BrewmasterAssignScepterItem::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional int32 brewling = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _Internal::set_has_brewling(&has_bits);
+          _impl_.brewling_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional int32 item_entindex = 2 [default = -1];
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _Internal::set_has_item_entindex(&has_bits);
+          _impl_.item_entindex_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CDOTAClientMsg_BrewmasterAssignScepterItem::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CDOTAClientMsg_BrewmasterAssignScepterItem)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional int32 brewling = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(1, this->_internal_brewling(), target);
+  }
+
+  // optional int32 item_entindex = 2 [default = -1];
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(2, this->_internal_item_entindex(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CDOTAClientMsg_BrewmasterAssignScepterItem)
+  return target;
+}
+
+size_t CDOTAClientMsg_BrewmasterAssignScepterItem::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CDOTAClientMsg_BrewmasterAssignScepterItem)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional int32 brewling = 1;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_brewling());
+    }
+
+    // optional int32 item_entindex = 2 [default = -1];
+    if (cached_has_bits & 0x00000002u) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_item_entindex());
+    }
+
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CDOTAClientMsg_BrewmasterAssignScepterItem::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CDOTAClientMsg_BrewmasterAssignScepterItem::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CDOTAClientMsg_BrewmasterAssignScepterItem::GetClassData() const { return &_class_data_; }
+
+
+void CDOTAClientMsg_BrewmasterAssignScepterItem::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CDOTAClientMsg_BrewmasterAssignScepterItem*>(&to_msg);
+  auto& from = static_cast<const CDOTAClientMsg_BrewmasterAssignScepterItem&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CDOTAClientMsg_BrewmasterAssignScepterItem)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_impl_.brewling_ = from._impl_.brewling_;
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.item_entindex_ = from._impl_.item_entindex_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CDOTAClientMsg_BrewmasterAssignScepterItem::CopyFrom(const CDOTAClientMsg_BrewmasterAssignScepterItem& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CDOTAClientMsg_BrewmasterAssignScepterItem)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CDOTAClientMsg_BrewmasterAssignScepterItem::IsInitialized() const {
+  return true;
+}
+
+void CDOTAClientMsg_BrewmasterAssignScepterItem::InternalSwap(CDOTAClientMsg_BrewmasterAssignScepterItem* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_.brewling_, other->_impl_.brewling_);
+  swap(_impl_.item_entindex_, other->_impl_.item_entindex_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CDOTAClientMsg_BrewmasterAssignScepterItem::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_dota_5fclientmessages_2eproto_getter, &descriptor_table_dota_5fclientmessages_2eproto_once,
+      file_level_metadata_dota_5fclientmessages_2eproto[119]);
+}
+
+// ===================================================================
+
 class CDOTAClientMsg_NetworkStats::_Internal {
  public:
   using HasBits = decltype(std::declval<CDOTAClientMsg_NetworkStats>()._impl_._has_bits_);
@@ -31252,7 +31516,7 @@ void CDOTAClientMsg_NetworkStats::InternalSwap(CDOTAClientMsg_NetworkStats* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CDOTAClientMsg_NetworkStats::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fclientmessages_2eproto_getter, &descriptor_table_dota_5fclientmessages_2eproto_once,
-      file_level_metadata_dota_5fclientmessages_2eproto[119]);
+      file_level_metadata_dota_5fclientmessages_2eproto[120]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -31732,6 +31996,10 @@ Arena::CreateMaybeMessage< ::CDOTAClientMsg_ChooseAghanimUpgrade >(Arena* arena)
 template<> PROTOBUF_NOINLINE ::CDOTAClientMsg_ChooseAbilityImbue*
 Arena::CreateMaybeMessage< ::CDOTAClientMsg_ChooseAbilityImbue >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CDOTAClientMsg_ChooseAbilityImbue >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CDOTAClientMsg_BrewmasterAssignScepterItem*
+Arena::CreateMaybeMessage< ::CDOTAClientMsg_BrewmasterAssignScepterItem >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CDOTAClientMsg_BrewmasterAssignScepterItem >(arena);
 }
 template<> PROTOBUF_NOINLINE ::CDOTAClientMsg_NetworkStats*
 Arena::CreateMaybeMessage< ::CDOTAClientMsg_NetworkStats >(Arena* arena) {

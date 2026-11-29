@@ -196,11 +196,12 @@ enum dotaunitorder_t : int {
   DOTA_UNIT_ORDER_MOVE_RELATIVE = 39,
   DOTA_UNIT_ORDER_CAST_TOGGLE_ALT = 40,
   DOTA_UNIT_ORDER_CONSUME_ITEM = 41,
-  DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL = 42
+  DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL = 42,
+  DOTA_UNIT_ORDER_INTERACT_WITH_TARGET = 43
 };
 bool dotaunitorder_t_IsValid(int value);
 constexpr dotaunitorder_t dotaunitorder_t_MIN = DOTA_UNIT_ORDER_NONE;
-constexpr dotaunitorder_t dotaunitorder_t_MAX = DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL;
+constexpr dotaunitorder_t dotaunitorder_t_MAX = DOTA_UNIT_ORDER_INTERACT_WITH_TARGET;
 constexpr int dotaunitorder_t_ARRAYSIZE = dotaunitorder_t_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* dotaunitorder_t_descriptor();

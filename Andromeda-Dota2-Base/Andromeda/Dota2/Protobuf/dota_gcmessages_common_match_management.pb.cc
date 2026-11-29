@@ -20,6 +20,21 @@ PROTOBUF_PRAGMA_INIT_SEG
 namespace _pb = ::PROTOBUF_NAMESPACE_ID;
 namespace _pbi = _pb::internal;
 
+PROTOBUF_CONSTEXPR CSODOTAPartyMember_EventGameLevel::CSODOTAPartyMember_EventGameLevel(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.event_id_)*/0
+  , /*decltype(_impl_.level_)*/0u} {}
+struct CSODOTAPartyMember_EventGameLevelDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CSODOTAPartyMember_EventGameLevelDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CSODOTAPartyMember_EventGameLevelDefaultTypeInternal() {}
+  union {
+    CSODOTAPartyMember_EventGameLevel _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CSODOTAPartyMember_EventGameLevelDefaultTypeInternal _CSODOTAPartyMember_EventGameLevel_default_instance_;
 PROTOBUF_CONSTEXPR CSODOTAPartyMember::CSODOTAPartyMember(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -29,6 +44,7 @@ PROTOBUF_CONSTEXPR CSODOTAPartyMember::CSODOTAPartyMember(
   , /*decltype(_impl_.region_ping_times_)*/{}
   , /*decltype(_impl_._region_ping_times_cached_byte_size_)*/{0}
   , /*decltype(_impl_.banned_hero_ids_)*/{}
+  , /*decltype(_impl_.event_game_levels_)*/{}
   , /*decltype(_impl_.region_ping_failed_bitmask_)*/uint64_t{0u}
   , /*decltype(_impl_.tourney_skill_level_)*/0u
   , /*decltype(_impl_.tourney_buyin_)*/0u
@@ -109,7 +125,8 @@ PROTOBUF_CONSTEXPR CSODOTAParty::CSODOTAParty(
   , /*decltype(_impl_.contains_required_playtester_)*/false
   , /*decltype(_impl_.restricted_from_ranked_account_id_)*/0u
   , /*decltype(_impl_.rank_spread_likert_scale_)*/0u
-  , /*decltype(_impl_.behavior_score_likert_scale_)*/0u} {}
+  , /*decltype(_impl_.behavior_score_likert_scale_)*/0u
+  , /*decltype(_impl_.custom_game_difficulty_level_)*/0u} {}
 struct CSODOTAPartyDefaultTypeInternal {
   PROTOBUF_CONSTEXPR CSODOTAPartyDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -320,11 +337,21 @@ struct CMvpDataDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMvpDataDefaultTypeInternal _CMvpData_default_instance_;
-static ::_pb::Metadata file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[15];
+static ::_pb::Metadata file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[16];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[9];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto = nullptr;
 
 const uint32_t TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
+  PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember_EventGameLevel, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember_EventGameLevel, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember_EventGameLevel, _impl_.event_id_),
+  PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember_EventGameLevel, _impl_.level_),
+  0,
+  1,
   PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -346,6 +373,7 @@ const uint32_t TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2epro
   PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember, _impl_.joined_from_partyfinder_),
   PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember, _impl_.is_steam_china_),
   PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember, _impl_.banned_hero_ids_),
+  PROTOBUF_FIELD_OFFSET(::CSODOTAPartyMember, _impl_.event_game_levels_),
   4,
   ~0u,
   ~0u,
@@ -360,6 +388,7 @@ const uint32_t TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2epro
   9,
   10,
   11,
+  ~0u,
   ~0u,
   PROTOBUF_FIELD_OFFSET(::CSODOTAParty, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CSODOTAParty, _internal_metadata_),
@@ -423,6 +452,7 @@ const uint32_t TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2epro
   PROTOBUF_FIELD_OFFSET(::CSODOTAParty, _impl_.rank_spread_likert_scale_),
   PROTOBUF_FIELD_OFFSET(::CSODOTAParty, _impl_.behavior_score_likert_scale_),
   PROTOBUF_FIELD_OFFSET(::CSODOTAParty, _impl_.contains_required_playtester_),
+  PROTOBUF_FIELD_OFFSET(::CSODOTAParty, _impl_.custom_game_difficulty_level_),
   2,
   3,
   ~0u,
@@ -479,6 +509,7 @@ const uint32_t TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2epro
   50,
   51,
   48,
+  52,
   PROTOBUF_FIELD_OFFSET(::CSODOTAPartyInvite_PartyMember, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CSODOTAPartyInvite_PartyMember, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -627,24 +658,26 @@ const uint32_t TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2epro
   PROTOBUF_FIELD_OFFSET(::CMvpData, _impl_.event_mvps_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, 21, -1, sizeof(::CSODOTAPartyMember)},
-  { 36, 98, -1, sizeof(::CSODOTAParty)},
-  { 154, 163, -1, sizeof(::CSODOTAPartyInvite_PartyMember)},
-  { 166, 180, -1, sizeof(::CSODOTAPartyInvite)},
-  { 188, 200, -1, sizeof(::CMsgLeaverState)},
-  { 206, 214, -1, sizeof(::CMsgReadyCheckStatus_ReadyMember)},
-  { 216, 226, -1, sizeof(::CMsgReadyCheckStatus)},
-  { 230, -1, -1, sizeof(::CMsgPartyReadyCheckRequest)},
-  { 236, 243, -1, sizeof(::CMsgPartyReadyCheckResponse)},
-  { 244, 251, -1, sizeof(::CMsgPartyReadyCheckAcknowledge)},
-  { 252, 259, -1, sizeof(::CMsgLobbyEventGameDetails)},
-  { 260, 269, -1, sizeof(::CMsgMatchMatchmakingStats)},
-  { 272, 280, -1, sizeof(::CMvpData_MvpDatum_MvpAccolade)},
-  { 282, 290, -1, sizeof(::CMvpData_MvpDatum)},
-  { 292, -1, -1, sizeof(::CMvpData)},
+  { 0, 8, -1, sizeof(::CSODOTAPartyMember_EventGameLevel)},
+  { 10, 32, -1, sizeof(::CSODOTAPartyMember)},
+  { 48, 111, -1, sizeof(::CSODOTAParty)},
+  { 168, 177, -1, sizeof(::CSODOTAPartyInvite_PartyMember)},
+  { 180, 194, -1, sizeof(::CSODOTAPartyInvite)},
+  { 202, 214, -1, sizeof(::CMsgLeaverState)},
+  { 220, 228, -1, sizeof(::CMsgReadyCheckStatus_ReadyMember)},
+  { 230, 240, -1, sizeof(::CMsgReadyCheckStatus)},
+  { 244, -1, -1, sizeof(::CMsgPartyReadyCheckRequest)},
+  { 250, 257, -1, sizeof(::CMsgPartyReadyCheckResponse)},
+  { 258, 265, -1, sizeof(::CMsgPartyReadyCheckAcknowledge)},
+  { 266, 273, -1, sizeof(::CMsgLobbyEventGameDetails)},
+  { 274, 283, -1, sizeof(::CMsgMatchMatchmakingStats)},
+  { 286, 294, -1, sizeof(::CMvpData_MvpDatum_MvpAccolade)},
+  { 296, 304, -1, sizeof(::CMvpData_MvpDatum)},
+  { 306, -1, -1, sizeof(::CMvpData)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
+  &::_CSODOTAPartyMember_EventGameLevel_default_instance_._instance,
   &::_CSODOTAPartyMember_default_instance_._instance,
   &::_CSODOTAParty_default_instance_._instance,
   &::_CSODOTAPartyInvite_PartyMember_default_instance_._instance,
@@ -665,7 +698,7 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n-dota_gcmessages_common_match_managemen"
   "t.proto\032\023steammessages.proto\032\026gcsdk_gcme"
-  "ssages.proto\032\027dota_shared_enums.proto\"\267\003"
+  "ssages.proto\032\027dota_shared_enums.proto\"\301\004"
   "\n\022CSODOTAPartyMember\022\020\n\010is_coach\030\002 \001(\010\022\035"
   "\n\021region_ping_codes\030\004 \003(\rB\002\020\001\022\035\n\021region_"
   "ping_times\030\005 \003(\rB\002\020\001\022\"\n\032region_ping_fail"
@@ -676,485 +709,489 @@ const char descriptor_table_protodef_dota_5fgcmessages_5fcommon_5fmatch_5fmanage
   "election_flags\030\013 \001(\r\022\036\n\026high_priority_di"
   "sabled\030\016 \001(\010\022\027\n\017has_hp_resource\030\017 \001(\010\022\037\n"
   "\027joined_from_partyfinder\030\014 \001(\010\022\026\n\016is_ste"
-  "am_china\030\020 \001(\010\022\027\n\017banned_hero_ids\030\021 \003(\005\""
-  "\262\017\n\014CSODOTAParty\022\026\n\010party_id\030\001 \001(\004B\004\200\246\035\001"
-  "\022\021\n\tleader_id\030\002 \001(\006\022\022\n\nmember_ids\030\003 \003(\006\022"
-  "\022\n\ngame_modes\030\004 \001(\r\022&\n\005state\030\006 \001(\0162\023.CSO"
-  "DOTAParty.State:\002UI\022*\n\"effective_started"
-  "_matchmaking_time\030\007 \001(\r\022$\n\034raw_started_m"
-  "atchmaking_time\030  \001(\r\022\032\n\022attempt_start_t"
-  "ime\030! \001(\r\022\023\n\013attempt_num\030\" \001(\r\022\023\n\013matchg"
-  "roups\030\013 \001(\r\022\037\n\027low_priority_account_id\030\023"
-  " \001(\r\0221\n\nmatch_type\030\025 \001(\0162\n.MatchType:\021MA"
-  "TCH_TYPE_CASUAL\022\017\n\007team_id\030\027 \001(\r\022\021\n\tteam"
-  "_name\0303 \001(\t\022\024\n\014team_ui_logo\0304 \001(\004\022\026\n\016tea"
-  "m_base_logo\0305 \001(\004\022!\n\031match_disabled_unti"
-  "l_date\030\030 \001(\r\022!\n\031match_disabled_account_i"
-  "d\030\031 \001(\r\022%\n\035matchmaking_max_range_minutes"
-  "\030\032 \001(\r\022\026\n\016matchlanguages\030\033 \001(\r\022$\n\007member"
-  "s\030\035 \003(\0132\023.CSODOTAPartyMember\022$\n\034low_prio"
-  "rity_games_remaining\030# \001(\r\022\036\n\026open_for_j"
-  "oin_requests\030( \001(\010\022)\n\014sent_invites\030) \003(\013"
-  "2\023.CSODOTAPartyInvite\022)\n\014recv_invites\030* "
-  "\003(\0132\023.CSODOTAPartyInvite\022\025\n\raccount_flag"
-  "s\030+ \001(\r\022\033\n\023region_select_flags\030, \001(\r\022\037\n\027"
-  "exclusive_tournament_id\030- \001(\r\022\033\n\023tourney"
-  "_division_id\030/ \001(\r\022\035\n\025tourney_schedule_t"
-  "ime\0300 \001(\r\022\033\n\023tourney_skill_level\0301 \001(\r\022\035"
-  "\n\025tourney_bracket_round\0302 \001(\r\022#\n\033tourney"
-  "_queue_deadline_time\0306 \001(\r\022f\n\034tourney_qu"
-  "eue_deadline_state\0307 \001(\0162\033.ETourneyQueue"
-  "DeadlineState:#k_ETourneyQueueDeadlineSt"
-  "ate_Normal\022#\n\033party_builder_slots_to_fil"
-  "l\0308 \001(\r\022\"\n\032party_builder_match_groups\0309 "
-  "\001(\r\022 \n\030party_builder_start_time\030: \001(\r\022\022\n"
-  "\nsolo_queue\030; \001(\010\022\035\n\025steam_clan_account_"
-  "id\030= \001(\r\022*\n\013ready_check\030> \001(\0132\025.CMsgRead"
-  "yCheckStatus\022\'\n\037custom_game_disabled_unt"
-  "il_date\030\? \001(\r\022\'\n\037custom_game_disabled_ac"
-  "count_id\030@ \001(\r\022\032\n\022is_challenge_match\030A \001"
-  "(\010\022\"\n\032party_search_beacon_active\030B \001(\010\022\031"
-  "\n\021matchmaking_flags\030C \001(\r\022M\n\023high_priori"
-  "ty_state\030D \001(\0162\025.EHighPriorityMMState:\031k"
-  "_EHighPriorityMM_Unknown\022\037\n\027lane_selecti"
-  "ons_enabled\030E \001(\010\022#\n\033custom_game_difficu"
-  "lty_mask\030F \001(\r\022\026\n\016is_steam_china\030G \001(\010\022\033"
-  "\n\023bot_difficulty_mask\030H \001(\r\022\035\n\025bot_scrip"
-  "t_index_mask\030I \001(\r\022\036\n\026restricted_from_ra"
-  "nked\030J \001(\010\022)\n!restricted_from_ranked_acc"
-  "ount_id\030K \001(\r\022 \n\030rank_spread_likert_scal"
-  "e\030L \001(\r\022#\n\033behavior_score_likert_scale\030M"
-  " \001(\r\022$\n\034contains_required_playtester\030N \001"
-  "(\010\"0\n\005State\022\006\n\002UI\020\000\022\021\n\rFINDING_MATCH\020\001\022\014"
-  "\n\010IN_MATCH\020\002\"\233\002\n\022CSODOTAPartyInvite\022\026\n\010g"
-  "roup_id\030\001 \001(\004B\004\200\246\035\001\022\021\n\tsender_id\030\002 \001(\006\022\023"
-  "\n\013sender_name\030\003 \001(\t\0220\n\007members\030\004 \003(\0132\037.C"
-  "SODOTAPartyInvite.PartyMember\022\017\n\007team_id"
-  "\030\005 \001(\r\022\033\n\023low_priority_status\030\006 \001(\010\022\020\n\010a"
-  "s_coach\030\007 \001(\010\022\022\n\ninvite_gid\030\010 \001(\006\032\?\n\013Par"
-  "tyMember\022\014\n\004name\030\001 \001(\t\022\020\n\010steam_id\030\002 \001(\006"
-  "\022\020\n\010is_coach\030\004 \001(\010\"\325\001\n\017CMsgLeaverState\022\023"
-  "\n\013lobby_state\030\001 \001(\r\022>\n\ngame_state\030\002 \001(\0162"
-  "\017.DOTA_GameState:\031DOTA_GAMERULES_STATE_I"
-  "NIT\022\027\n\017leaver_detected\030\003 \001(\010\022\034\n\024first_bl"
-  "ood_happened\030\004 \001(\010\022\035\n\025discard_match_resu"
-  "lts\030\005 \001(\010\022\027\n\017mass_disconnect\030\006 \001(\010\"\213\002\n\024C"
-  "MsgReadyCheckStatus\022\027\n\017start_timestamp\030\001"
-  " \001(\r\022\030\n\020finish_timestamp\030\002 \001(\r\022\034\n\024initia"
-  "tor_account_id\030\003 \001(\r\0228\n\rready_members\030\004 "
-  "\003(\0132!.CMsgReadyCheckStatus.ReadyMember\032h"
-  "\n\013ReadyMember\022\022\n\naccount_id\030\001 \001(\r\022E\n\014rea"
-  "dy_status\030\002 \001(\0162\022.EReadyCheckStatus:\033k_E"
-  "ReadyCheckStatus_Unknown\"\034\n\032CMsgPartyRea"
-  "dyCheckRequest\"l\n\033CMsgPartyReadyCheckRes"
-  "ponse\022M\n\006result\030\001 \001(\0162\031.EReadyCheckReque"
-  "stResult:\"k_EReadyCheckRequestResult_Suc"
-  "cess\"g\n\036CMsgPartyReadyCheckAcknowledge\022E"
-  "\n\014ready_status\030\001 \001(\0162\022.EReadyCheckStatus"
-  ":\033k_EReadyCheckStatus_Unknown\",\n\031CMsgLob"
-  "byEventGameDetails\022\017\n\007kv_data\030\001 \001(\014\"\271\001\n\031"
-  "CMsgMatchMatchmakingStats\022\032\n\022average_que"
-  "ue_time\030\001 \001(\r\022\032\n\022maximum_queue_time\030\002 \001("
-  "\r\022d\n\027behavior_score_variance\030\003 \001(\0162\034.EMa"
-  "tchBehaviorScoreVariance:%k_EMatchBehavi"
-  "orScoreVariance_Invalid\"\317o\n\010CMvpData\022 \n\004"
-  "mvps\030\001 \003(\0132\022.CMvpData.MvpDatum\022&\n\nevent_"
-  "mvps\030\002 \003(\0132\022.CMvpData.MvpDatum\032\370n\n\010MvpDa"
-  "tum\022\023\n\013player_slot\030\001 \001(\r\0221\n\taccolades\030\002 "
-  "\003(\0132\036.CMvpData.MvpDatum.MvpAccolade\032\243n\n\013"
-  "MvpAccolade\022C\n\004type\030\001 \001(\0162..CMvpData.Mvp"
-  "Datum.MvpAccolade.MvpAccoladeType:\005kills"
-  "\022\024\n\014detail_value\030\002 \001(\002\"\270m\n\017MvpAccoladeTy"
-  "pe\022\t\n\005kills\020\001\022\n\n\006deaths\020\002\022\013\n\007assists\020\003\022\r"
-  "\n\tnet_worth\020\005\022\016\n\nitem_value\020\006\022\026\n\022support"
-  "_gold_spent\020\007\022\020\n\014wards_placed\020\010\022\013\n\007dewar"
-  "ds\020\t\022\021\n\rcamps_stacked\020\n\022\r\n\tlast_hits\020\013\022\n"
-  "\n\006denies\020\014\022\"\n\036kKillEaterEvent_Killing_Sp"
-  "rees\020\r\022\033\n\027kKillEaterEvent_Godlike\020\016\022$\n k"
-  "KillEaterEvent_Towers_Destroyed\020\017\022.\n*kKi"
-  "llEaterEventType_Invoker_SunstrikeKills\020"
-  "\020\022!\n\035kKillEaterEventType_Axe_Culls\020\021\022-\n)"
-  "kKillEaterEventType_Axe_BattleHungerKill"
-  "s\020\022\022&\n\"kKillEaterEventType_LowHealthKill"
-  "s\020\023\022,\n(kKillEaterEventType_Invoker_Torna"
-  "doKills\020\024\022(\n$kKillEaterEventType_Sven_Do"
-  "ubleStuns\020\025\022*\n&kKillEaterEventType_Sven_"
-  "WarcryAssists\020\026\022.\n*kKillEaterEventType_S"
-  "ven_CleaveDoubleKills\020\027\022/\n+kKillEaterEve"
-  "ntType_Sven_TeleportInterrupts\020\030\022,\n(kKil"
-  "lEaterEventType_Faceless_MultiChrono\020\031\022,"
-  "\n(kKillEaterEventType_Faceless_ChronoKil"
-  "ls\020\032\022(\n$kKillEaterEventType_Ursa_MultiSh"
-  "ocks\020\033\022#\n\037kKillEaterEventType_RoshanKill"
-  "s\020\034\022(\n$kKillEaterEventType_Lion_FingerKi"
-  "lls\020\035\022,\n(kKillEaterEventType_Riki_Smoked"
-  "HeroKills\020 \022.\n*kKillEaterEventType_Heroe"
-  "sRevealedWithDust\020!\0227\n3kKillEaterEventTy"
-  "pe_SkeletonKing_ReincarnationKills\020\"\022+\n\'"
-  "kKillEaterEventType_Skywrath_FlareKills\020"
-  "#\022/\n+kKillEaterEventType_Leshrac_SplitEa"
-  "rthStuns\020$\022,\n(kKillEaterEventType_Mirana"
-  "_MaxStunArrows\020%\0228\n4kKillEaterEventType_"
-  "PhantomAssassin_CoupdeGraceCrits\020&\0223\n/kK"
-  "illEaterEventType_PhantomAssassin_Dagger"
-  "Crits\020\'\022(\n$kKillEaterEventType_Meepo_Ear"
-  "thbinds\020(\0220\n,kKillEaterEventType_Bloodse"
-  "eker_RuptureKills\020)\022,\n(kKillEaterEventTy"
-  "pe_Slark_LeashedEnemies\020*\0222\n.kKillEaterE"
-  "ventType_Disruptor_FountainGlimpses\020+\022+\n"
-  "\'kKillEaterEventType_Rubick_SpellsStolen"
-  "\020,\022.\n*kKillEaterEventType_Rubick_Ultimat"
-  "esStolen\020-\022*\n&kKillEaterEventType_Doom_E"
-  "nemiesDoomed\020.\0220\n,kKillEaterEventType_Om"
-  "niknight_Purifications\020/\0221\n-kKillEaterEv"
-  "entType_Omniknight_AlliesRepelled\0200\0222\n.k"
-  "KillEaterEventType_Omniknight_EnemiesRep"
-  "elled\0201\0222\n.kKillEaterEventType_Warlock_F"
-  "iveHeroFatalBonds\0202\0228\n4kKillEaterEventTy"
-  "pe_CrystalMaiden_FrostbittenEnemies\0203\0222\n"
-  ".kKillEaterEventType_CrystalMaiden_Cryst"
-  "alNovas\0204\0221\n-kKillEaterEventType_Kunkka_"
-  "DoubleHeroTorrents\0205\0223\n/kKillEaterEventT"
-  "ype_Kunkka_TripleHeroGhostShips\0206\0221\n-kKi"
-  "llEaterEventType_NagaSiren_EnemiesEnsnar"
-  "ed\0207\0224\n0kKillEaterEventType_NagaSiren_Tr"
-  "ipleHeroRipTides\0208\0223\n/kKillEaterEventTyp"
-  "e_Lycan_KillsDuringShapeshift\0209\022,\n(kKill"
-  "EaterEventType_Pudge_DismemberKills\020:\022/\n"
-  "+kKillEaterEventType_Pudge_EnemyHeroesHo"
-  "oked\020;\022\'\n#kKillEaterEventType_Pudge_Hook"
-  "Kills\020<\0225\n1kKillEaterEventType_Pudge_Uns"
-  "eenEnemyHeroesHooked\020=\0222\n.kKillEaterEven"
-  "tType_DrowRanger_EnemiesSilenced\020>\0224\n0kK"
-  "illEaterEventType_DrowRanger_MultiHeroSi"
-  "lences\020\?\0220\n,kKillEaterEventType_DrowRang"
-  "er_SilencedKills\020@\0222\n.kKillEaterEventTyp"
-  "e_DrowRanger_FrostArrowKills\020A\0226\n2kKillE"
-  "aterEventType_DragonKnight_KillsInDragon"
-  "Form\020B\0225\n1kKillEaterEventType_DragonKnig"
-  "ht_BreatheFireKills\020C\0220\n,kKillEaterEvent"
-  "Type_DragonKnight_SplashKills\020D\022-\n)kKill"
-  "EaterEventType_WitchDoctor_CaskStuns\020E\0221"
-  "\n-kKillEaterEventType_WitchDoctor_Maledi"
-  "ctKills\020F\0226\n2kKillEaterEventType_WitchDo"
-  "ctor_MultiHeroMaledicts\020G\0222\n.kKillEaterE"
-  "ventType_WitchDoctor_DeathWardKills\020H\0224\n"
-  "0kKillEaterEventType_Disruptor_ThunderSt"
-  "rikeKills\020I\0220\n,kKillEaterEventType_Disru"
-  "ptor_HeroesGlimpsed\020J\0228\n4kKillEaterEvent"
-  "Type_CrystalMaiden_FreezingFieldKills\020K\022"
-  "/\n+kKillEaterEventType_Medusa_EnemiesPet"
-  "rified\020M\022/\n+kKillEaterEventType_Warlock_"
-  "FatalBondsKills\020N\022*\n&kKillEaterEventType"
-  "_Warlock_GolemKills\020O\022*\n&kKillEaterEvent"
-  "Type_Tusk_WalrusPunches\020P\022*\n&kKillEaterE"
-  "ventType_Tusk_SnowballStuns\020Q\0220\n,kKillEa"
-  "terEventType_Earthshaker_FissureStuns\020R\022"
-  "2\n.kKillEaterEventType_Earthshaker_3Hero"
-  "Echoslams\020S\0222\n.kKillEaterEventType_SandK"
-  "ing_BurrowstrikeStuns\020T\022/\n+kKillEaterEve"
-  "ntType_SandKing_EpicenterKills\020U\0225\n1kKil"
-  "lEaterEventType_SkywrathMage_AncientSeal"
-  "Kills\020V\0228\n4kKillEaterEventType_SkywrathM"
-  "age_ConcussiveShotKills\020W\022,\n(kKillEaterE"
-  "ventType_Luna_LucentBeamKills\020X\022)\n%kKill"
-  "EaterEventType_Luna_EclipseKills\020Y\0228\n4kK"
-  "illEaterEventType_KeeperOfTheLight_Illum"
-  "inateKills\020Z\0226\n2kKillEaterEventType_Keep"
-  "erOfTheLight_ManaLeakStuns\020[\022:\n6kKillEat"
-  "erEventType_KeeperOfTheLight_TeammatesRe"
-  "called\020\\\0220\n,kKillEaterEventType_LegionCo"
-  "mmander_DuelsWon\020]\022-\n)kKillEaterEventTyp"
-  "e_Beastmaster_RoarKills\020^\0222\n.kKillEaterE"
-  "ventType_Beastmaster_RoarMultiKills\020_\0225\n"
-  "1kKillEaterEventType_Windrunner_FocusFir"
-  "eBuildings\020`\0221\n-kKillEaterEventType_Wind"
-  "runner_PowershotKills\020a\0226\n2kKillEaterEve"
-  "ntType_PhantomAssassin_DaggerLastHits\020b\022"
-  ":\n6kKillEaterEventType_PhantomAssassin_P"
-  "hantomStrikeKills\020c\0224\n0kKillEaterEventTy"
-  "pe_DeathProphet_CryptSwarmKills\020d\022:\n6kKi"
-  "llEaterEventType_DeathProphet_ExorcismBu"
-  "ildingKills\020e\022<\n8kKillEaterEventType_Dea"
-  "thProphet_ExorcismSpiritsSummoned\020f\0226\n2k"
-  "KillEaterEventType_DeathProphet_MultiHer"
-  "oSilences\020g\022-\n)kKillEaterEventType_Abadd"
-  "on_MistCoilKills\020h\022.\n*kKillEaterEventTyp"
-  "e_Abaddon_MistCoilHealed\020i\0222\n.kKillEater"
-  "EventType_Abaddon_AphoticShieldKills\020j\0222"
-  "\n.kKillEaterEventType_Lich_ChainFrostTri"
-  "pleKills\020k\0221\n-kKillEaterEventType_Lich_C"
-  "hainFrostMultiKills\020l\022.\n*kKillEaterEvent"
-  "Type_Lich_ChainFrostBounces\020m\022)\n%kKillEa"
-  "terEventType_Ursa_EnragedKills\020n\022,\n(kKil"
-  "lEaterEventType_Ursa_EarthshockKills\020o\022-"
-  "\n)kKillEaterEventType_Lina_LagunaBladeKi"
-  "lls\020p\022-\n)kKillEaterEventType_Lina_Dragon"
-  "SlaveKills\020q\0222\n.kKillEaterEventType_Lina"
-  "_LightStrikeArrayStuns\020r\022&\n\"kKillEaterEv"
-  "ent_Barracks_Destroyed\020s\022-\n)kKillEaterEv"
-  "ent_TemplarAssassin_MeldKills\020t\0220\n,kKill"
-  "EaterEvent_TemplarAssassin_HeroesSlowed\020"
-  "u\022-\n)kKillEaterEvent_Sniper_Assassinatio"
-  "nKills\020v\022(\n$kKillEaterEvent_Sniper_Heads"
-  "hotStuns\020w\022*\n&kKillEaterEvent_EarthSpiri"
-  "t_SmashStuns\020x\022,\n(kKillEaterEvent_EarthS"
-  "pirit_GripSilences\020y\022-\n)kKillEaterEvent_"
-  "ShadowShaman_ShackleKills\020z\022)\n%kKillEate"
-  "rEvent_ShadowShaman_HexKills\020{\022*\n&kKillE"
-  "aterEvent_Centaur_EnemiesStomped\020|\022+\n\'kK"
-  "illEaterEvent_Centaur_DoubleEdgeKills\020}\022"
-  "\'\n#kKillEaterEvent_Centaur_ReturnKills\020~"
-  "\022.\n*kKillEaterEvent_EmberSpirit_EnemiesC"
-  "hained\020\177\0228\n3kKillEaterEvent_EmberSpirit_"
-  "SleightOfFistMultiKills\020\200\001\022\"\n\035kKillEater"
-  "Event_Puck_OrbKills\020\201\001\0222\n-kKillEaterEven"
-  "t_VengefulSpirit_EnemiesStunned\020\202\001\022*\n%kK"
-  "illEaterEvent_Lifestealer_RageKills\020\203\001\0220"
-  "\n+kKillEaterEvent_Lifestealer_OpenWounds"
-  "Kills\020\204\001\022,\n\'kKillEaterEvent_Lifestealer_"
-  "InfestKills\020\205\001\022+\n&kKillEaterEvent_ElderT"
-  "itan_SpiritKills\020\206\001\022*\n%kKillEaterEvent_E"
-  "lderTitan_GoodStomps\020\207\001\022*\n%kKillEaterEve"
-  "nt_Clockwerk_RocketKills\020\210\001\022/\n*kKillEate"
-  "rEvent_Clockwerk_BlindRocketKills\020\211\001\022*\n%"
-  "kKillEaterEvent_StormSpirit_BallKills\020\212\001"
-  "\0223\n.kKillEaterEvent_StormSpirit_DoubleRe"
-  "mnantKills\020\213\001\022,\n\'kKillEaterEvent_StormSp"
-  "irit_VortexKills\020\214\001\022.\n)kKillEaterEvent_T"
-  "inker_DoubleMissileKills\020\215\001\022&\n!kKillEate"
-  "rEvent_Tinker_LaserKills\020\216\001\022)\n$kKillEate"
-  "rEvent_Techies_SuicideKills\020\217\001\022*\n%kKillE"
-  "aterEvent_Techies_LandMineKills\020\220\001\022,\n\'kK"
-  "illEaterEvent_Techies_StatisTrapStuns\020\221\001"
-  "\022,\n\'kKillEaterEvent_Techies_RemoteMineKi"
-  "lls\020\222\001\0220\n+kKillEaterEvent_ShadowFiend_Tr"
-  "ipleRazeKills\020\223\001\0222\n-kKillEaterEvent_Shad"
-  "owFiend_RequiemMultiKills\020\224\001\022+\n&kKillEat"
-  "erEvent_ShadowFiend_QRazeKills\020\225\001\022+\n&kKi"
-  "llEaterEvent_ShadowFiend_WRazeKills\020\226\001\022+"
-  "\n&kKillEaterEvent_ShadowFiend_ERazeKills"
-  "\020\227\001\022+\n&kKillEaterEvent_Oracle_FatesEdict"
-  "Kills\020\230\001\022-\n(kKillEaterEvent_Oracle_False"
-  "PromiseSaves\020\231\001\022.\n)kKillEaterEvent_Jugge"
-  "rnaut_OmnislashKills\020\232\001\0227\n2kKillEaterEve"
-  "ntType_SkeletonKing_SkeletonHeroKills\020\235\001"
-  "\022:\n5kKillEaterEventType_DarkWillow_Curse"
-  "dCrownTripleStuns\020\236\001\0221\n,kKillEaterEventT"
-  "ype_Dazzle_ShallowGraveSaves\020\237\001\0220\n+kKill"
-  "EaterEventType_Dazzle_PoisonTouchKills\020\240"
-  "\001\022%\n kKillEaterEventType_ThreeManMeks\020\241\001"
-  "\0220\n+kKillEaterEventType_Viper_PoisonAtta"
-  "ckKills\020\242\001\0221\n,kKillEaterEventType_Viper_"
-  "CorrosiveSkinKills\020\243\001\022\'\n\"kKillEaterEvent"
-  "Type_ThreeHeroVeils\020\244\001\0225\n0kKillEaterEven"
-  "tType_Viper_KillsDuringViperStrike\020\245\001\022(\n"
-  "#kKillEaterEventType_SolarCrestKills\020\246\001\022"
-  ",\n\'kKillEaterEventType_Tiny_TreeThrowKil"
-  "ls\020\247\001\022+\n&kKillEaterEventType_Riki_Backst"
-  "abKills\020\250\001\0228\n3kKillEaterEventType_Phoeni"
-  "x_ThreeHeroSupernovaStuns\020\251\001\0227\n2kKillEat"
-  "erEventType_Terrorblade_MetamorphosisKil"
-  "ls\020\252\001\022.\n)kKillEaterEventType_Lion_GreatF"
-  "ingerKills\020\253\001\022;\n6kKillEaterEventType_Ant"
-  "image_SpellsBlockedWithAghanims\020\254\001\0223\n.kK"
-  "illEaterEventType_Antimage_ThreeManManaV"
-  "oids\020\255\001\0225\n0kKillEaterEventType_ArcWarden"
-  "_TempestDoubleKills\020\256\001\0223\n.kKillEaterEven"
-  "tType_ArcWarden_SparkWraithKills\020\257\001\022+\n&k"
-  "KillEaterEventType_Bane_BrainSapKills\020\260\001"
-  "\022-\n(kKillEaterEventType_Bane_FiendsGripK"
-  "ills\020\261\001\0227\n2kKillEaterEventType_Batrider_"
-  "TripleHeroFlamebreaks\020\262\001\0223\n.kKillEaterEv"
-  "entType_Batrider_DoubleHeroLassoes\020\263\001\022:\n"
-  "5kKillEaterEventType_Brewmaster_KillsDur"
-  "ingPrimalSplit\020\264\001\022>\n9kKillEaterEventType"
-  "_Bristleback_KillsUnderFourQuillStacks\020\265"
-  "\001\0227\n2kKillEaterEventType_Bristleback_Tri"
-  "pleHeroNasalGoo\020\266\001\0228\n3kKillEaterEventTyp"
-  "e_Broodmother_SpiderlingHeroKills\020\267\001\0223\n."
-  "kKillEaterEventType_Broodmother_KillsIns"
-  "ideWeb\020\270\001\0222\n-kKillEaterEventType_Centaur"
-  "_ThreeHeroStampede\020\271\001\0225\n0kKillEaterEvent"
-  "Type_ChaosKnight_RealityRiftKills\020\272\001\0220\n+"
-  "kKillEaterEventType_Chen_KillsWithPenite"
-  "nce\020\273\001\022:\n5kKillEaterEventType_CrystalMai"
-  "den_TwoHeroCrystalNovas\020\274\001\022>\n9kKillEater"
-  "EventType_CrystalMaiden_ThreeHeroFreezin"
-  "gFields\020\275\001\022/\n*kKillEaterEventType_Dazzle"
-  "_ShadowWaveKills\020\276\001\0221\n,kKillEaterEventTy"
-  "pe_DeathProphet_SiphonKills\020\277\001\022=\n8kKillE"
-  "aterEventType_DeathProphet_ExorcismKills"
-  "DuringEuls\020\300\001\022C\n>kKillEaterEventType_Dis"
-  "ruptor_ThreeHeroKineticFieldStaticStorm\020"
-  "\301\001\0224\n/kKillEaterEventType_Doom_InfernalB"
-  "ladeBurnKills\020\302\001\022@\n;kKillEaterEventType_"
-  "DrowRanger_PrecisionAuraCreepTowerKills\020"
-  "\303\001\0221\n,kKillEaterEventType_EmberSpirit_Re"
-  "mnantKills\020\304\001\0227\n2kKillEaterEventType_Emb"
-  "erSpirit_SleightOfFistKills\020\305\001\022<\n7kKillE"
-  "aterEventType_Enigma_MidnightPulseBlackH"
-  "oleCombos\020\306\001\0222\n-kKillEaterEventType_Enig"
-  "ma_ThreeManBlackHoles\020\307\001\022;\n6kKillEaterEv"
-  "entType_FacelessVoid_MultiHeroTimeDilati"
-  "on\020\310\001\0227\n2kKillEaterEventType_Gyrocopter_"
-  "ThreeHeroFlakCannon\020\311\001\0226\n1kKillEaterEven"
-  "tType_Gyrocopter_HomingMissileKills\020\312\001\0226"
-  "\n1kKillEaterEventType_Gyrocopter_RocketB"
-  "arrageKills\020\313\001\0224\n/kKillEaterEventType_Hu"
-  "skar_KillsDuringLifeBreak\020\314\001\0221\n,kKillEat"
-  "erEventType_Huskar_BurningSpearKills\020\315\001\022"
-  "1\n,kKillEaterEventType_Invoker_MultiHero"
-  "IceWall\020\316\001\022-\n(kKillEaterEventType_Invoke"
-  "r_ThreeHeroEMP\020\317\001\0228\n3kKillEaterEventType"
-  "_Invoker_ThreeHeroDeafeningBlast\020\320\001\0225\n0k"
-  "KillEaterEventType_Invoker_MultiHeroChao"
-  "sMeteor\020\321\001\0223\n.kKillEaterEventType_Jakiro"
-  "_MultiHeroDualBreath\020\322\001\0226\n1kKillEaterEve"
-  "ntType_Jakiro_IcePathMacropyreCombos\020\323\001\022"
-  "/\n*kKillEaterEventType_Leshrac_PulseNova"
-  "Kills\020\324\001\0228\n3kKillEaterEventType_Leshrac_"
-  "ThreeHeroLightningStorm\020\325\001\0224\n/kKillEater"
-  "EventType_Lion_ThreeHeroFingerOfDeath\020\326\001"
-  "\022(\n#kKillEaterEventType_Meepo_PoofKills\020"
-  "\327\001\0222\n-kKillEaterEventType_Meepo_MultiHer"
-  "oEarthbinds\020\330\001\0224\n/kKillEaterEventType_Ni"
-  "ghtStalker_NighttimeKills\020\331\001\0227\n2kKillEat"
-  "erEventType_Morphling_KillsDuringReplica"
-  "te\020\332\001\0220\n+kKillEaterEventType_OgreMagi_Fi"
-  "reblastKills\020\333\001\022-\n(kKillEaterEventType_O"
-  "greMagi_IgniteKills\020\334\001\022.\n)kKillEaterEven"
-  "tType_DominatingKillStreaks\020\335\001\022(\n#kKillE"
-  "aterEventType_MegaKillStreaks\020\336\001\0220\n+kKil"
-  "lEaterEventType_Alchemist_AghanimsGiven\020"
-  "\337\001\022,\n\'kKillEaterEventType_VeilsLeadingTo"
-  "Kills\020\340\001\022+\n&kKillEaterEventType_DustLead"
-  "ingToKills\020\341\001\0227\n2kKillEaterEventType_Wit"
-  "chDoctor_MultiHeroCaskStuns\020\342\001\022-\n(kKillE"
-  "aterEventType_Weaver_ShukuchiKills\020\343\001\0229\n"
-  "4kKillEaterEventType_Windrunner_ShackleF"
-  "ocusFireKills\020\344\001\022B\n=kKillEaterEventType_"
-  "VengefulSpirit_VengeanceAuraIllusionKill"
-  "s\020\345\001\022.\n)kKillEaterEventType_Tusk_WalrusP"
-  "unchKills\020\346\001\022/\n*kKillEaterEventType_Tink"
-  "er_MultiHeroLasers\020\347\001\022;\n6kKillEaterEvent"
-  "Type_TemplarAssassin_MultiHeroPsiBlades\020"
-  "\350\001\0225\n0kKillEaterEventType_Sven_KillsDuri"
-  "ngGodsStrength\020\351\001\0222\n-kKillEaterEventType"
-  "_Sniper_ThreeHeroShrapnels\020\352\001\0225\n0kKillEa"
-  "terEventType_Slark_KillsDuringShadowDanc"
-  "e\020\353\001\022:\n5kKillEaterEventType_ShadowShaman"
-  "_MultiHeroEtherShocks\020\354\001\022=\n8kKillEaterEv"
-  "entType_ShadowShaman_SerpentWardShackleK"
-  "ills\020\355\001\0227\n2kKillEaterEventType_Riki_Thre"
-  "eHeroTricksOfTheTrade\020\356\001\0221\n,kKillEaterEv"
-  "entType_Razor_EyeOfTheStormKills\020\357\001\022-\n(k"
-  "KillEaterEventType_Pugna_LifeDrainKills\020"
-  "\360\001\022>\n9kKillEaterEventType_ObsidianDestro"
-  "yer_SanitysEclipseKills\020\361\001\0224\n/kKillEater"
-  "EventType_Oracle_MultiHeroFortunesEnd\020\362\001"
-  "\0225\n0kKillEaterEventType_Omniknight_Purif"
-  "icationKills\020\363\001\022C\n>kKillEaterEventType_N"
-  "ightStalker_EnemyMissesUnderCripplingFea"
-  "r\020\364\001\0224\n/kKillEaterEventType_Warlock_Thre"
-  "eHeroFatalBonds\020\365\001\0223\n.kKillEaterEventTyp"
-  "e_Riki_TricksOfTheTradeKills\020\366\001\0225\n0kKill"
-  "EaterEventType_Earthshaker_AftershockHit"
-  "s10\020\367\001\0223\n.kKillEaterEventType_Earthshake"
-  "r_5HeroEchoslams\020\370\001\0222\n-kKillEaterEventTy"
-  "pe_Lina_LagunaBladeHeroKills\020\371\001\0222\n-kKill"
-  "EaterEventType_Lina_LightStrikeHeroStuns"
-  "\020\372\001\0226\n1kKillEaterEventType_Earthshaker_F"
-  "issureMultiStuns\020\373\001\022/\n*kKillEaterEventTy"
-  "pe_Earthshaker_TotemKills\020\374\001\0223\n.kKillEat"
-  "erEventType_Pangolier_SwashbuckleKills\020\375"
-  "\001\0222\n-kKillEaterEventType_Furion_EnemyHer"
-  "oesTrapped\020\376\001\0224\n/kKillEaterEventType_Pan"
-  "golier_HeartpiercerKills\020\377\001\0222\n-kKillEate"
-  "rEventType_Medusa_MultiHeroStoneGaze\020\200\002\022"
-  ".\n)kKillEaterEventType_Medusa_SplitShotK"
-  "ills\020\201\002\0222\n-kKillEaterEventType_Mirana_Mu"
-  "ltiHeroStarstorm\020\202\002\0228\n3kKillEaterEventTy"
-  "pe_Mirana_KillsFromMoonlightShadow\020\203\002\0220\n"
-  "+kKillEaterEventType_Magnus_MultiHeroSke"
-  "wers\020\204\002\0228\n3kKillEaterEventType_Magnus_Mu"
-  "ltiHeroReversePolarity\020\205\002\0229\n4kKillEaterE"
-  "ventType_Magnus_HeroesSlowedWithShockwav"
-  "e\020\206\002\0220\n+kKillEaterEventType_NagaSiren_Mu"
-  "ltiHeroSong\020\207\002\0225\n0kKillEaterEventType_Na"
-  "gaSiren_AlliesHealedBySong\020\210\002\0220\n+kKillEa"
-  "terEventType_LoneDruid_MultiHeroRoar\020\211\002\022"
-  "1\n,kKillEaterEventType_LoneDruid_BattleC"
-  "ryKills\020\212\002\0225\n0kKillEaterEventType_Winter"
-  "Wyvern_ThreeHeroCurses\020\213\002\022\?\n:kKillEaterE"
-  "ventType_Antimage_SpellsBlockedWithCount"
-  "erspell\020\214\002\0222\n-kKillEaterEventType_Mars_E"
-  "nemiesKilledInArena\020\215\002\0221\n,kKillEaterEven"
-  "tType_Mars_MultiHeroGodsRebuke\020\216\002\022-\n(kKi"
-  "llEaterEventType_Mars_GodsRebukeKills\020\217\002"
-  "\0222\n-kKillEaterEventType_Snapfire_LizardB"
-  "lobsKills\020\220\002\0224\n/kKillEaterEventType_Snap"
-  "fire_TwoHeroCookieStuns\020\221\002\022\026\n\021Custom_Kil"
-  "lStreak\020\222\002\022-\n(kKillEaterEventType_Muerta"
-  "_DeadShotKills\020\223\002\0222\n-kKillEaterEventType"
-  "_Muerta_PierceTheVeilKills\020\224\002\0221\n,kKillEa"
-  "terEventType_Muerta_MultiHeroDeadShot\020\225\002"
-  "\0227\n2kKillEaterEventType_Muerta_DeadShots"
-  "IntoTheCalling\020\226\002\0227\n2kKillEaterEventType"
-  "_Ringmaster_LongRangeDaggerHits\020\227\002\0222\n-kK"
-  "illEaterEventType_Ringmaster_MultiHeroWh"
-  "ips\020\230\002\0227\n2kKillEaterEventType_Ringmaster"
-  "_MultiHeroMesmerizes\020\231\002\0220\n+kKillEaterEve"
-  "ntType_Kez_ParryCounterAttacks\020\232\002\022,\n\'kKi"
-  "llEaterEventType_Kez_RavensVeilKills\020\233\002\022"
-  "/\n*kKillEaterEventType_Kez_RaptorDanceHe"
-  "aling\020\234\002\0222\n-kKillEaterEventType_Kez_Kill"
-  "sDuringFalconRush\020\235\002\0221\n,kKillEaterEventT"
-  "ype_Seasonal_PartyHatsStolen\020\236\002\022,\n\'kKill"
-  "EaterEventType_Seasonal_TallestHat\020\237\002\0221\n"
-  ",kKillEaterEventType_Largo_MultiHeroFrog"
-  "stomp\020\240\002\022\?\n:kKillEaterEventType_Largo_Am"
-  "phibianRhapsodyKillsAndAssists\020\241\002*\253\001\n\016EL"
-  "aneSelection\022\035\n\031k_ELaneSelection_SAFELAN"
-  "E\020\000\022\034\n\030k_ELaneSelection_OFFLANE\020\001\022\034\n\030k_E"
-  "LaneSelection_MIDLANE\020\002\022\034\n\030k_ELaneSelect"
-  "ion_SUPPORT\020\003\022 \n\034k_ELaneSelection_HARDSU"
-  "PPORT\020\004*\205\003\n\023ELaneSelectionFlags\022\"\n\036k_ELa"
-  "neSelectionFlags_SAFELANE\020\001\022!\n\035k_ELaneSe"
-  "lectionFlags_OFFLANE\020\002\022!\n\035k_ELaneSelecti"
-  "onFlags_MIDLANE\020\004\022!\n\035k_ELaneSelectionFla"
-  "gs_SUPPORT\020\010\022%\n!k_ELaneSelectionFlags_HA"
-  "RDSUPPORT\020\020\022\"\n\036k_ELaneSelectionFlagGroup"
-  "_None\020\000\022\"\n\036k_ELaneSelectionFlagGroup_COR"
-  "E\020\007\022%\n!k_ELaneSelectionFlagGroup_SUPPORT"
-  "\020\030\022!\n\035k_ELaneSelectionFlagGroup_ALL\020\037\022(\n"
-  "$k_ELaneSelectionFlagGroup_HIGHDEMAND\020\022*"
-  "i\n\026EPartyMatchmakingFlags\022!\n\035k_EPartyMat"
-  "chmakingFlags_None\020\000\022,\n(k_EPartyMatchmak"
-  "ingFlags_LargeRankSpread\020\001*\334\002\n\024EHighPrio"
-  "rityMMState\022\035\n\031k_EHighPriorityMM_Unknown"
-  "\020\000\022#\n\037k_EHighPriorityMM_MissingMMData\020\001\022"
-  "%\n!k_EHighPriorityMM_ResourceMissing\020\002\022&"
-  "\n\"k_EHighPriorityMM_ManuallyDisabled\020\003\022!"
-  "\n\035k_EHighPriorityMM_Min_Enabled\020@\022&\n\"k_E"
-  "HighPriorityMM_AllRolesSelected\020A\022#\n\037k_E"
-  "HighPriorityMM_UsingResource\020B\022\037\n\033k_EHig"
-  "hPriorityMM_FiveStack\020C\022 \n\034k_EHighPriori"
-  "tyMM_HighDemand\020D*u\n\021EReadyCheckStatus\022\037"
-  "\n\033k_EReadyCheckStatus_Unknown\020\000\022 \n\034k_ERe"
-  "adyCheckStatus_NotReady\020\001\022\035\n\031k_EReadyChe"
-  "ckStatus_Ready\020\002*\366\001\n\030EReadyCheckRequestR"
-  "esult\022&\n\"k_EReadyCheckRequestResult_Succ"
-  "ess\020\000\0220\n,k_EReadyCheckRequestResult_Alre"
-  "adyInProgress\020\001\022)\n%k_EReadyCheckRequestR"
-  "esult_NotInParty\020\002\022(\n$k_EReadyCheckReque"
-  "stResult_SendError\020\003\022+\n\'k_EReadyCheckReq"
-  "uestResult_UnknownError\020\004*\301\001\n\033EMatchBeha"
-  "viorScoreVariance\022)\n%k_EMatchBehaviorSco"
-  "reVariance_Invalid\020\000\022%\n!k_EMatchBehavior"
-  "ScoreVariance_Low\020\001\022(\n$k_EMatchBehaviorS"
-  "coreVariance_Medium\020\002\022&\n\"k_EMatchBehavio"
-  "rScoreVariance_High\020\003"
+  "am_china\030\020 \001(\010\022\027\n\017banned_hero_ids\030\021 \003(\005\022"
+  "=\n\021event_game_levels\030\022 \003(\0132\".CSODOTAPart"
+  "yMember.EventGameLevel\032I\n\016EventGameLevel"
+  "\022(\n\010event_id\030\001 \001(\0162\007.EEvent:\rEVENT_ID_NO"
+  "NE\022\r\n\005level\030\002 \001(\r\"\330\017\n\014CSODOTAParty\022\026\n\010pa"
+  "rty_id\030\001 \001(\004B\004\200\246\035\001\022\021\n\tleader_id\030\002 \001(\006\022\022\n"
+  "\nmember_ids\030\003 \003(\006\022\022\n\ngame_modes\030\004 \001(\r\022&\n"
+  "\005state\030\006 \001(\0162\023.CSODOTAParty.State:\002UI\022*\n"
+  "\"effective_started_matchmaking_time\030\007 \001("
+  "\r\022$\n\034raw_started_matchmaking_time\030  \001(\r\022"
+  "\032\n\022attempt_start_time\030! \001(\r\022\023\n\013attempt_n"
+  "um\030\" \001(\r\022\023\n\013matchgroups\030\013 \001(\r\022\037\n\027low_pri"
+  "ority_account_id\030\023 \001(\r\0221\n\nmatch_type\030\025 \001"
+  "(\0162\n.MatchType:\021MATCH_TYPE_CASUAL\022\017\n\007tea"
+  "m_id\030\027 \001(\r\022\021\n\tteam_name\0303 \001(\t\022\024\n\014team_ui"
+  "_logo\0304 \001(\004\022\026\n\016team_base_logo\0305 \001(\004\022!\n\031m"
+  "atch_disabled_until_date\030\030 \001(\r\022!\n\031match_"
+  "disabled_account_id\030\031 \001(\r\022%\n\035matchmaking"
+  "_max_range_minutes\030\032 \001(\r\022\026\n\016matchlanguag"
+  "es\030\033 \001(\r\022$\n\007members\030\035 \003(\0132\023.CSODOTAParty"
+  "Member\022$\n\034low_priority_games_remaining\030#"
+  " \001(\r\022\036\n\026open_for_join_requests\030( \001(\010\022)\n\014"
+  "sent_invites\030) \003(\0132\023.CSODOTAPartyInvite\022"
+  ")\n\014recv_invites\030* \003(\0132\023.CSODOTAPartyInvi"
+  "te\022\025\n\raccount_flags\030+ \001(\r\022\033\n\023region_sele"
+  "ct_flags\030, \001(\r\022\037\n\027exclusive_tournament_i"
+  "d\030- \001(\r\022\033\n\023tourney_division_id\030/ \001(\r\022\035\n\025"
+  "tourney_schedule_time\0300 \001(\r\022\033\n\023tourney_s"
+  "kill_level\0301 \001(\r\022\035\n\025tourney_bracket_roun"
+  "d\0302 \001(\r\022#\n\033tourney_queue_deadline_time\0306"
+  " \001(\r\022f\n\034tourney_queue_deadline_state\0307 \001"
+  "(\0162\033.ETourneyQueueDeadlineState:#k_ETour"
+  "neyQueueDeadlineState_Normal\022#\n\033party_bu"
+  "ilder_slots_to_fill\0308 \001(\r\022\"\n\032party_build"
+  "er_match_groups\0309 \001(\r\022 \n\030party_builder_s"
+  "tart_time\030: \001(\r\022\022\n\nsolo_queue\030; \001(\010\022\035\n\025s"
+  "team_clan_account_id\030= \001(\r\022*\n\013ready_chec"
+  "k\030> \001(\0132\025.CMsgReadyCheckStatus\022\'\n\037custom"
+  "_game_disabled_until_date\030\? \001(\r\022\'\n\037custo"
+  "m_game_disabled_account_id\030@ \001(\r\022\032\n\022is_c"
+  "hallenge_match\030A \001(\010\022\"\n\032party_search_bea"
+  "con_active\030B \001(\010\022\031\n\021matchmaking_flags\030C "
+  "\001(\r\022M\n\023high_priority_state\030D \001(\0162\025.EHigh"
+  "PriorityMMState:\031k_EHighPriorityMM_Unkno"
+  "wn\022\037\n\027lane_selections_enabled\030E \001(\010\022#\n\033c"
+  "ustom_game_difficulty_mask\030F \001(\r\022\026\n\016is_s"
+  "team_china\030G \001(\010\022\033\n\023bot_difficulty_mask\030"
+  "H \001(\r\022\035\n\025bot_script_index_mask\030I \001(\r\022\036\n\026"
+  "restricted_from_ranked\030J \001(\010\022)\n!restrict"
+  "ed_from_ranked_account_id\030K \001(\r\022 \n\030rank_"
+  "spread_likert_scale\030L \001(\r\022#\n\033behavior_sc"
+  "ore_likert_scale\030M \001(\r\022$\n\034contains_requi"
+  "red_playtester\030N \001(\010\022$\n\034custom_game_diff"
+  "iculty_level\030O \001(\r\"0\n\005State\022\006\n\002UI\020\000\022\021\n\rF"
+  "INDING_MATCH\020\001\022\014\n\010IN_MATCH\020\002\"\233\002\n\022CSODOTA"
+  "PartyInvite\022\026\n\010group_id\030\001 \001(\004B\004\200\246\035\001\022\021\n\ts"
+  "ender_id\030\002 \001(\006\022\023\n\013sender_name\030\003 \001(\t\0220\n\007m"
+  "embers\030\004 \003(\0132\037.CSODOTAPartyInvite.PartyM"
+  "ember\022\017\n\007team_id\030\005 \001(\r\022\033\n\023low_priority_s"
+  "tatus\030\006 \001(\010\022\020\n\010as_coach\030\007 \001(\010\022\022\n\ninvite_"
+  "gid\030\010 \001(\006\032\?\n\013PartyMember\022\014\n\004name\030\001 \001(\t\022\020"
+  "\n\010steam_id\030\002 \001(\006\022\020\n\010is_coach\030\004 \001(\010\"\325\001\n\017C"
+  "MsgLeaverState\022\023\n\013lobby_state\030\001 \001(\r\022>\n\ng"
+  "ame_state\030\002 \001(\0162\017.DOTA_GameState:\031DOTA_G"
+  "AMERULES_STATE_INIT\022\027\n\017leaver_detected\030\003"
+  " \001(\010\022\034\n\024first_blood_happened\030\004 \001(\010\022\035\n\025di"
+  "scard_match_results\030\005 \001(\010\022\027\n\017mass_discon"
+  "nect\030\006 \001(\010\"\213\002\n\024CMsgReadyCheckStatus\022\027\n\017s"
+  "tart_timestamp\030\001 \001(\r\022\030\n\020finish_timestamp"
+  "\030\002 \001(\r\022\034\n\024initiator_account_id\030\003 \001(\r\0228\n\r"
+  "ready_members\030\004 \003(\0132!.CMsgReadyCheckStat"
+  "us.ReadyMember\032h\n\013ReadyMember\022\022\n\naccount"
+  "_id\030\001 \001(\r\022E\n\014ready_status\030\002 \001(\0162\022.EReady"
+  "CheckStatus:\033k_EReadyCheckStatus_Unknown"
+  "\"\034\n\032CMsgPartyReadyCheckRequest\"l\n\033CMsgPa"
+  "rtyReadyCheckResponse\022M\n\006result\030\001 \001(\0162\031."
+  "EReadyCheckRequestResult:\"k_EReadyCheckR"
+  "equestResult_Success\"g\n\036CMsgPartyReadyCh"
+  "eckAcknowledge\022E\n\014ready_status\030\001 \001(\0162\022.E"
+  "ReadyCheckStatus:\033k_EReadyCheckStatus_Un"
+  "known\",\n\031CMsgLobbyEventGameDetails\022\017\n\007kv"
+  "_data\030\001 \001(\014\"\271\001\n\031CMsgMatchMatchmakingStat"
+  "s\022\032\n\022average_queue_time\030\001 \001(\r\022\032\n\022maximum"
+  "_queue_time\030\002 \001(\r\022d\n\027behavior_score_vari"
+  "ance\030\003 \001(\0162\034.EMatchBehaviorScoreVariance"
+  ":%k_EMatchBehaviorScoreVariance_Invalid\""
+  "\317o\n\010CMvpData\022 \n\004mvps\030\001 \003(\0132\022.CMvpData.Mv"
+  "pDatum\022&\n\nevent_mvps\030\002 \003(\0132\022.CMvpData.Mv"
+  "pDatum\032\370n\n\010MvpDatum\022\023\n\013player_slot\030\001 \001(\r"
+  "\0221\n\taccolades\030\002 \003(\0132\036.CMvpData.MvpDatum."
+  "MvpAccolade\032\243n\n\013MvpAccolade\022C\n\004type\030\001 \001("
+  "\0162..CMvpData.MvpDatum.MvpAccolade.MvpAcc"
+  "oladeType:\005kills\022\024\n\014detail_value\030\002 \001(\002\"\270"
+  "m\n\017MvpAccoladeType\022\t\n\005kills\020\001\022\n\n\006deaths\020"
+  "\002\022\013\n\007assists\020\003\022\r\n\tnet_worth\020\005\022\016\n\nitem_va"
+  "lue\020\006\022\026\n\022support_gold_spent\020\007\022\020\n\014wards_p"
+  "laced\020\010\022\013\n\007dewards\020\t\022\021\n\rcamps_stacked\020\n\022"
+  "\r\n\tlast_hits\020\013\022\n\n\006denies\020\014\022\"\n\036kKillEater"
+  "Event_Killing_Sprees\020\r\022\033\n\027kKillEaterEven"
+  "t_Godlike\020\016\022$\n kKillEaterEvent_Towers_De"
+  "stroyed\020\017\022.\n*kKillEaterEventType_Invoker"
+  "_SunstrikeKills\020\020\022!\n\035kKillEaterEventType"
+  "_Axe_Culls\020\021\022-\n)kKillEaterEventType_Axe_"
+  "BattleHungerKills\020\022\022&\n\"kKillEaterEventTy"
+  "pe_LowHealthKills\020\023\022,\n(kKillEaterEventTy"
+  "pe_Invoker_TornadoKills\020\024\022(\n$kKillEaterE"
+  "ventType_Sven_DoubleStuns\020\025\022*\n&kKillEate"
+  "rEventType_Sven_WarcryAssists\020\026\022.\n*kKill"
+  "EaterEventType_Sven_CleaveDoubleKills\020\027\022"
+  "/\n+kKillEaterEventType_Sven_TeleportInte"
+  "rrupts\020\030\022,\n(kKillEaterEventType_Faceless"
+  "_MultiChrono\020\031\022,\n(kKillEaterEventType_Fa"
+  "celess_ChronoKills\020\032\022(\n$kKillEaterEventT"
+  "ype_Ursa_MultiShocks\020\033\022#\n\037kKillEaterEven"
+  "tType_RoshanKills\020\034\022(\n$kKillEaterEventTy"
+  "pe_Lion_FingerKills\020\035\022,\n(kKillEaterEvent"
+  "Type_Riki_SmokedHeroKills\020 \022.\n*kKillEate"
+  "rEventType_HeroesRevealedWithDust\020!\0227\n3k"
+  "KillEaterEventType_SkeletonKing_Reincarn"
+  "ationKills\020\"\022+\n\'kKillEaterEventType_Skyw"
+  "rath_FlareKills\020#\022/\n+kKillEaterEventType"
+  "_Leshrac_SplitEarthStuns\020$\022,\n(kKillEater"
+  "EventType_Mirana_MaxStunArrows\020%\0228\n4kKil"
+  "lEaterEventType_PhantomAssassin_CoupdeGr"
+  "aceCrits\020&\0223\n/kKillEaterEventType_Phanto"
+  "mAssassin_DaggerCrits\020\'\022(\n$kKillEaterEve"
+  "ntType_Meepo_Earthbinds\020(\0220\n,kKillEaterE"
+  "ventType_Bloodseeker_RuptureKills\020)\022,\n(k"
+  "KillEaterEventType_Slark_LeashedEnemies\020"
+  "*\0222\n.kKillEaterEventType_Disruptor_Fount"
+  "ainGlimpses\020+\022+\n\'kKillEaterEventType_Rub"
+  "ick_SpellsStolen\020,\022.\n*kKillEaterEventTyp"
+  "e_Rubick_UltimatesStolen\020-\022*\n&kKillEater"
+  "EventType_Doom_EnemiesDoomed\020.\0220\n,kKillE"
+  "aterEventType_Omniknight_Purifications\020/"
+  "\0221\n-kKillEaterEventType_Omniknight_Allie"
+  "sRepelled\0200\0222\n.kKillEaterEventType_Omnik"
+  "night_EnemiesRepelled\0201\0222\n.kKillEaterEve"
+  "ntType_Warlock_FiveHeroFatalBonds\0202\0228\n4k"
+  "KillEaterEventType_CrystalMaiden_Frostbi"
+  "ttenEnemies\0203\0222\n.kKillEaterEventType_Cry"
+  "stalMaiden_CrystalNovas\0204\0221\n-kKillEaterE"
+  "ventType_Kunkka_DoubleHeroTorrents\0205\0223\n/"
+  "kKillEaterEventType_Kunkka_TripleHeroGho"
+  "stShips\0206\0221\n-kKillEaterEventType_NagaSir"
+  "en_EnemiesEnsnared\0207\0224\n0kKillEaterEventT"
+  "ype_NagaSiren_TripleHeroRipTides\0208\0223\n/kK"
+  "illEaterEventType_Lycan_KillsDuringShape"
+  "shift\0209\022,\n(kKillEaterEventType_Pudge_Dis"
+  "memberKills\020:\022/\n+kKillEaterEventType_Pud"
+  "ge_EnemyHeroesHooked\020;\022\'\n#kKillEaterEven"
+  "tType_Pudge_HookKills\020<\0225\n1kKillEaterEve"
+  "ntType_Pudge_UnseenEnemyHeroesHooked\020=\0222"
+  "\n.kKillEaterEventType_DrowRanger_Enemies"
+  "Silenced\020>\0224\n0kKillEaterEventType_DrowRa"
+  "nger_MultiHeroSilences\020\?\0220\n,kKillEaterEv"
+  "entType_DrowRanger_SilencedKills\020@\0222\n.kK"
+  "illEaterEventType_DrowRanger_FrostArrowK"
+  "ills\020A\0226\n2kKillEaterEventType_DragonKnig"
+  "ht_KillsInDragonForm\020B\0225\n1kKillEaterEven"
+  "tType_DragonKnight_BreatheFireKills\020C\0220\n"
+  ",kKillEaterEventType_DragonKnight_Splash"
+  "Kills\020D\022-\n)kKillEaterEventType_WitchDoct"
+  "or_CaskStuns\020E\0221\n-kKillEaterEventType_Wi"
+  "tchDoctor_MaledictKills\020F\0226\n2kKillEaterE"
+  "ventType_WitchDoctor_MultiHeroMaledicts\020"
+  "G\0222\n.kKillEaterEventType_WitchDoctor_Dea"
+  "thWardKills\020H\0224\n0kKillEaterEventType_Dis"
+  "ruptor_ThunderStrikeKills\020I\0220\n,kKillEate"
+  "rEventType_Disruptor_HeroesGlimpsed\020J\0228\n"
+  "4kKillEaterEventType_CrystalMaiden_Freez"
+  "ingFieldKills\020K\022/\n+kKillEaterEventType_M"
+  "edusa_EnemiesPetrified\020M\022/\n+kKillEaterEv"
+  "entType_Warlock_FatalBondsKills\020N\022*\n&kKi"
+  "llEaterEventType_Warlock_GolemKills\020O\022*\n"
+  "&kKillEaterEventType_Tusk_WalrusPunches\020"
+  "P\022*\n&kKillEaterEventType_Tusk_SnowballSt"
+  "uns\020Q\0220\n,kKillEaterEventType_Earthshaker"
+  "_FissureStuns\020R\0222\n.kKillEaterEventType_E"
+  "arthshaker_3HeroEchoslams\020S\0222\n.kKillEate"
+  "rEventType_SandKing_BurrowstrikeStuns\020T\022"
+  "/\n+kKillEaterEventType_SandKing_Epicente"
+  "rKills\020U\0225\n1kKillEaterEventType_Skywrath"
+  "Mage_AncientSealKills\020V\0228\n4kKillEaterEve"
+  "ntType_SkywrathMage_ConcussiveShotKills\020"
+  "W\022,\n(kKillEaterEventType_Luna_LucentBeam"
+  "Kills\020X\022)\n%kKillEaterEventType_Luna_Ecli"
+  "pseKills\020Y\0228\n4kKillEaterEventType_Keeper"
+  "OfTheLight_IlluminateKills\020Z\0226\n2kKillEat"
+  "erEventType_KeeperOfTheLight_ManaLeakStu"
+  "ns\020[\022:\n6kKillEaterEventType_KeeperOfTheL"
+  "ight_TeammatesRecalled\020\\\0220\n,kKillEaterEv"
+  "entType_LegionCommander_DuelsWon\020]\022-\n)kK"
+  "illEaterEventType_Beastmaster_RoarKills\020"
+  "^\0222\n.kKillEaterEventType_Beastmaster_Roa"
+  "rMultiKills\020_\0225\n1kKillEaterEventType_Win"
+  "drunner_FocusFireBuildings\020`\0221\n-kKillEat"
+  "erEventType_Windrunner_PowershotKills\020a\022"
+  "6\n2kKillEaterEventType_PhantomAssassin_D"
+  "aggerLastHits\020b\022:\n6kKillEaterEventType_P"
+  "hantomAssassin_PhantomStrikeKills\020c\0224\n0k"
+  "KillEaterEventType_DeathProphet_CryptSwa"
+  "rmKills\020d\022:\n6kKillEaterEventType_DeathPr"
+  "ophet_ExorcismBuildingKills\020e\022<\n8kKillEa"
+  "terEventType_DeathProphet_ExorcismSpirit"
+  "sSummoned\020f\0226\n2kKillEaterEventType_Death"
+  "Prophet_MultiHeroSilences\020g\022-\n)kKillEate"
+  "rEventType_Abaddon_MistCoilKills\020h\022.\n*kK"
+  "illEaterEventType_Abaddon_MistCoilHealed"
+  "\020i\0222\n.kKillEaterEventType_Abaddon_Aphoti"
+  "cShieldKills\020j\0222\n.kKillEaterEventType_Li"
+  "ch_ChainFrostTripleKills\020k\0221\n-kKillEater"
+  "EventType_Lich_ChainFrostMultiKills\020l\022.\n"
+  "*kKillEaterEventType_Lich_ChainFrostBoun"
+  "ces\020m\022)\n%kKillEaterEventType_Ursa_Enrage"
+  "dKills\020n\022,\n(kKillEaterEventType_Ursa_Ear"
+  "thshockKills\020o\022-\n)kKillEaterEventType_Li"
+  "na_LagunaBladeKills\020p\022-\n)kKillEaterEvent"
+  "Type_Lina_DragonSlaveKills\020q\0222\n.kKillEat"
+  "erEventType_Lina_LightStrikeArrayStuns\020r"
+  "\022&\n\"kKillEaterEvent_Barracks_Destroyed\020s"
+  "\022-\n)kKillEaterEvent_TemplarAssassin_Meld"
+  "Kills\020t\0220\n,kKillEaterEvent_TemplarAssass"
+  "in_HeroesSlowed\020u\022-\n)kKillEaterEvent_Sni"
+  "per_AssassinationKills\020v\022(\n$kKillEaterEv"
+  "ent_Sniper_HeadshotStuns\020w\022*\n&kKillEater"
+  "Event_EarthSpirit_SmashStuns\020x\022,\n(kKillE"
+  "aterEvent_EarthSpirit_GripSilences\020y\022-\n)"
+  "kKillEaterEvent_ShadowShaman_ShackleKill"
+  "s\020z\022)\n%kKillEaterEvent_ShadowShaman_HexK"
+  "ills\020{\022*\n&kKillEaterEvent_Centaur_Enemie"
+  "sStomped\020|\022+\n\'kKillEaterEvent_Centaur_Do"
+  "ubleEdgeKills\020}\022\'\n#kKillEaterEvent_Centa"
+  "ur_ReturnKills\020~\022.\n*kKillEaterEvent_Embe"
+  "rSpirit_EnemiesChained\020\177\0228\n3kKillEaterEv"
+  "ent_EmberSpirit_SleightOfFistMultiKills\020"
+  "\200\001\022\"\n\035kKillEaterEvent_Puck_OrbKills\020\201\001\0222"
+  "\n-kKillEaterEvent_VengefulSpirit_Enemies"
+  "Stunned\020\202\001\022*\n%kKillEaterEvent_Lifesteale"
+  "r_RageKills\020\203\001\0220\n+kKillEaterEvent_Lifest"
+  "ealer_OpenWoundsKills\020\204\001\022,\n\'kKillEaterEv"
+  "ent_Lifestealer_InfestKills\020\205\001\022+\n&kKillE"
+  "aterEvent_ElderTitan_SpiritKills\020\206\001\022*\n%k"
+  "KillEaterEvent_ElderTitan_GoodStomps\020\207\001\022"
+  "*\n%kKillEaterEvent_Clockwerk_RocketKills"
+  "\020\210\001\022/\n*kKillEaterEvent_Clockwerk_BlindRo"
+  "cketKills\020\211\001\022*\n%kKillEaterEvent_StormSpi"
+  "rit_BallKills\020\212\001\0223\n.kKillEaterEvent_Stor"
+  "mSpirit_DoubleRemnantKills\020\213\001\022,\n\'kKillEa"
+  "terEvent_StormSpirit_VortexKills\020\214\001\022.\n)k"
+  "KillEaterEvent_Tinker_DoubleMissileKills"
+  "\020\215\001\022&\n!kKillEaterEvent_Tinker_LaserKills"
+  "\020\216\001\022)\n$kKillEaterEvent_Techies_SuicideKi"
+  "lls\020\217\001\022*\n%kKillEaterEvent_Techies_LandMi"
+  "neKills\020\220\001\022,\n\'kKillEaterEvent_Techies_St"
+  "atisTrapStuns\020\221\001\022,\n\'kKillEaterEvent_Tech"
+  "ies_RemoteMineKills\020\222\001\0220\n+kKillEaterEven"
+  "t_ShadowFiend_TripleRazeKills\020\223\001\0222\n-kKil"
+  "lEaterEvent_ShadowFiend_RequiemMultiKill"
+  "s\020\224\001\022+\n&kKillEaterEvent_ShadowFiend_QRaz"
+  "eKills\020\225\001\022+\n&kKillEaterEvent_ShadowFiend"
+  "_WRazeKills\020\226\001\022+\n&kKillEaterEvent_Shadow"
+  "Fiend_ERazeKills\020\227\001\022+\n&kKillEaterEvent_O"
+  "racle_FatesEdictKills\020\230\001\022-\n(kKillEaterEv"
+  "ent_Oracle_FalsePromiseSaves\020\231\001\022.\n)kKill"
+  "EaterEvent_Juggernaut_OmnislashKills\020\232\001\022"
+  "7\n2kKillEaterEventType_SkeletonKing_Skel"
+  "etonHeroKills\020\235\001\022:\n5kKillEaterEventType_"
+  "DarkWillow_CursedCrownTripleStuns\020\236\001\0221\n,"
+  "kKillEaterEventType_Dazzle_ShallowGraveS"
+  "aves\020\237\001\0220\n+kKillEaterEventType_Dazzle_Po"
+  "isonTouchKills\020\240\001\022%\n kKillEaterEventType"
+  "_ThreeManMeks\020\241\001\0220\n+kKillEaterEventType_"
+  "Viper_PoisonAttackKills\020\242\001\0221\n,kKillEater"
+  "EventType_Viper_CorrosiveSkinKills\020\243\001\022\'\n"
+  "\"kKillEaterEventType_ThreeHeroVeils\020\244\001\0225"
+  "\n0kKillEaterEventType_Viper_KillsDuringV"
+  "iperStrike\020\245\001\022(\n#kKillEaterEventType_Sol"
+  "arCrestKills\020\246\001\022,\n\'kKillEaterEventType_T"
+  "iny_TreeThrowKills\020\247\001\022+\n&kKillEaterEvent"
+  "Type_Riki_BackstabKills\020\250\001\0228\n3kKillEater"
+  "EventType_Phoenix_ThreeHeroSupernovaStun"
+  "s\020\251\001\0227\n2kKillEaterEventType_Terrorblade_"
+  "MetamorphosisKills\020\252\001\022.\n)kKillEaterEvent"
+  "Type_Lion_GreatFingerKills\020\253\001\022;\n6kKillEa"
+  "terEventType_Antimage_SpellsBlockedWithA"
+  "ghanims\020\254\001\0223\n.kKillEaterEventType_Antima"
+  "ge_ThreeManManaVoids\020\255\001\0225\n0kKillEaterEve"
+  "ntType_ArcWarden_TempestDoubleKills\020\256\001\0223"
+  "\n.kKillEaterEventType_ArcWarden_SparkWra"
+  "ithKills\020\257\001\022+\n&kKillEaterEventType_Bane_"
+  "BrainSapKills\020\260\001\022-\n(kKillEaterEventType_"
+  "Bane_FiendsGripKills\020\261\001\0227\n2kKillEaterEve"
+  "ntType_Batrider_TripleHeroFlamebreaks\020\262\001"
+  "\0223\n.kKillEaterEventType_Batrider_DoubleH"
+  "eroLassoes\020\263\001\022:\n5kKillEaterEventType_Bre"
+  "wmaster_KillsDuringPrimalSplit\020\264\001\022>\n9kKi"
+  "llEaterEventType_Bristleback_KillsUnderF"
+  "ourQuillStacks\020\265\001\0227\n2kKillEaterEventType"
+  "_Bristleback_TripleHeroNasalGoo\020\266\001\0228\n3kK"
+  "illEaterEventType_Broodmother_Spiderling"
+  "HeroKills\020\267\001\0223\n.kKillEaterEventType_Broo"
+  "dmother_KillsInsideWeb\020\270\001\0222\n-kKillEaterE"
+  "ventType_Centaur_ThreeHeroStampede\020\271\001\0225\n"
+  "0kKillEaterEventType_ChaosKnight_Reality"
+  "RiftKills\020\272\001\0220\n+kKillEaterEventType_Chen"
+  "_KillsWithPenitence\020\273\001\022:\n5kKillEaterEven"
+  "tType_CrystalMaiden_TwoHeroCrystalNovas\020"
+  "\274\001\022>\n9kKillEaterEventType_CrystalMaiden_"
+  "ThreeHeroFreezingFields\020\275\001\022/\n*kKillEater"
+  "EventType_Dazzle_ShadowWaveKills\020\276\001\0221\n,k"
+  "KillEaterEventType_DeathProphet_SiphonKi"
+  "lls\020\277\001\022=\n8kKillEaterEventType_DeathProph"
+  "et_ExorcismKillsDuringEuls\020\300\001\022C\n>kKillEa"
+  "terEventType_Disruptor_ThreeHeroKineticF"
+  "ieldStaticStorm\020\301\001\0224\n/kKillEaterEventTyp"
+  "e_Doom_InfernalBladeBurnKills\020\302\001\022@\n;kKil"
+  "lEaterEventType_DrowRanger_PrecisionAura"
+  "CreepTowerKills\020\303\001\0221\n,kKillEaterEventTyp"
+  "e_EmberSpirit_RemnantKills\020\304\001\0227\n2kKillEa"
+  "terEventType_EmberSpirit_SleightOfFistKi"
+  "lls\020\305\001\022<\n7kKillEaterEventType_Enigma_Mid"
+  "nightPulseBlackHoleCombos\020\306\001\0222\n-kKillEat"
+  "erEventType_Enigma_ThreeManBlackHoles\020\307\001"
+  "\022;\n6kKillEaterEventType_FacelessVoid_Mul"
+  "tiHeroTimeDilation\020\310\001\0227\n2kKillEaterEvent"
+  "Type_Gyrocopter_ThreeHeroFlakCannon\020\311\001\0226"
+  "\n1kKillEaterEventType_Gyrocopter_HomingM"
+  "issileKills\020\312\001\0226\n1kKillEaterEventType_Gy"
+  "rocopter_RocketBarrageKills\020\313\001\0224\n/kKillE"
+  "aterEventType_Huskar_KillsDuringLifeBrea"
+  "k\020\314\001\0221\n,kKillEaterEventType_Huskar_Burni"
+  "ngSpearKills\020\315\001\0221\n,kKillEaterEventType_I"
+  "nvoker_MultiHeroIceWall\020\316\001\022-\n(kKillEater"
+  "EventType_Invoker_ThreeHeroEMP\020\317\001\0228\n3kKi"
+  "llEaterEventType_Invoker_ThreeHeroDeafen"
+  "ingBlast\020\320\001\0225\n0kKillEaterEventType_Invok"
+  "er_MultiHeroChaosMeteor\020\321\001\0223\n.kKillEater"
+  "EventType_Jakiro_MultiHeroDualBreath\020\322\001\022"
+  "6\n1kKillEaterEventType_Jakiro_IcePathMac"
+  "ropyreCombos\020\323\001\022/\n*kKillEaterEventType_L"
+  "eshrac_PulseNovaKills\020\324\001\0228\n3kKillEaterEv"
+  "entType_Leshrac_ThreeHeroLightningStorm\020"
+  "\325\001\0224\n/kKillEaterEventType_Lion_ThreeHero"
+  "FingerOfDeath\020\326\001\022(\n#kKillEaterEventType_"
+  "Meepo_PoofKills\020\327\001\0222\n-kKillEaterEventTyp"
+  "e_Meepo_MultiHeroEarthbinds\020\330\001\0224\n/kKillE"
+  "aterEventType_NightStalker_NighttimeKill"
+  "s\020\331\001\0227\n2kKillEaterEventType_Morphling_Ki"
+  "llsDuringReplicate\020\332\001\0220\n+kKillEaterEvent"
+  "Type_OgreMagi_FireblastKills\020\333\001\022-\n(kKill"
+  "EaterEventType_OgreMagi_IgniteKills\020\334\001\022."
+  "\n)kKillEaterEventType_DominatingKillStre"
+  "aks\020\335\001\022(\n#kKillEaterEventType_MegaKillSt"
+  "reaks\020\336\001\0220\n+kKillEaterEventType_Alchemis"
+  "t_AghanimsGiven\020\337\001\022,\n\'kKillEaterEventTyp"
+  "e_VeilsLeadingToKills\020\340\001\022+\n&kKillEaterEv"
+  "entType_DustLeadingToKills\020\341\001\0227\n2kKillEa"
+  "terEventType_WitchDoctor_MultiHeroCaskSt"
+  "uns\020\342\001\022-\n(kKillEaterEventType_Weaver_Shu"
+  "kuchiKills\020\343\001\0229\n4kKillEaterEventType_Win"
+  "drunner_ShackleFocusFireKills\020\344\001\022B\n=kKil"
+  "lEaterEventType_VengefulSpirit_Vengeance"
+  "AuraIllusionKills\020\345\001\022.\n)kKillEaterEventT"
+  "ype_Tusk_WalrusPunchKills\020\346\001\022/\n*kKillEat"
+  "erEventType_Tinker_MultiHeroLasers\020\347\001\022;\n"
+  "6kKillEaterEventType_TemplarAssassin_Mul"
+  "tiHeroPsiBlades\020\350\001\0225\n0kKillEaterEventTyp"
+  "e_Sven_KillsDuringGodsStrength\020\351\001\0222\n-kKi"
+  "llEaterEventType_Sniper_ThreeHeroShrapne"
+  "ls\020\352\001\0225\n0kKillEaterEventType_Slark_Kills"
+  "DuringShadowDance\020\353\001\022:\n5kKillEaterEventT"
+  "ype_ShadowShaman_MultiHeroEtherShocks\020\354\001"
+  "\022=\n8kKillEaterEventType_ShadowShaman_Ser"
+  "pentWardShackleKills\020\355\001\0227\n2kKillEaterEve"
+  "ntType_Riki_ThreeHeroTricksOfTheTrade\020\356\001"
+  "\0221\n,kKillEaterEventType_Razor_EyeOfTheSt"
+  "ormKills\020\357\001\022-\n(kKillEaterEventType_Pugna"
+  "_LifeDrainKills\020\360\001\022>\n9kKillEaterEventTyp"
+  "e_ObsidianDestroyer_SanitysEclipseKills\020"
+  "\361\001\0224\n/kKillEaterEventType_Oracle_MultiHe"
+  "roFortunesEnd\020\362\001\0225\n0kKillEaterEventType_"
+  "Omniknight_PurificationKills\020\363\001\022C\n>kKill"
+  "EaterEventType_NightStalker_EnemyMissesU"
+  "nderCripplingFear\020\364\001\0224\n/kKillEaterEventT"
+  "ype_Warlock_ThreeHeroFatalBonds\020\365\001\0223\n.kK"
+  "illEaterEventType_Riki_TricksOfTheTradeK"
+  "ills\020\366\001\0225\n0kKillEaterEventType_Earthshak"
+  "er_AftershockHits10\020\367\001\0223\n.kKillEaterEven"
+  "tType_Earthshaker_5HeroEchoslams\020\370\001\0222\n-k"
+  "KillEaterEventType_Lina_LagunaBladeHeroK"
+  "ills\020\371\001\0222\n-kKillEaterEventType_Lina_Ligh"
+  "tStrikeHeroStuns\020\372\001\0226\n1kKillEaterEventTy"
+  "pe_Earthshaker_FissureMultiStuns\020\373\001\022/\n*k"
+  "KillEaterEventType_Earthshaker_TotemKill"
+  "s\020\374\001\0223\n.kKillEaterEventType_Pangolier_Sw"
+  "ashbuckleKills\020\375\001\0222\n-kKillEaterEventType"
+  "_Furion_EnemyHeroesTrapped\020\376\001\0224\n/kKillEa"
+  "terEventType_Pangolier_HeartpiercerKills"
+  "\020\377\001\0222\n-kKillEaterEventType_Medusa_MultiH"
+  "eroStoneGaze\020\200\002\022.\n)kKillEaterEventType_M"
+  "edusa_SplitShotKills\020\201\002\0222\n-kKillEaterEve"
+  "ntType_Mirana_MultiHeroStarstorm\020\202\002\0228\n3k"
+  "KillEaterEventType_Mirana_KillsFromMoonl"
+  "ightShadow\020\203\002\0220\n+kKillEaterEventType_Mag"
+  "nus_MultiHeroSkewers\020\204\002\0228\n3kKillEaterEve"
+  "ntType_Magnus_MultiHeroReversePolarity\020\205"
+  "\002\0229\n4kKillEaterEventType_Magnus_HeroesSl"
+  "owedWithShockwave\020\206\002\0220\n+kKillEaterEventT"
+  "ype_NagaSiren_MultiHeroSong\020\207\002\0225\n0kKillE"
+  "aterEventType_NagaSiren_AlliesHealedBySo"
+  "ng\020\210\002\0220\n+kKillEaterEventType_LoneDruid_M"
+  "ultiHeroRoar\020\211\002\0221\n,kKillEaterEventType_L"
+  "oneDruid_BattleCryKills\020\212\002\0225\n0kKillEater"
+  "EventType_WinterWyvern_ThreeHeroCurses\020\213"
+  "\002\022\?\n:kKillEaterEventType_Antimage_Spells"
+  "BlockedWithCounterspell\020\214\002\0222\n-kKillEater"
+  "EventType_Mars_EnemiesKilledInArena\020\215\002\0221"
+  "\n,kKillEaterEventType_Mars_MultiHeroGods"
+  "Rebuke\020\216\002\022-\n(kKillEaterEventType_Mars_Go"
+  "dsRebukeKills\020\217\002\0222\n-kKillEaterEventType_"
+  "Snapfire_LizardBlobsKills\020\220\002\0224\n/kKillEat"
+  "erEventType_Snapfire_TwoHeroCookieStuns\020"
+  "\221\002\022\026\n\021Custom_KillStreak\020\222\002\022-\n(kKillEater"
+  "EventType_Muerta_DeadShotKills\020\223\002\0222\n-kKi"
+  "llEaterEventType_Muerta_PierceTheVeilKil"
+  "ls\020\224\002\0221\n,kKillEaterEventType_Muerta_Mult"
+  "iHeroDeadShot\020\225\002\0227\n2kKillEaterEventType_"
+  "Muerta_DeadShotsIntoTheCalling\020\226\002\0227\n2kKi"
+  "llEaterEventType_Ringmaster_LongRangeDag"
+  "gerHits\020\227\002\0222\n-kKillEaterEventType_Ringma"
+  "ster_MultiHeroWhips\020\230\002\0227\n2kKillEaterEven"
+  "tType_Ringmaster_MultiHeroMesmerizes\020\231\002\022"
+  "0\n+kKillEaterEventType_Kez_ParryCounterA"
+  "ttacks\020\232\002\022,\n\'kKillEaterEventType_Kez_Rav"
+  "ensVeilKills\020\233\002\022/\n*kKillEaterEventType_K"
+  "ez_RaptorDanceHealing\020\234\002\0222\n-kKillEaterEv"
+  "entType_Kez_KillsDuringFalconRush\020\235\002\0221\n,"
+  "kKillEaterEventType_Seasonal_PartyHatsSt"
+  "olen\020\236\002\022,\n\'kKillEaterEventType_Seasonal_"
+  "TallestHat\020\237\002\0221\n,kKillEaterEventType_Lar"
+  "go_MultiHeroFrogstomp\020\240\002\022\?\n:kKillEaterEv"
+  "entType_Largo_AmphibianRhapsodyKillsAndA"
+  "ssists\020\241\002*\253\001\n\016ELaneSelection\022\035\n\031k_ELaneS"
+  "election_SAFELANE\020\000\022\034\n\030k_ELaneSelection_"
+  "OFFLANE\020\001\022\034\n\030k_ELaneSelection_MIDLANE\020\002\022"
+  "\034\n\030k_ELaneSelection_SUPPORT\020\003\022 \n\034k_ELane"
+  "Selection_HARDSUPPORT\020\004*\205\003\n\023ELaneSelecti"
+  "onFlags\022\"\n\036k_ELaneSelectionFlags_SAFELAN"
+  "E\020\001\022!\n\035k_ELaneSelectionFlags_OFFLANE\020\002\022!"
+  "\n\035k_ELaneSelectionFlags_MIDLANE\020\004\022!\n\035k_E"
+  "LaneSelectionFlags_SUPPORT\020\010\022%\n!k_ELaneS"
+  "electionFlags_HARDSUPPORT\020\020\022\"\n\036k_ELaneSe"
+  "lectionFlagGroup_None\020\000\022\"\n\036k_ELaneSelect"
+  "ionFlagGroup_CORE\020\007\022%\n!k_ELaneSelectionF"
+  "lagGroup_SUPPORT\020\030\022!\n\035k_ELaneSelectionFl"
+  "agGroup_ALL\020\037\022(\n$k_ELaneSelectionFlagGro"
+  "up_HIGHDEMAND\020\022*i\n\026EPartyMatchmakingFlag"
+  "s\022!\n\035k_EPartyMatchmakingFlags_None\020\000\022,\n("
+  "k_EPartyMatchmakingFlags_LargeRankSpread"
+  "\020\001*\334\002\n\024EHighPriorityMMState\022\035\n\031k_EHighPr"
+  "iorityMM_Unknown\020\000\022#\n\037k_EHighPriorityMM_"
+  "MissingMMData\020\001\022%\n!k_EHighPriorityMM_Res"
+  "ourceMissing\020\002\022&\n\"k_EHighPriorityMM_Manu"
+  "allyDisabled\020\003\022!\n\035k_EHighPriorityMM_Min_"
+  "Enabled\020@\022&\n\"k_EHighPriorityMM_AllRolesS"
+  "elected\020A\022#\n\037k_EHighPriorityMM_UsingReso"
+  "urce\020B\022\037\n\033k_EHighPriorityMM_FiveStack\020C\022"
+  " \n\034k_EHighPriorityMM_HighDemand\020D*u\n\021ERe"
+  "adyCheckStatus\022\037\n\033k_EReadyCheckStatus_Un"
+  "known\020\000\022 \n\034k_EReadyCheckStatus_NotReady\020"
+  "\001\022\035\n\031k_EReadyCheckStatus_Ready\020\002*\366\001\n\030ERe"
+  "adyCheckRequestResult\022&\n\"k_EReadyCheckRe"
+  "questResult_Success\020\000\0220\n,k_EReadyCheckRe"
+  "questResult_AlreadyInProgress\020\001\022)\n%k_ERe"
+  "adyCheckRequestResult_NotInParty\020\002\022(\n$k_"
+  "EReadyCheckRequestResult_SendError\020\003\022+\n\'"
+  "k_EReadyCheckRequestResult_UnknownError\020"
+  "\004*\301\001\n\033EMatchBehaviorScoreVariance\022)\n%k_E"
+  "MatchBehaviorScoreVariance_Invalid\020\000\022%\n!"
+  "k_EMatchBehaviorScoreVariance_Low\020\001\022(\n$k"
+  "_EMatchBehaviorScoreVariance_Medium\020\002\022&\n"
+  "\"k_EMatchBehaviorScoreVariance_High\020\003"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_deps[3] = {
   &::descriptor_table_dota_5fshared_5fenums_2eproto,
@@ -1163,9 +1200,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fgcmessages_5
 };
 static ::_pbi::once_flag descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto = {
-    false, false, 19661, descriptor_table_protodef_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto,
+    false, false, 19837, descriptor_table_protodef_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto,
     "dota_gcmessages_common_match_management.proto",
-    &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once, descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_deps, 3, 15,
+    &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once, descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_deps, 3, 16,
     schemas, file_default_instances, TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto::offsets,
     file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto, file_level_enum_descriptors_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto,
     file_level_service_descriptors_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto,
@@ -1907,6 +1944,249 @@ bool EMatchBehaviorScoreVariance_IsValid(int value) {
 
 // ===================================================================
 
+class CSODOTAPartyMember_EventGameLevel::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CSODOTAPartyMember_EventGameLevel>()._impl_._has_bits_);
+  static void set_has_event_id(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_level(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+CSODOTAPartyMember_EventGameLevel::CSODOTAPartyMember_EventGameLevel(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CSODOTAPartyMember.EventGameLevel)
+}
+CSODOTAPartyMember_EventGameLevel::CSODOTAPartyMember_EventGameLevel(const CSODOTAPartyMember_EventGameLevel& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CSODOTAPartyMember_EventGameLevel* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.event_id_){}
+    , decltype(_impl_.level_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.event_id_, &from._impl_.event_id_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.level_) -
+    reinterpret_cast<char*>(&_impl_.event_id_)) + sizeof(_impl_.level_));
+  // @@protoc_insertion_point(copy_constructor:CSODOTAPartyMember.EventGameLevel)
+}
+
+inline void CSODOTAPartyMember_EventGameLevel::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.event_id_){0}
+    , decltype(_impl_.level_){0u}
+  };
+}
+
+CSODOTAPartyMember_EventGameLevel::~CSODOTAPartyMember_EventGameLevel() {
+  // @@protoc_insertion_point(destructor:CSODOTAPartyMember.EventGameLevel)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CSODOTAPartyMember_EventGameLevel::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void CSODOTAPartyMember_EventGameLevel::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CSODOTAPartyMember_EventGameLevel::Clear() {
+// @@protoc_insertion_point(message_clear_start:CSODOTAPartyMember.EventGameLevel)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    ::memset(&_impl_.event_id_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.level_) -
+        reinterpret_cast<char*>(&_impl_.event_id_)) + sizeof(_impl_.level_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CSODOTAPartyMember_EventGameLevel::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional .EEvent event_id = 1 [default = EVENT_ID_NONE];
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          if (PROTOBUF_PREDICT_TRUE(::EEvent_IsValid(val))) {
+            _internal_set_event_id(static_cast<::EEvent>(val));
+          } else {
+            ::PROTOBUF_NAMESPACE_ID::internal::WriteVarint(1, val, mutable_unknown_fields());
+          }
+        } else
+          goto handle_unusual;
+        continue;
+      // optional uint32 level = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _Internal::set_has_level(&has_bits);
+          _impl_.level_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CSODOTAPartyMember_EventGameLevel::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CSODOTAPartyMember.EventGameLevel)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional .EEvent event_id = 1 [default = EVENT_ID_NONE];
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      1, this->_internal_event_id(), target);
+  }
+
+  // optional uint32 level = 2;
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_level(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CSODOTAPartyMember.EventGameLevel)
+  return target;
+}
+
+size_t CSODOTAPartyMember_EventGameLevel::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CSODOTAPartyMember.EventGameLevel)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional .EEvent event_id = 1 [default = EVENT_ID_NONE];
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::_pbi::WireFormatLite::EnumSize(this->_internal_event_id());
+    }
+
+    // optional uint32 level = 2;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_level());
+    }
+
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CSODOTAPartyMember_EventGameLevel::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CSODOTAPartyMember_EventGameLevel::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CSODOTAPartyMember_EventGameLevel::GetClassData() const { return &_class_data_; }
+
+
+void CSODOTAPartyMember_EventGameLevel::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CSODOTAPartyMember_EventGameLevel*>(&to_msg);
+  auto& from = static_cast<const CSODOTAPartyMember_EventGameLevel&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CSODOTAPartyMember.EventGameLevel)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_impl_.event_id_ = from._impl_.event_id_;
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.level_ = from._impl_.level_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CSODOTAPartyMember_EventGameLevel::CopyFrom(const CSODOTAPartyMember_EventGameLevel& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CSODOTAPartyMember.EventGameLevel)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CSODOTAPartyMember_EventGameLevel::IsInitialized() const {
+  return true;
+}
+
+void CSODOTAPartyMember_EventGameLevel::InternalSwap(CSODOTAPartyMember_EventGameLevel* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CSODOTAPartyMember_EventGameLevel, _impl_.level_)
+      + sizeof(CSODOTAPartyMember_EventGameLevel::_impl_.level_)
+      - PROTOBUF_FIELD_OFFSET(CSODOTAPartyMember_EventGameLevel, _impl_.event_id_)>(
+          reinterpret_cast<char*>(&_impl_.event_id_),
+          reinterpret_cast<char*>(&other->_impl_.event_id_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CSODOTAPartyMember_EventGameLevel::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[0]);
+}
+
+// ===================================================================
+
 class CSODOTAPartyMember::_Internal {
  public:
   using HasBits = decltype(std::declval<CSODOTAPartyMember>()._impl_._has_bits_);
@@ -1965,6 +2245,7 @@ CSODOTAPartyMember::CSODOTAPartyMember(const CSODOTAPartyMember& from)
     , decltype(_impl_.region_ping_times_){from._impl_.region_ping_times_}
     , /*decltype(_impl_._region_ping_times_cached_byte_size_)*/{0}
     , decltype(_impl_.banned_hero_ids_){from._impl_.banned_hero_ids_}
+    , decltype(_impl_.event_game_levels_){from._impl_.event_game_levels_}
     , decltype(_impl_.region_ping_failed_bitmask_){}
     , decltype(_impl_.tourney_skill_level_){}
     , decltype(_impl_.tourney_buyin_){}
@@ -1997,6 +2278,7 @@ inline void CSODOTAPartyMember::SharedCtor(
     , decltype(_impl_.region_ping_times_){arena}
     , /*decltype(_impl_._region_ping_times_cached_byte_size_)*/{0}
     , decltype(_impl_.banned_hero_ids_){arena}
+    , decltype(_impl_.event_game_levels_){arena}
     , decltype(_impl_.region_ping_failed_bitmask_){uint64_t{0u}}
     , decltype(_impl_.tourney_skill_level_){0u}
     , decltype(_impl_.tourney_buyin_){0u}
@@ -2026,6 +2308,7 @@ inline void CSODOTAPartyMember::SharedDtor() {
   _impl_.region_ping_codes_.~RepeatedField();
   _impl_.region_ping_times_.~RepeatedField();
   _impl_.banned_hero_ids_.~RepeatedField();
+  _impl_.event_game_levels_.~RepeatedPtrField();
 }
 
 void CSODOTAPartyMember::SetCachedSize(int size) const {
@@ -2041,6 +2324,7 @@ void CSODOTAPartyMember::Clear() {
   _impl_.region_ping_codes_.Clear();
   _impl_.region_ping_times_.Clear();
   _impl_.banned_hero_ids_.Clear();
+  _impl_.event_game_levels_.Clear();
   cached_has_bits = _impl_._has_bits_[0];
   if (cached_has_bits & 0x000000ffu) {
     ::memset(&_impl_.region_ping_failed_bitmask_, 0, static_cast<size_t>(
@@ -2209,6 +2493,19 @@ const char* CSODOTAPartyMember::_InternalParse(const char* ptr, ::_pbi::ParseCon
         } else
           goto handle_unusual;
         continue;
+      // repeated .CSODOTAPartyMember.EventGameLevel event_game_levels = 18;
+      case 18:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 146)) {
+          ptr -= 2;
+          do {
+            ptr += 2;
+            ptr = ctx->ParseMessage(_internal_add_event_game_levels(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<146>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -2336,6 +2633,14 @@ uint8_t* CSODOTAPartyMember::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteInt32ToArray(17, this->_internal_banned_hero_ids(i), target);
   }
 
+  // repeated .CSODOTAPartyMember.EventGameLevel event_game_levels = 18;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_event_game_levels_size()); i < n; i++) {
+    const auto& repfield = this->_internal_event_game_levels(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(18, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2387,6 +2692,13 @@ size_t CSODOTAPartyMember::ByteSizeLong() const {
     total_size += 2 *
                   ::_pbi::FromIntSize(this->_internal_banned_hero_ids_size());
     total_size += data_size;
+  }
+
+  // repeated .CSODOTAPartyMember.EventGameLevel event_game_levels = 18;
+  total_size += 2UL * this->_internal_event_game_levels_size();
+  for (const auto& msg : this->_impl_.event_game_levels_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
 
   cached_has_bits = _impl_._has_bits_[0];
@@ -2475,6 +2787,7 @@ void CSODOTAPartyMember::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, con
   _this->_impl_.region_ping_codes_.MergeFrom(from._impl_.region_ping_codes_);
   _this->_impl_.region_ping_times_.MergeFrom(from._impl_.region_ping_times_);
   _this->_impl_.banned_hero_ids_.MergeFrom(from._impl_.banned_hero_ids_);
+  _this->_impl_.event_game_levels_.MergeFrom(from._impl_.event_game_levels_);
   cached_has_bits = from._impl_._has_bits_[0];
   if (cached_has_bits & 0x000000ffu) {
     if (cached_has_bits & 0x00000001u) {
@@ -2539,6 +2852,7 @@ void CSODOTAPartyMember::InternalSwap(CSODOTAPartyMember* other) {
   _impl_.region_ping_codes_.InternalSwap(&other->_impl_.region_ping_codes_);
   _impl_.region_ping_times_.InternalSwap(&other->_impl_.region_ping_times_);
   _impl_.banned_hero_ids_.InternalSwap(&other->_impl_.banned_hero_ids_);
+  _impl_.event_game_levels_.InternalSwap(&other->_impl_.event_game_levels_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(CSODOTAPartyMember, _impl_.is_steam_china_)
       + sizeof(CSODOTAPartyMember::_impl_.is_steam_china_)
@@ -2550,7 +2864,7 @@ void CSODOTAPartyMember::InternalSwap(CSODOTAPartyMember* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSODOTAPartyMember::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[0]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[1]);
 }
 
 // ===================================================================
@@ -2715,6 +3029,9 @@ class CSODOTAParty::_Internal {
   static void set_has_contains_required_playtester(HasBits* has_bits) {
     (*has_bits)[1] |= 65536u;
   }
+  static void set_has_custom_game_difficulty_level(HasBits* has_bits) {
+    (*has_bits)[1] |= 1048576u;
+  }
 };
 
 const ::CMsgReadyCheckStatus&
@@ -2788,7 +3105,8 @@ CSODOTAParty::CSODOTAParty(const CSODOTAParty& from)
     , decltype(_impl_.contains_required_playtester_){}
     , decltype(_impl_.restricted_from_ranked_account_id_){}
     , decltype(_impl_.rank_spread_likert_scale_){}
-    , decltype(_impl_.behavior_score_likert_scale_){}};
+    , decltype(_impl_.behavior_score_likert_scale_){}
+    , decltype(_impl_.custom_game_difficulty_level_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _impl_.team_name_.InitDefault();
@@ -2803,8 +3121,8 @@ CSODOTAParty::CSODOTAParty(const CSODOTAParty& from)
     _this->_impl_.ready_check_ = new ::CMsgReadyCheckStatus(*from._impl_.ready_check_);
   }
   ::memcpy(&_impl_.party_id_, &from._impl_.party_id_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.behavior_score_likert_scale_) -
-    reinterpret_cast<char*>(&_impl_.party_id_)) + sizeof(_impl_.behavior_score_likert_scale_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.custom_game_difficulty_level_) -
+    reinterpret_cast<char*>(&_impl_.party_id_)) + sizeof(_impl_.custom_game_difficulty_level_));
   // @@protoc_insertion_point(copy_constructor:CSODOTAParty)
 }
 
@@ -2871,6 +3189,7 @@ inline void CSODOTAParty::SharedCtor(
     , decltype(_impl_.restricted_from_ranked_account_id_){0u}
     , decltype(_impl_.rank_spread_likert_scale_){0u}
     , decltype(_impl_.behavior_score_likert_scale_){0u}
+    , decltype(_impl_.custom_game_difficulty_level_){0u}
   };
   _impl_.team_name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -2952,10 +3271,10 @@ void CSODOTAParty::Clear() {
         reinterpret_cast<char*>(&_impl_.restricted_from_ranked_) -
         reinterpret_cast<char*>(&_impl_.matchmaking_flags_)) + sizeof(_impl_.restricted_from_ranked_));
   }
-  if (cached_has_bits & 0x000f0000u) {
+  if (cached_has_bits & 0x001f0000u) {
     ::memset(&_impl_.contains_required_playtester_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&_impl_.behavior_score_likert_scale_) -
-        reinterpret_cast<char*>(&_impl_.contains_required_playtester_)) + sizeof(_impl_.behavior_score_likert_scale_));
+        reinterpret_cast<char*>(&_impl_.custom_game_difficulty_level_) -
+        reinterpret_cast<char*>(&_impl_.contains_required_playtester_)) + sizeof(_impl_.custom_game_difficulty_level_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
@@ -3508,6 +3827,15 @@ const char* CSODOTAParty::_InternalParse(const char* ptr, ::_pbi::ParseContext* 
         } else
           goto handle_unusual;
         continue;
+      // optional uint32 custom_game_difficulty_level = 79;
+      case 79:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 120)) {
+          _Internal::set_has_custom_game_difficulty_level(&_impl_._has_bits_);
+          _impl_.custom_game_difficulty_level_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -3894,6 +4222,12 @@ uint8_t* CSODOTAParty::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteBoolToArray(78, this->_internal_contains_required_playtester(), target);
   }
 
+  // optional uint32 custom_game_difficulty_level = 79;
+  if (cached_has_bits & 0x00100000u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(79, this->_internal_custom_game_difficulty_level(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -4262,7 +4596,7 @@ size_t CSODOTAParty::ByteSizeLong() const {
     }
 
   }
-  if (cached_has_bits & 0x000f0000u) {
+  if (cached_has_bits & 0x001f0000u) {
     // optional bool contains_required_playtester = 78;
     if (cached_has_bits & 0x00010000u) {
       total_size += 2 + 1;
@@ -4287,6 +4621,13 @@ size_t CSODOTAParty::ByteSizeLong() const {
       total_size += 2 +
         ::_pbi::WireFormatLite::UInt32Size(
           this->_internal_behavior_score_likert_scale());
+    }
+
+    // optional uint32 custom_game_difficulty_level = 79;
+    if (cached_has_bits & 0x00100000u) {
+      total_size += 2 +
+        ::_pbi::WireFormatLite::UInt32Size(
+          this->_internal_custom_game_difficulty_level());
     }
 
   }
@@ -4477,7 +4818,7 @@ void CSODOTAParty::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::P
     }
     _this->_impl_._has_bits_[1] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x000f0000u) {
+  if (cached_has_bits & 0x001f0000u) {
     if (cached_has_bits & 0x00010000u) {
       _this->_impl_.contains_required_playtester_ = from._impl_.contains_required_playtester_;
     }
@@ -4489,6 +4830,9 @@ void CSODOTAParty::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::P
     }
     if (cached_has_bits & 0x00080000u) {
       _this->_impl_.behavior_score_likert_scale_ = from._impl_.behavior_score_likert_scale_;
+    }
+    if (cached_has_bits & 0x00100000u) {
+      _this->_impl_.custom_game_difficulty_level_ = from._impl_.custom_game_difficulty_level_;
     }
     _this->_impl_._has_bits_[1] |= cached_has_bits;
   }
@@ -4522,8 +4866,8 @@ void CSODOTAParty::InternalSwap(CSODOTAParty* other) {
       &other->_impl_.team_name_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CSODOTAParty, _impl_.behavior_score_likert_scale_)
-      + sizeof(CSODOTAParty::_impl_.behavior_score_likert_scale_)
+      PROTOBUF_FIELD_OFFSET(CSODOTAParty, _impl_.custom_game_difficulty_level_)
+      + sizeof(CSODOTAParty::_impl_.custom_game_difficulty_level_)
       - PROTOBUF_FIELD_OFFSET(CSODOTAParty, _impl_.ready_check_)>(
           reinterpret_cast<char*>(&_impl_.ready_check_),
           reinterpret_cast<char*>(&other->_impl_.ready_check_));
@@ -4532,7 +4876,7 @@ void CSODOTAParty::InternalSwap(CSODOTAParty* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSODOTAParty::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[1]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[2]);
 }
 
 // ===================================================================
@@ -4828,7 +5172,7 @@ void CSODOTAPartyInvite_PartyMember::InternalSwap(CSODOTAPartyInvite_PartyMember
 ::PROTOBUF_NAMESPACE_ID::Metadata CSODOTAPartyInvite_PartyMember::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[2]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[3]);
 }
 
 // ===================================================================
@@ -5270,7 +5614,7 @@ void CSODOTAPartyInvite::InternalSwap(CSODOTAPartyInvite* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSODOTAPartyInvite::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[3]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[4]);
 }
 
 // ===================================================================
@@ -5625,7 +5969,7 @@ void CMsgLeaverState::InternalSwap(CMsgLeaverState* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgLeaverState::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[4]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[5]);
 }
 
 // ===================================================================
@@ -5868,7 +6212,7 @@ void CMsgReadyCheckStatus_ReadyMember::InternalSwap(CMsgReadyCheckStatus_ReadyMe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgReadyCheckStatus_ReadyMember::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[5]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[6]);
 }
 
 // ===================================================================
@@ -6167,7 +6511,7 @@ void CMsgReadyCheckStatus::InternalSwap(CMsgReadyCheckStatus* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgReadyCheckStatus::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[6]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[7]);
 }
 
 // ===================================================================
@@ -6207,7 +6551,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgPartyReadyCheckRequest::Ge
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgPartyReadyCheckRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[7]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[8]);
 }
 
 // ===================================================================
@@ -6404,7 +6748,7 @@ void CMsgPartyReadyCheckResponse::InternalSwap(CMsgPartyReadyCheckResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgPartyReadyCheckResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[8]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[9]);
 }
 
 // ===================================================================
@@ -6601,7 +6945,7 @@ void CMsgPartyReadyCheckAcknowledge::InternalSwap(CMsgPartyReadyCheckAcknowledge
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgPartyReadyCheckAcknowledge::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[9]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[10]);
 }
 
 // ===================================================================
@@ -6814,7 +7158,7 @@ void CMsgLobbyEventGameDetails::InternalSwap(CMsgLobbyEventGameDetails* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgLobbyEventGameDetails::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[10]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[11]);
 }
 
 // ===================================================================
@@ -7085,7 +7429,7 @@ void CMsgMatchMatchmakingStats::InternalSwap(CMsgMatchMatchmakingStats* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgMatchMatchmakingStats::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[11]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[12]);
 }
 
 // ===================================================================
@@ -7323,7 +7667,7 @@ void CMvpData_MvpDatum_MvpAccolade::InternalSwap(CMvpData_MvpDatum_MvpAccolade* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMvpData_MvpDatum_MvpAccolade::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[12]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[13]);
 }
 
 // ===================================================================
@@ -7548,7 +7892,7 @@ void CMvpData_MvpDatum::InternalSwap(CMvpData_MvpDatum* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMvpData_MvpDatum::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[13]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[14]);
 }
 
 // ===================================================================
@@ -7767,11 +8111,15 @@ void CMvpData::InternalSwap(CMvpData* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMvpData::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_getter, &descriptor_table_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto_once,
-      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[14]);
+      file_level_metadata_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto[15]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
 PROTOBUF_NAMESPACE_OPEN
+template<> PROTOBUF_NOINLINE ::CSODOTAPartyMember_EventGameLevel*
+Arena::CreateMaybeMessage< ::CSODOTAPartyMember_EventGameLevel >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CSODOTAPartyMember_EventGameLevel >(arena);
+}
 template<> PROTOBUF_NOINLINE ::CSODOTAPartyMember*
 Arena::CreateMaybeMessage< ::CSODOTAPartyMember >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CSODOTAPartyMember >(arena);

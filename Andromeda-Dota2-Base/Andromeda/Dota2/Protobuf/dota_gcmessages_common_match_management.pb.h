@@ -94,6 +94,9 @@ extern CSODOTAPartyInvite_PartyMemberDefaultTypeInternal _CSODOTAPartyInvite_Par
 class CSODOTAPartyMember;
 struct CSODOTAPartyMemberDefaultTypeInternal;
 extern CSODOTAPartyMemberDefaultTypeInternal _CSODOTAPartyMember_default_instance_;
+class CSODOTAPartyMember_EventGameLevel;
+struct CSODOTAPartyMember_EventGameLevelDefaultTypeInternal;
+extern CSODOTAPartyMember_EventGameLevelDefaultTypeInternal _CSODOTAPartyMember_EventGameLevel_default_instance_;
 PROTOBUF_NAMESPACE_OPEN
 template<> ::CMsgLeaverState* Arena::CreateMaybeMessage<::CMsgLeaverState>(Arena*);
 template<> ::CMsgLobbyEventGameDetails* Arena::CreateMaybeMessage<::CMsgLobbyEventGameDetails>(Arena*);
@@ -110,6 +113,7 @@ template<> ::CSODOTAParty* Arena::CreateMaybeMessage<::CSODOTAParty>(Arena*);
 template<> ::CSODOTAPartyInvite* Arena::CreateMaybeMessage<::CSODOTAPartyInvite>(Arena*);
 template<> ::CSODOTAPartyInvite_PartyMember* Arena::CreateMaybeMessage<::CSODOTAPartyInvite_PartyMember>(Arena*);
 template<> ::CSODOTAPartyMember* Arena::CreateMaybeMessage<::CSODOTAPartyMember>(Arena*);
+template<> ::CSODOTAPartyMember_EventGameLevel* Arena::CreateMaybeMessage<::CSODOTAPartyMember_EventGameLevel>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 
 enum CSODOTAParty_State : int {
@@ -627,6 +631,181 @@ inline bool EMatchBehaviorScoreVariance_Parse(
 }
 // ===================================================================
 
+class CSODOTAPartyMember_EventGameLevel final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CSODOTAPartyMember.EventGameLevel) */ {
+ public:
+  inline CSODOTAPartyMember_EventGameLevel() : CSODOTAPartyMember_EventGameLevel(nullptr) {}
+  ~CSODOTAPartyMember_EventGameLevel() override;
+  explicit PROTOBUF_CONSTEXPR CSODOTAPartyMember_EventGameLevel(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CSODOTAPartyMember_EventGameLevel(const CSODOTAPartyMember_EventGameLevel& from);
+  CSODOTAPartyMember_EventGameLevel(CSODOTAPartyMember_EventGameLevel&& from) noexcept
+    : CSODOTAPartyMember_EventGameLevel() {
+    *this = ::std::move(from);
+  }
+
+  inline CSODOTAPartyMember_EventGameLevel& operator=(const CSODOTAPartyMember_EventGameLevel& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CSODOTAPartyMember_EventGameLevel& operator=(CSODOTAPartyMember_EventGameLevel&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CSODOTAPartyMember_EventGameLevel& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CSODOTAPartyMember_EventGameLevel* internal_default_instance() {
+    return reinterpret_cast<const CSODOTAPartyMember_EventGameLevel*>(
+               &_CSODOTAPartyMember_EventGameLevel_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    0;
+
+  friend void swap(CSODOTAPartyMember_EventGameLevel& a, CSODOTAPartyMember_EventGameLevel& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CSODOTAPartyMember_EventGameLevel* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CSODOTAPartyMember_EventGameLevel* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CSODOTAPartyMember_EventGameLevel* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CSODOTAPartyMember_EventGameLevel>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CSODOTAPartyMember_EventGameLevel& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CSODOTAPartyMember_EventGameLevel& from) {
+    CSODOTAPartyMember_EventGameLevel::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CSODOTAPartyMember_EventGameLevel* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CSODOTAPartyMember.EventGameLevel";
+  }
+  protected:
+  explicit CSODOTAPartyMember_EventGameLevel(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kEventIdFieldNumber = 1,
+    kLevelFieldNumber = 2,
+  };
+  // optional .EEvent event_id = 1 [default = EVENT_ID_NONE];
+  bool has_event_id() const;
+  private:
+  bool _internal_has_event_id() const;
+  public:
+  void clear_event_id();
+  ::EEvent event_id() const;
+  void set_event_id(::EEvent value);
+  private:
+  ::EEvent _internal_event_id() const;
+  void _internal_set_event_id(::EEvent value);
+  public:
+
+  // optional uint32 level = 2;
+  bool has_level() const;
+  private:
+  bool _internal_has_level() const;
+  public:
+  void clear_level();
+  uint32_t level() const;
+  void set_level(uint32_t value);
+  private:
+  uint32_t _internal_level() const;
+  void _internal_set_level(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CSODOTAPartyMember.EventGameLevel)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    int event_id_;
+    uint32_t level_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CSODOTAPartyMember final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CSODOTAPartyMember) */ {
  public:
@@ -682,7 +861,7 @@ class CSODOTAPartyMember final :
                &_CSODOTAPartyMember_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    0;
+    1;
 
   friend void swap(CSODOTAPartyMember& a, CSODOTAPartyMember& b) {
     a.Swap(&b);
@@ -752,12 +931,15 @@ class CSODOTAPartyMember final :
 
   // nested types ----------------------------------------------------
 
+  typedef CSODOTAPartyMember_EventGameLevel EventGameLevel;
+
   // accessors -------------------------------------------------------
 
   enum : int {
     kRegionPingCodesFieldNumber = 4,
     kRegionPingTimesFieldNumber = 5,
     kBannedHeroIdsFieldNumber = 17,
+    kEventGameLevelsFieldNumber = 18,
     kRegionPingFailedBitmaskFieldNumber = 6,
     kTourneySkillLevelFieldNumber = 7,
     kTourneyBuyinFieldNumber = 8,
@@ -836,6 +1018,24 @@ class CSODOTAPartyMember final :
       banned_hero_ids() const;
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< int32_t >*
       mutable_banned_hero_ids();
+
+  // repeated .CSODOTAPartyMember.EventGameLevel event_game_levels = 18;
+  int event_game_levels_size() const;
+  private:
+  int _internal_event_game_levels_size() const;
+  public:
+  void clear_event_game_levels();
+  ::CSODOTAPartyMember_EventGameLevel* mutable_event_game_levels(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CSODOTAPartyMember_EventGameLevel >*
+      mutable_event_game_levels();
+  private:
+  const ::CSODOTAPartyMember_EventGameLevel& _internal_event_game_levels(int index) const;
+  ::CSODOTAPartyMember_EventGameLevel* _internal_add_event_game_levels();
+  public:
+  const ::CSODOTAPartyMember_EventGameLevel& event_game_levels(int index) const;
+  ::CSODOTAPartyMember_EventGameLevel* add_event_game_levels();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CSODOTAPartyMember_EventGameLevel >&
+      event_game_levels() const;
 
   // optional uint64 region_ping_failed_bitmask = 6;
   bool has_region_ping_failed_bitmask() const;
@@ -1008,6 +1208,7 @@ class CSODOTAPartyMember final :
     ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t > region_ping_times_;
     mutable std::atomic<int> _region_ping_times_cached_byte_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedField< int32_t > banned_hero_ids_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CSODOTAPartyMember_EventGameLevel > event_game_levels_;
     uint64_t region_ping_failed_bitmask_;
     uint32_t tourney_skill_level_;
     uint32_t tourney_buyin_;
@@ -1081,7 +1282,7 @@ class CSODOTAParty final :
                &_CSODOTAParty_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    1;
+    2;
 
   friend void swap(CSODOTAParty& a, CSODOTAParty& b) {
     a.Swap(&b);
@@ -1242,6 +1443,7 @@ class CSODOTAParty final :
     kRestrictedFromRankedAccountIdFieldNumber = 75,
     kRankSpreadLikertScaleFieldNumber = 76,
     kBehaviorScoreLikertScaleFieldNumber = 77,
+    kCustomGameDifficultyLevelFieldNumber = 79,
   };
   // repeated fixed64 member_ids = 3;
   int member_ids_size() const;
@@ -2005,6 +2207,19 @@ class CSODOTAParty final :
   void _internal_set_behavior_score_likert_scale(uint32_t value);
   public:
 
+  // optional uint32 custom_game_difficulty_level = 79;
+  bool has_custom_game_difficulty_level() const;
+  private:
+  bool _internal_has_custom_game_difficulty_level() const;
+  public:
+  void clear_custom_game_difficulty_level();
+  uint32_t custom_game_difficulty_level() const;
+  void set_custom_game_difficulty_level(uint32_t value);
+  private:
+  uint32_t _internal_custom_game_difficulty_level() const;
+  void _internal_set_custom_game_difficulty_level(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:CSODOTAParty)
  private:
   class _Internal;
@@ -2071,6 +2286,7 @@ class CSODOTAParty final :
     uint32_t restricted_from_ranked_account_id_;
     uint32_t rank_spread_likert_scale_;
     uint32_t behavior_score_likert_scale_;
+    uint32_t custom_game_difficulty_level_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_dota_5fgcmessages_5fcommon_5fmatch_5fmanagement_2eproto;
@@ -2132,7 +2348,7 @@ class CSODOTAPartyInvite_PartyMember final :
                &_CSODOTAPartyInvite_PartyMember_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    2;
+    3;
 
   friend void swap(CSODOTAPartyInvite_PartyMember& a, CSODOTAPartyInvite_PartyMember& b) {
     a.Swap(&b);
@@ -2327,7 +2543,7 @@ class CSODOTAPartyInvite final :
                &_CSODOTAPartyInvite_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    4;
 
   friend void swap(CSODOTAPartyInvite& a, CSODOTAPartyInvite& b) {
     a.Swap(&b);
@@ -2604,7 +2820,7 @@ class CMsgLeaverState final :
                &_CMsgLeaverState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(CMsgLeaverState& a, CMsgLeaverState& b) {
     a.Swap(&b);
@@ -2839,7 +3055,7 @@ class CMsgReadyCheckStatus_ReadyMember final :
                &_CMsgReadyCheckStatus_ReadyMember_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    6;
 
   friend void swap(CMsgReadyCheckStatus_ReadyMember& a, CMsgReadyCheckStatus_ReadyMember& b) {
     a.Swap(&b);
@@ -3014,7 +3230,7 @@ class CMsgReadyCheckStatus final :
                &_CMsgReadyCheckStatus_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(CMsgReadyCheckStatus& a, CMsgReadyCheckStatus& b) {
     a.Swap(&b);
@@ -3225,7 +3441,7 @@ class CMsgPartyReadyCheckRequest final :
                &_CMsgPartyReadyCheckRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(CMsgPartyReadyCheckRequest& a, CMsgPartyReadyCheckRequest& b) {
     a.Swap(&b);
@@ -3351,7 +3567,7 @@ class CMsgPartyReadyCheckResponse final :
                &_CMsgPartyReadyCheckResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(CMsgPartyReadyCheckResponse& a, CMsgPartyReadyCheckResponse& b) {
     a.Swap(&b);
@@ -3511,7 +3727,7 @@ class CMsgPartyReadyCheckAcknowledge final :
                &_CMsgPartyReadyCheckAcknowledge_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(CMsgPartyReadyCheckAcknowledge& a, CMsgPartyReadyCheckAcknowledge& b) {
     a.Swap(&b);
@@ -3671,7 +3887,7 @@ class CMsgLobbyEventGameDetails final :
                &_CMsgLobbyEventGameDetails_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(CMsgLobbyEventGameDetails& a, CMsgLobbyEventGameDetails& b) {
     a.Swap(&b);
@@ -3836,7 +4052,7 @@ class CMsgMatchMatchmakingStats final :
                &_CMsgMatchMatchmakingStats_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(CMsgMatchMatchmakingStats& a, CMsgMatchMatchmakingStats& b) {
     a.Swap(&b);
@@ -4026,7 +4242,7 @@ class CMvpData_MvpDatum_MvpAccolade final :
                &_CMvpData_MvpDatum_MvpAccolade_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(CMvpData_MvpDatum_MvpAccolade& a, CMvpData_MvpDatum_MvpAccolade& b) {
     a.Swap(&b);
@@ -4793,7 +5009,7 @@ class CMvpData_MvpDatum final :
                &_CMvpData_MvpDatum_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(CMvpData_MvpDatum& a, CMvpData_MvpDatum& b) {
     a.Swap(&b);
@@ -4975,7 +5191,7 @@ class CMvpData final :
                &_CMvpData_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(CMvpData& a, CMvpData& b) {
     a.Swap(&b);
@@ -5113,6 +5329,67 @@ class CMvpData final :
   #pragma GCC diagnostic push
   #pragma GCC diagnostic ignored "-Wstrict-aliasing"
 #endif  // __GNUC__
+// CSODOTAPartyMember_EventGameLevel
+
+// optional .EEvent event_id = 1 [default = EVENT_ID_NONE];
+inline bool CSODOTAPartyMember_EventGameLevel::_internal_has_event_id() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CSODOTAPartyMember_EventGameLevel::has_event_id() const {
+  return _internal_has_event_id();
+}
+inline void CSODOTAPartyMember_EventGameLevel::clear_event_id() {
+  _impl_.event_id_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline ::EEvent CSODOTAPartyMember_EventGameLevel::_internal_event_id() const {
+  return static_cast< ::EEvent >(_impl_.event_id_);
+}
+inline ::EEvent CSODOTAPartyMember_EventGameLevel::event_id() const {
+  // @@protoc_insertion_point(field_get:CSODOTAPartyMember.EventGameLevel.event_id)
+  return _internal_event_id();
+}
+inline void CSODOTAPartyMember_EventGameLevel::_internal_set_event_id(::EEvent value) {
+  assert(::EEvent_IsValid(value));
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.event_id_ = value;
+}
+inline void CSODOTAPartyMember_EventGameLevel::set_event_id(::EEvent value) {
+  _internal_set_event_id(value);
+  // @@protoc_insertion_point(field_set:CSODOTAPartyMember.EventGameLevel.event_id)
+}
+
+// optional uint32 level = 2;
+inline bool CSODOTAPartyMember_EventGameLevel::_internal_has_level() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CSODOTAPartyMember_EventGameLevel::has_level() const {
+  return _internal_has_level();
+}
+inline void CSODOTAPartyMember_EventGameLevel::clear_level() {
+  _impl_.level_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline uint32_t CSODOTAPartyMember_EventGameLevel::_internal_level() const {
+  return _impl_.level_;
+}
+inline uint32_t CSODOTAPartyMember_EventGameLevel::level() const {
+  // @@protoc_insertion_point(field_get:CSODOTAPartyMember.EventGameLevel.level)
+  return _internal_level();
+}
+inline void CSODOTAPartyMember_EventGameLevel::_internal_set_level(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.level_ = value;
+}
+inline void CSODOTAPartyMember_EventGameLevel::set_level(uint32_t value) {
+  _internal_set_level(value);
+  // @@protoc_insertion_point(field_set:CSODOTAPartyMember.EventGameLevel.level)
+}
+
+// -------------------------------------------------------------------
+
 // CSODOTAPartyMember
 
 // optional bool is_coach = 2;
@@ -5590,6 +5867,46 @@ inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< int32_t >*
 CSODOTAPartyMember::mutable_banned_hero_ids() {
   // @@protoc_insertion_point(field_mutable_list:CSODOTAPartyMember.banned_hero_ids)
   return _internal_mutable_banned_hero_ids();
+}
+
+// repeated .CSODOTAPartyMember.EventGameLevel event_game_levels = 18;
+inline int CSODOTAPartyMember::_internal_event_game_levels_size() const {
+  return _impl_.event_game_levels_.size();
+}
+inline int CSODOTAPartyMember::event_game_levels_size() const {
+  return _internal_event_game_levels_size();
+}
+inline void CSODOTAPartyMember::clear_event_game_levels() {
+  _impl_.event_game_levels_.Clear();
+}
+inline ::CSODOTAPartyMember_EventGameLevel* CSODOTAPartyMember::mutable_event_game_levels(int index) {
+  // @@protoc_insertion_point(field_mutable:CSODOTAPartyMember.event_game_levels)
+  return _impl_.event_game_levels_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CSODOTAPartyMember_EventGameLevel >*
+CSODOTAPartyMember::mutable_event_game_levels() {
+  // @@protoc_insertion_point(field_mutable_list:CSODOTAPartyMember.event_game_levels)
+  return &_impl_.event_game_levels_;
+}
+inline const ::CSODOTAPartyMember_EventGameLevel& CSODOTAPartyMember::_internal_event_game_levels(int index) const {
+  return _impl_.event_game_levels_.Get(index);
+}
+inline const ::CSODOTAPartyMember_EventGameLevel& CSODOTAPartyMember::event_game_levels(int index) const {
+  // @@protoc_insertion_point(field_get:CSODOTAPartyMember.event_game_levels)
+  return _internal_event_game_levels(index);
+}
+inline ::CSODOTAPartyMember_EventGameLevel* CSODOTAPartyMember::_internal_add_event_game_levels() {
+  return _impl_.event_game_levels_.Add();
+}
+inline ::CSODOTAPartyMember_EventGameLevel* CSODOTAPartyMember::add_event_game_levels() {
+  ::CSODOTAPartyMember_EventGameLevel* _add = _internal_add_event_game_levels();
+  // @@protoc_insertion_point(field_add:CSODOTAPartyMember.event_game_levels)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CSODOTAPartyMember_EventGameLevel >&
+CSODOTAPartyMember::event_game_levels() const {
+  // @@protoc_insertion_point(field_list:CSODOTAPartyMember.event_game_levels)
+  return _impl_.event_game_levels_;
 }
 
 // -------------------------------------------------------------------
@@ -7325,6 +7642,34 @@ inline void CSODOTAParty::set_contains_required_playtester(bool value) {
   // @@protoc_insertion_point(field_set:CSODOTAParty.contains_required_playtester)
 }
 
+// optional uint32 custom_game_difficulty_level = 79;
+inline bool CSODOTAParty::_internal_has_custom_game_difficulty_level() const {
+  bool value = (_impl_._has_bits_[1] & 0x00100000u) != 0;
+  return value;
+}
+inline bool CSODOTAParty::has_custom_game_difficulty_level() const {
+  return _internal_has_custom_game_difficulty_level();
+}
+inline void CSODOTAParty::clear_custom_game_difficulty_level() {
+  _impl_.custom_game_difficulty_level_ = 0u;
+  _impl_._has_bits_[1] &= ~0x00100000u;
+}
+inline uint32_t CSODOTAParty::_internal_custom_game_difficulty_level() const {
+  return _impl_.custom_game_difficulty_level_;
+}
+inline uint32_t CSODOTAParty::custom_game_difficulty_level() const {
+  // @@protoc_insertion_point(field_get:CSODOTAParty.custom_game_difficulty_level)
+  return _internal_custom_game_difficulty_level();
+}
+inline void CSODOTAParty::_internal_set_custom_game_difficulty_level(uint32_t value) {
+  _impl_._has_bits_[1] |= 0x00100000u;
+  _impl_.custom_game_difficulty_level_ = value;
+}
+inline void CSODOTAParty::set_custom_game_difficulty_level(uint32_t value) {
+  _internal_set_custom_game_difficulty_level(value);
+  // @@protoc_insertion_point(field_set:CSODOTAParty.custom_game_difficulty_level)
+}
+
 // -------------------------------------------------------------------
 
 // CSODOTAPartyInvite_PartyMember
@@ -8546,6 +8891,8 @@ CMvpData::event_mvps() const {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

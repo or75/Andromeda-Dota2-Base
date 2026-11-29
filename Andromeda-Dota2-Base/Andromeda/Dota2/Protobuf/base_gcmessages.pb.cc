@@ -384,6 +384,20 @@ struct CMsgSortItemsDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgSortItemsDefaultTypeInternal _CMsgSortItems_default_instance_;
+PROTOBUF_CONSTEXPR CMsgDeleteItem::CMsgDeleteItem(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.item_id_)*/uint64_t{0u}} {}
+struct CMsgDeleteItemDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CMsgDeleteItemDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CMsgDeleteItemDefaultTypeInternal() {}
+  union {
+    CMsgDeleteItem _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgDeleteItemDefaultTypeInternal _CMsgDeleteItem_default_instance_;
 PROTOBUF_CONSTEXPR CMsgItemAcknowledged::CMsgItemAcknowledged(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -967,7 +981,7 @@ struct CMsgGCToServerSteamLearnUseHTTPDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgGCToServerSteamLearnUseHTTPDefaultTypeInternal _CMsgGCToServerSteamLearnUseHTTP_default_instance_;
-static ::_pb::Metadata file_level_metadata_base_5fgcmessages_2eproto[62];
+static ::_pb::Metadata file_level_metadata_base_5fgcmessages_2eproto[63];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_base_5fgcmessages_2eproto[6];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_base_5fgcmessages_2eproto = nullptr;
 
@@ -1257,6 +1271,14 @@ const uint32_t TableStruct_base_5fgcmessages_2eproto::offsets[] PROTOBUF_SECTION
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::CMsgSortItems, _impl_.sort_type_),
+  0,
+  PROTOBUF_FIELD_OFFSET(::CMsgDeleteItem, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CMsgDeleteItem, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CMsgDeleteItem, _impl_.item_id_),
   0,
   PROTOBUF_FIELD_OFFSET(::CMsgItemAcknowledged, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CMsgItemAcknowledged, _internal_metadata_),
@@ -1664,46 +1686,47 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 234, 242, -1, sizeof(::CSOEconItemEquipped)},
   { 244, 264, -1, sizeof(::CSOEconItem)},
   { 278, 285, -1, sizeof(::CMsgSortItems)},
-  { 286, 298, -1, sizeof(::CMsgItemAcknowledged)},
-  { 304, 312, -1, sizeof(::CMsgSetItemPositions_ItemPosition)},
-  { 314, -1, -1, sizeof(::CMsgSetItemPositions)},
-  { 321, 328, -1, sizeof(::CMsgGCStorePurchaseCancel)},
-  { 329, 336, -1, sizeof(::CMsgGCStorePurchaseCancelResponse)},
-  { 337, 344, -1, sizeof(::CMsgGCStorePurchaseFinalize)},
-  { 345, 353, -1, sizeof(::CMsgGCStorePurchaseFinalizeResponse)},
-  { 355, 362, -1, sizeof(::CMsgGCToGCBannedWordListUpdated)},
-  { 363, 371, -1, sizeof(::CMsgGCToGCDirtySDOCache)},
-  { 373, -1, -1, sizeof(::CMsgSDONoMemcached)},
-  { 379, 386, -1, sizeof(::CMsgGCToGCUpdateSQLKeyValue)},
-  { 387, 394, -1, sizeof(::CMsgGCServerVersionUpdated)},
-  { 395, 402, -1, sizeof(::CMsgGCClientVersionUpdated)},
-  { 403, -1, -1, sizeof(::CMsgGCToGCWebAPIAccountChanged)},
-  { 409, 418, -1, sizeof(::CMsgExtractGems)},
-  { 421, 429, -1, sizeof(::CMsgExtractGemsResponse)},
-  { 431, 440, -1, sizeof(::CMsgAddSocket)},
-  { 443, 452, -1, sizeof(::CMsgAddSocketResponse)},
-  { 455, 463, -1, sizeof(::CMsgAddItemToSocketData)},
-  { 465, 473, -1, sizeof(::CMsgAddItemToSocket)},
-  { 475, 484, -1, sizeof(::CMsgAddItemToSocketResponse)},
-  { 487, 495, -1, sizeof(::CMsgResetStrangeGemCount)},
-  { 497, 504, -1, sizeof(::CMsgResetStrangeGemCountResponse)},
-  { 505, 514, -1, sizeof(::CMsgGCToClientPollFileRequest)},
-  { 517, 526, -1, sizeof(::CMsgGCToClientPollFileResponse)},
-  { 529, 537, -1, sizeof(::CMsgGCToGCPerformManualOp)},
-  { 539, 547, -1, sizeof(::CMsgGCToGCPerformManualOpCompleted)},
-  { 549, -1, -1, sizeof(::CMsgGCToGCReloadServerRegionSettings)},
-  { 555, -1, -1, sizeof(::CMsgGCAdditionalWelcomeMsgList)},
-  { 562, 573, -1, sizeof(::CMsgApplyRemoteConVars_ConVar)},
-  { 578, -1, -1, sizeof(::CMsgApplyRemoteConVars)},
-  { 585, 592, -1, sizeof(::CMsgGCToClientApplyRemoteConVars)},
-  { 593, 600, -1, sizeof(::CMsgGCToServerApplyRemoteConVars)},
-  { 601, 611, -1, sizeof(::CMsgClientToGCIntegrityStatus_keyvalue)},
-  { 615, 624, -1, sizeof(::CMsgClientToGCIntegrityStatus)},
-  { 627, 635, -1, sizeof(::CMsgClientToGCAggregateMetrics_SingleMetric)},
-  { 637, -1, -1, sizeof(::CMsgClientToGCAggregateMetrics)},
-  { 644, 651, -1, sizeof(::CMsgGCToClientAggregateMetricsBackoff)},
-  { 652, 659, -1, sizeof(::CMsgGCToServerSteamLearnAccessTokensChanged)},
-  { 660, 667, -1, sizeof(::CMsgGCToServerSteamLearnUseHTTP)},
+  { 286, 293, -1, sizeof(::CMsgDeleteItem)},
+  { 294, 306, -1, sizeof(::CMsgItemAcknowledged)},
+  { 312, 320, -1, sizeof(::CMsgSetItemPositions_ItemPosition)},
+  { 322, -1, -1, sizeof(::CMsgSetItemPositions)},
+  { 329, 336, -1, sizeof(::CMsgGCStorePurchaseCancel)},
+  { 337, 344, -1, sizeof(::CMsgGCStorePurchaseCancelResponse)},
+  { 345, 352, -1, sizeof(::CMsgGCStorePurchaseFinalize)},
+  { 353, 361, -1, sizeof(::CMsgGCStorePurchaseFinalizeResponse)},
+  { 363, 370, -1, sizeof(::CMsgGCToGCBannedWordListUpdated)},
+  { 371, 379, -1, sizeof(::CMsgGCToGCDirtySDOCache)},
+  { 381, -1, -1, sizeof(::CMsgSDONoMemcached)},
+  { 387, 394, -1, sizeof(::CMsgGCToGCUpdateSQLKeyValue)},
+  { 395, 402, -1, sizeof(::CMsgGCServerVersionUpdated)},
+  { 403, 410, -1, sizeof(::CMsgGCClientVersionUpdated)},
+  { 411, -1, -1, sizeof(::CMsgGCToGCWebAPIAccountChanged)},
+  { 417, 426, -1, sizeof(::CMsgExtractGems)},
+  { 429, 437, -1, sizeof(::CMsgExtractGemsResponse)},
+  { 439, 448, -1, sizeof(::CMsgAddSocket)},
+  { 451, 460, -1, sizeof(::CMsgAddSocketResponse)},
+  { 463, 471, -1, sizeof(::CMsgAddItemToSocketData)},
+  { 473, 481, -1, sizeof(::CMsgAddItemToSocket)},
+  { 483, 492, -1, sizeof(::CMsgAddItemToSocketResponse)},
+  { 495, 503, -1, sizeof(::CMsgResetStrangeGemCount)},
+  { 505, 512, -1, sizeof(::CMsgResetStrangeGemCountResponse)},
+  { 513, 522, -1, sizeof(::CMsgGCToClientPollFileRequest)},
+  { 525, 534, -1, sizeof(::CMsgGCToClientPollFileResponse)},
+  { 537, 545, -1, sizeof(::CMsgGCToGCPerformManualOp)},
+  { 547, 555, -1, sizeof(::CMsgGCToGCPerformManualOpCompleted)},
+  { 557, -1, -1, sizeof(::CMsgGCToGCReloadServerRegionSettings)},
+  { 563, -1, -1, sizeof(::CMsgGCAdditionalWelcomeMsgList)},
+  { 570, 581, -1, sizeof(::CMsgApplyRemoteConVars_ConVar)},
+  { 586, -1, -1, sizeof(::CMsgApplyRemoteConVars)},
+  { 593, 600, -1, sizeof(::CMsgGCToClientApplyRemoteConVars)},
+  { 601, 608, -1, sizeof(::CMsgGCToServerApplyRemoteConVars)},
+  { 609, 619, -1, sizeof(::CMsgClientToGCIntegrityStatus_keyvalue)},
+  { 623, 632, -1, sizeof(::CMsgClientToGCIntegrityStatus)},
+  { 635, 643, -1, sizeof(::CMsgClientToGCAggregateMetrics_SingleMetric)},
+  { 645, -1, -1, sizeof(::CMsgClientToGCAggregateMetrics)},
+  { 652, 659, -1, sizeof(::CMsgGCToClientAggregateMetricsBackoff)},
+  { 660, 667, -1, sizeof(::CMsgGCToServerSteamLearnAccessTokensChanged)},
+  { 668, 675, -1, sizeof(::CMsgGCToServerSteamLearnUseHTTP)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1729,6 +1752,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::_CSOEconItemEquipped_default_instance_._instance,
   &::_CSOEconItem_default_instance_._instance,
   &::_CMsgSortItems_default_instance_._instance,
+  &::_CMsgDeleteItem_default_instance_._instance,
   &::_CMsgItemAcknowledged_default_instance_._instance,
   &::_CMsgSetItemPositions_ItemPosition_default_instance_._instance,
   &::_CMsgSetItemPositions_default_instance_._instance,
@@ -1837,144 +1861,145 @@ const char descriptor_table_protodef_base_5fgcmessages_2eproto[] PROTOBUF_SECTIO
   "_item\030\r \001(\0132\014.CSOEconItem\022\020\n\005style\030\017 \001(\r"
   ":\0010\022\023\n\013original_id\030\020 \001(\004\022,\n\016equipped_sta"
   "te\030\022 \003(\0132\024.CSOEconItemEquipped\"\"\n\rCMsgSo"
-  "rtItems\022\021\n\tsort_type\030\001 \001(\r\"\201\001\n\024CMsgItemA"
-  "cknowledged\022\022\n\naccount_id\030\001 \001(\r\022\021\n\tinven"
-  "tory\030\002 \001(\r\022\021\n\tdef_index\030\003 \001(\r\022\017\n\007quality"
-  "\030\004 \001(\r\022\016\n\006rarity\030\005 \001(\r\022\016\n\006origin\030\006 \001(\r\"\205"
-  "\001\n\024CMsgSetItemPositions\022:\n\016item_position"
-  "s\030\001 \003(\0132\".CMsgSetItemPositions.ItemPosit"
-  "ion\0321\n\014ItemPosition\022\017\n\007item_id\030\001 \001(\004\022\020\n\010"
-  "position\030\002 \001(\r\"+\n\031CMsgGCStorePurchaseCan"
-  "cel\022\016\n\006txn_id\030\001 \001(\004\"3\n!CMsgGCStorePurcha"
-  "seCancelResponse\022\016\n\006result\030\001 \001(\r\"-\n\033CMsg"
-  "GCStorePurchaseFinalize\022\016\n\006txn_id\030\001 \001(\004\""
-  "G\n#CMsgGCStorePurchaseFinalizeResponse\022\016"
-  "\n\006result\030\001 \001(\r\022\020\n\010item_ids\030\002 \003(\004\"3\n\037CMsg"
-  "GCToGCBannedWordListUpdated\022\020\n\010group_id\030"
-  "\001 \001(\r\"\?\n\027CMsgGCToGCDirtySDOCache\022\020\n\010sdo_"
-  "type\030\001 \001(\r\022\022\n\nkey_uint64\030\002 \001(\004\"\024\n\022CMsgSD"
-  "ONoMemcached\"/\n\033CMsgGCToGCUpdateSQLKeyVa"
-  "lue\022\020\n\010key_name\030\001 \001(\t\"4\n\032CMsgGCServerVer"
-  "sionUpdated\022\026\n\016server_version\030\001 \001(\r\"4\n\032C"
-  "MsgGCClientVersionUpdated\022\026\n\016client_vers"
-  "ion\030\001 \001(\r\" \n\036CMsgGCToGCWebAPIAccountChan"
-  "ged\"\\\n\017CMsgExtractGems\022\024\n\014tool_item_id\030\001"
-  " \001(\004\022\024\n\014item_item_id\030\002 \001(\004\022\035\n\016item_socke"
-  "t_id\030\003 \001(\r:\00565535\"\324\002\n\027CMsgExtractGemsRes"
-  "ponse\022\017\n\007item_id\030\001 \001(\004\022P\n\010response\030\002 \001(\016"
-  "2%.CMsgExtractGemsResponse.EExtractGems:"
-  "\027k_ExtractGems_Succeeded\"\325\001\n\014EExtractGem"
-  "s\022\033\n\027k_ExtractGems_Succeeded\020\000\022&\n\"k_Extr"
-  "actGems_Failed_ToolIsInvalid\020\001\022&\n\"k_Extr"
-  "actGems_Failed_ItemIsInvalid\020\002\022,\n(k_Extr"
-  "actGems_Failed_ToolCannotRemoveGem\020\003\022*\n&"
-  "k_ExtractGems_Failed_FailedToRemoveGem\020\004"
-  "\"L\n\rCMsgAddSocket\022\024\n\014tool_item_id\030\001 \001(\004\022"
-  "\024\n\014item_item_id\030\002 \001(\004\022\017\n\007unusual\030\003 \001(\010\"\271"
-  "\002\n\025CMsgAddSocketResponse\022\017\n\007item_id\030\001 \001("
-  "\004\022\034\n\024updated_socket_index\030\002 \003(\r\022J\n\010respo"
-  "nse\030\003 \001(\0162!.CMsgAddSocketResponse.EAddSo"
-  "cket:\025k_AddSocket_Succeeded\"\244\001\n\nEAddSock"
-  "et\022\031\n\025k_AddSocket_Succeeded\020\000\022$\n k_AddSo"
-  "cket_Failed_ToolIsInvalid\020\001\022+\n\'k_AddSock"
-  "et_Failed_ItemCannotBeSocketed\020\002\022(\n$k_Ad"
-  "dSocket_Failed_FailedToAddSocket\020\003\"K\n\027CM"
-  "sgAddItemToSocketData\022\023\n\013gem_item_id\030\001 \001"
-  "(\004\022\033\n\014socket_index\030\002 \001(\r:\00565535\"]\n\023CMsgA"
-  "ddItemToSocket\022\024\n\014item_item_id\030\001 \001(\004\0220\n\016"
-  "gems_to_socket\030\002 \003(\0132\030.CMsgAddItemToSock"
-  "etData\"\337\003\n\033CMsgAddItemToSocketResponse\022\024"
-  "\n\014item_item_id\030\001 \001(\004\022\034\n\024updated_socket_i"
-  "ndex\030\002 \003(\r\022J\n\010response\030\003 \001(\0162$.CMsgAddIt"
-  "emToSocketResponse.EAddGem:\022k_AddGem_Suc"
-  "ceeded\"\277\002\n\007EAddGem\022\026\n\022k_AddGem_Succeeded"
-  "\020\000\022 \n\034k_AddGem_Failed_GemIsInvalid\020\001\022!\n\035"
-  "k_AddGem_Failed_ItemIsInvalid\020\002\022\"\n\036k_Add"
-  "Gem_Failed_FailedToAddGem\020\003\022+\n\'k_AddGem_"
-  "Failed_InvalidGemTypeForSocket\020\004\022)\n%k_Ad"
-  "dGem_Failed_InvalidGemTypeForHero\020\005\022)\n%k"
-  "_AddGem_Failed_InvalidGemTypeForSlot\020\006\0220"
-  "\n,k_AddGem_Failed_SocketContainsUnremova"
-  "bleGem\020\007\"M\n\030CMsgResetStrangeGemCount\022\024\n\014"
-  "item_item_id\030\001 \001(\004\022\033\n\014socket_index\030\002 \001(\r"
-  ":\00565535\"\276\002\n CMsgResetStrangeGemCountResp"
-  "onse\022S\n\010response\030\001 \001(\0162+.CMsgResetStrang"
-  "eGemCountResponse.EResetGem:\024k_ResetGem_"
-  "Succeeded\"\304\001\n\tEResetGem\022\030\n\024k_ResetGem_Su"
-  "cceeded\020\000\022&\n\"k_ResetGem_Failed_FailedToR"
-  "esetGem\020\001\022#\n\037k_ResetGem_Failed_ItemIsInv"
-  "alid\020\002\022%\n!k_ResetGem_Failed_InvalidSocke"
-  "tId\020\003\022)\n%k_ResetGem_Failed_SocketCannotB"
-  "eReset\020\004\"[\n\035CMsgGCToClientPollFileReques"
-  "t\022\021\n\tfile_name\030\001 \001(\t\022\026\n\016client_version\030\002"
-  " \001(\r\022\017\n\007poll_id\030\003 \001(\r\"V\n\036CMsgGCToClientP"
-  "ollFileResponse\022\017\n\007poll_id\030\001 \001(\r\022\021\n\tfile"
-  "_size\030\002 \001(\r\022\020\n\010file_crc\030\003 \001(\r\">\n\031CMsgGCT"
-  "oGCPerformManualOp\022\r\n\005op_id\030\001 \001(\004\022\022\n\ngro"
-  "up_code\030\002 \001(\r\"L\n\"CMsgGCToGCPerformManual"
-  "OpCompleted\022\017\n\007success\030\001 \001(\010\022\025\n\tsource_g"
-  "c\030\002 \001(\005:\002-1\"&\n$CMsgGCToGCReloadServerReg"
-  "ionSettings\"K\n\036CMsgGCAdditionalWelcomeMs"
-  "gList\022)\n\020welcome_messages\030\001 \003(\0132\017.CExtra"
-  "MsgBlock\"\320\001\n\026CMsgApplyRemoteConVars\0220\n\010c"
-  "on_vars\030\001 \003(\0132\036.CMsgApplyRemoteConVars.C"
-  "onVar\032\203\001\n\006ConVar\022\014\n\004name\030\001 \001(\t\022\r\n\005value\030"
-  "\002 \001(\t\022\023\n\013version_min\030\003 \001(\r\022\023\n\013version_ma"
-  "x\030\004 \001(\r\0222\n\010platform\030\005 \001(\0162\014.EGCPlatform:"
-  "\022k_eGCPlatform_None\"H\n CMsgGCToClientApp"
-  "lyRemoteConVars\022$\n\003msg\030\001 \001(\0132\027.CMsgApply"
-  "RemoteConVars\"H\n CMsgGCToServerApplyRemo"
-  "teConVars\022$\n\003msg\030\001 \001(\0132\027.CMsgApplyRemote"
-  "ConVars\"\324\001\n\035CMsgClientToGCIntegrityStatu"
-  "s\022\016\n\006report\030\001 \001(\t\022\026\n\016secure_allowed\030\002 \001("
-  "\010\022<\n\013diagnostics\030\003 \003(\0132\'.CMsgClientToGCI"
-  "ntegrityStatus.keyvalue\032M\n\010keyvalue\022\n\n\002i"
-  "d\030\001 \001(\r\022\020\n\010extended\030\002 \001(\r\022\r\n\005value\030\003 \001(\004"
-  "\022\024\n\014string_value\030\004 \001(\t\"\232\001\n\036CMsgClientToG"
-  "CAggregateMetrics\022=\n\007metrics\030\001 \003(\0132,.CMs"
-  "gClientToGCAggregateMetrics.SingleMetric"
-  "\0329\n\014SingleMetric\022\023\n\013metric_name\030\001 \001(\t\022\024\n"
-  "\014metric_count\030\002 \001(\r\"E\n%CMsgGCToClientAgg"
-  "regateMetricsBackoff\022\034\n\024upload_rate_modi"
-  "fier\030\001 \001(\002\"a\n+CMsgGCToServerSteamLearnAc"
-  "cessTokensChanged\0222\n\raccess_tokens\030\001 \001(\013"
-  "2\033.CMsgSteamLearnAccessTokens\"3\n\037CMsgGCT"
-  "oServerSteamLearnUseHTTP\022\020\n\010use_http\030\001 \001"
-  "(\010*\364\006\n\nEGCBaseMsg\022\032\n\025k_EMsgGCInviteToPar"
-  "ty\020\225#\022\036\n\031k_EMsgGCInvitationCreated\020\226#\022 \n"
-  "\033k_EMsgGCPartyInviteResponse\020\227#\022\032\n\025k_EMs"
-  "gGCKickFromParty\020\230#\022\027\n\022k_EMsgGCLeavePart"
-  "y\020\231#\022\034\n\027k_EMsgGCServerAvailable\020\232#\022\"\n\035k_"
-  "EMsgGCClientConnectToServer\020\233#\022\033\n\026k_EMsg"
-  "GCGameServerInfo\020\234#\022\037\n\032k_EMsgGCLANServer"
-  "Available\020\237#\022\032\n\025k_EMsgGCInviteToLobby\020\240#"
-  "\022 \n\033k_EMsgGCLobbyInviteResponse\020\241#\022$\n\037k_"
-  "EMsgGCToClientPollFileRequest\020\242#\022%\n k_EM"
-  "sgGCToClientPollFileResponse\020\243#\022 \n\033k_EMs"
-  "gGCToGCPerformManualOp\020\244#\022)\n$k_EMsgGCToG"
-  "CPerformManualOpCompleted\020\245#\022+\n&k_EMsgGC"
-  "ToGCReloadServerRegionSettings\020\246#\022%\n k_E"
-  "MsgGCAdditionalWelcomeMsgList\020\247#\022\'\n\"k_EM"
-  "sgGCToClientApplyRemoteConVars\020\250#\022\'\n\"k_E"
-  "MsgGCToServerApplyRemoteConVars\020\251#\022$\n\037k_"
-  "EMsgClientToGCIntegrityStatus\020\252#\022%\n k_EM"
-  "sgClientToGCAggregateMetrics\020\253#\022,\n\'k_EMs"
-  "gGCToClientAggregateMetricsBackoff\020\254#\0222\n"
-  "-k_EMsgGCToServerSteamLearnAccessTokensC"
-  "hanged\020\255#\022&\n!k_EMsgGCToServerSteamLearnU"
-  "seHTTP\020\256#*\350\003\n\030ECustomGameInstallStatus\022&"
-  "\n\"k_ECustomGameInstallStatus_Unknown\020\000\022$"
-  "\n k_ECustomGameInstallStatus_Ready\020\001\022#\n\037"
-  "k_ECustomGameInstallStatus_Busy\020\002\022,\n(k_E"
-  "CustomGameInstallStatus_FailedGeneric\020e\022"
-  "2\n.k_ECustomGameInstallStatus_FailedInte"
-  "rnalError\020f\0227\n3k_ECustomGameInstallStatu"
-  "s_RequestedTimestampTooOld\020g\0227\n3k_ECusto"
-  "mGameInstallStatus_RequestedTimestampToo"
-  "New\020h\022*\n&k_ECustomGameInstallStatus_CRCM"
-  "ismatch\020i\022*\n&k_ECustomGameInstallStatus_"
-  "FailedSteam\020j\022-\n)k_ECustomGameInstallSta"
-  "tus_FailedCanceled\020k"
+  "rtItems\022\021\n\tsort_type\030\001 \001(\r\"!\n\016CMsgDelete"
+  "Item\022\017\n\007item_id\030\001 \001(\004\"\201\001\n\024CMsgItemAcknow"
+  "ledged\022\022\n\naccount_id\030\001 \001(\r\022\021\n\tinventory\030"
+  "\002 \001(\r\022\021\n\tdef_index\030\003 \001(\r\022\017\n\007quality\030\004 \001("
+  "\r\022\016\n\006rarity\030\005 \001(\r\022\016\n\006origin\030\006 \001(\r\"\205\001\n\024CM"
+  "sgSetItemPositions\022:\n\016item_positions\030\001 \003"
+  "(\0132\".CMsgSetItemPositions.ItemPosition\0321"
+  "\n\014ItemPosition\022\017\n\007item_id\030\001 \001(\004\022\020\n\010posit"
+  "ion\030\002 \001(\r\"+\n\031CMsgGCStorePurchaseCancel\022\016"
+  "\n\006txn_id\030\001 \001(\004\"3\n!CMsgGCStorePurchaseCan"
+  "celResponse\022\016\n\006result\030\001 \001(\r\"-\n\033CMsgGCSto"
+  "rePurchaseFinalize\022\016\n\006txn_id\030\001 \001(\004\"G\n#CM"
+  "sgGCStorePurchaseFinalizeResponse\022\016\n\006res"
+  "ult\030\001 \001(\r\022\020\n\010item_ids\030\002 \003(\004\"3\n\037CMsgGCToG"
+  "CBannedWordListUpdated\022\020\n\010group_id\030\001 \001(\r"
+  "\"\?\n\027CMsgGCToGCDirtySDOCache\022\020\n\010sdo_type\030"
+  "\001 \001(\r\022\022\n\nkey_uint64\030\002 \001(\004\"\024\n\022CMsgSDONoMe"
+  "mcached\"/\n\033CMsgGCToGCUpdateSQLKeyValue\022\020"
+  "\n\010key_name\030\001 \001(\t\"4\n\032CMsgGCServerVersionU"
+  "pdated\022\026\n\016server_version\030\001 \001(\r\"4\n\032CMsgGC"
+  "ClientVersionUpdated\022\026\n\016client_version\030\001"
+  " \001(\r\" \n\036CMsgGCToGCWebAPIAccountChanged\"\\"
+  "\n\017CMsgExtractGems\022\024\n\014tool_item_id\030\001 \001(\004\022"
+  "\024\n\014item_item_id\030\002 \001(\004\022\035\n\016item_socket_id\030"
+  "\003 \001(\r:\00565535\"\324\002\n\027CMsgExtractGemsResponse"
+  "\022\017\n\007item_id\030\001 \001(\004\022P\n\010response\030\002 \001(\0162%.CM"
+  "sgExtractGemsResponse.EExtractGems:\027k_Ex"
+  "tractGems_Succeeded\"\325\001\n\014EExtractGems\022\033\n\027"
+  "k_ExtractGems_Succeeded\020\000\022&\n\"k_ExtractGe"
+  "ms_Failed_ToolIsInvalid\020\001\022&\n\"k_ExtractGe"
+  "ms_Failed_ItemIsInvalid\020\002\022,\n(k_ExtractGe"
+  "ms_Failed_ToolCannotRemoveGem\020\003\022*\n&k_Ext"
+  "ractGems_Failed_FailedToRemoveGem\020\004\"L\n\rC"
+  "MsgAddSocket\022\024\n\014tool_item_id\030\001 \001(\004\022\024\n\014it"
+  "em_item_id\030\002 \001(\004\022\017\n\007unusual\030\003 \001(\010\"\271\002\n\025CM"
+  "sgAddSocketResponse\022\017\n\007item_id\030\001 \001(\004\022\034\n\024"
+  "updated_socket_index\030\002 \003(\r\022J\n\010response\030\003"
+  " \001(\0162!.CMsgAddSocketResponse.EAddSocket:"
+  "\025k_AddSocket_Succeeded\"\244\001\n\nEAddSocket\022\031\n"
+  "\025k_AddSocket_Succeeded\020\000\022$\n k_AddSocket_"
+  "Failed_ToolIsInvalid\020\001\022+\n\'k_AddSocket_Fa"
+  "iled_ItemCannotBeSocketed\020\002\022(\n$k_AddSock"
+  "et_Failed_FailedToAddSocket\020\003\"K\n\027CMsgAdd"
+  "ItemToSocketData\022\023\n\013gem_item_id\030\001 \001(\004\022\033\n"
+  "\014socket_index\030\002 \001(\r:\00565535\"]\n\023CMsgAddIte"
+  "mToSocket\022\024\n\014item_item_id\030\001 \001(\004\0220\n\016gems_"
+  "to_socket\030\002 \003(\0132\030.CMsgAddItemToSocketDat"
+  "a\"\337\003\n\033CMsgAddItemToSocketResponse\022\024\n\014ite"
+  "m_item_id\030\001 \001(\004\022\034\n\024updated_socket_index\030"
+  "\002 \003(\r\022J\n\010response\030\003 \001(\0162$.CMsgAddItemToS"
+  "ocketResponse.EAddGem:\022k_AddGem_Succeede"
+  "d\"\277\002\n\007EAddGem\022\026\n\022k_AddGem_Succeeded\020\000\022 \n"
+  "\034k_AddGem_Failed_GemIsInvalid\020\001\022!\n\035k_Add"
+  "Gem_Failed_ItemIsInvalid\020\002\022\"\n\036k_AddGem_F"
+  "ailed_FailedToAddGem\020\003\022+\n\'k_AddGem_Faile"
+  "d_InvalidGemTypeForSocket\020\004\022)\n%k_AddGem_"
+  "Failed_InvalidGemTypeForHero\020\005\022)\n%k_AddG"
+  "em_Failed_InvalidGemTypeForSlot\020\006\0220\n,k_A"
+  "ddGem_Failed_SocketContainsUnremovableGe"
+  "m\020\007\"M\n\030CMsgResetStrangeGemCount\022\024\n\014item_"
+  "item_id\030\001 \001(\004\022\033\n\014socket_index\030\002 \001(\r:\005655"
+  "35\"\276\002\n CMsgResetStrangeGemCountResponse\022"
+  "S\n\010response\030\001 \001(\0162+.CMsgResetStrangeGemC"
+  "ountResponse.EResetGem:\024k_ResetGem_Succe"
+  "eded\"\304\001\n\tEResetGem\022\030\n\024k_ResetGem_Succeed"
+  "ed\020\000\022&\n\"k_ResetGem_Failed_FailedToResetG"
+  "em\020\001\022#\n\037k_ResetGem_Failed_ItemIsInvalid\020"
+  "\002\022%\n!k_ResetGem_Failed_InvalidSocketId\020\003"
+  "\022)\n%k_ResetGem_Failed_SocketCannotBeRese"
+  "t\020\004\"[\n\035CMsgGCToClientPollFileRequest\022\021\n\t"
+  "file_name\030\001 \001(\t\022\026\n\016client_version\030\002 \001(\r\022"
+  "\017\n\007poll_id\030\003 \001(\r\"V\n\036CMsgGCToClientPollFi"
+  "leResponse\022\017\n\007poll_id\030\001 \001(\r\022\021\n\tfile_size"
+  "\030\002 \001(\r\022\020\n\010file_crc\030\003 \001(\r\">\n\031CMsgGCToGCPe"
+  "rformManualOp\022\r\n\005op_id\030\001 \001(\004\022\022\n\ngroup_co"
+  "de\030\002 \001(\r\"L\n\"CMsgGCToGCPerformManualOpCom"
+  "pleted\022\017\n\007success\030\001 \001(\010\022\025\n\tsource_gc\030\002 \001"
+  "(\005:\002-1\"&\n$CMsgGCToGCReloadServerRegionSe"
+  "ttings\"K\n\036CMsgGCAdditionalWelcomeMsgList"
+  "\022)\n\020welcome_messages\030\001 \003(\0132\017.CExtraMsgBl"
+  "ock\"\320\001\n\026CMsgApplyRemoteConVars\0220\n\010con_va"
+  "rs\030\001 \003(\0132\036.CMsgApplyRemoteConVars.ConVar"
+  "\032\203\001\n\006ConVar\022\014\n\004name\030\001 \001(\t\022\r\n\005value\030\002 \001(\t"
+  "\022\023\n\013version_min\030\003 \001(\r\022\023\n\013version_max\030\004 \001"
+  "(\r\0222\n\010platform\030\005 \001(\0162\014.EGCPlatform:\022k_eG"
+  "CPlatform_None\"H\n CMsgGCToClientApplyRem"
+  "oteConVars\022$\n\003msg\030\001 \001(\0132\027.CMsgApplyRemot"
+  "eConVars\"H\n CMsgGCToServerApplyRemoteCon"
+  "Vars\022$\n\003msg\030\001 \001(\0132\027.CMsgApplyRemoteConVa"
+  "rs\"\324\001\n\035CMsgClientToGCIntegrityStatus\022\016\n\006"
+  "report\030\001 \001(\t\022\026\n\016secure_allowed\030\002 \001(\010\022<\n\013"
+  "diagnostics\030\003 \003(\0132\'.CMsgClientToGCIntegr"
+  "ityStatus.keyvalue\032M\n\010keyvalue\022\n\n\002id\030\001 \001"
+  "(\r\022\020\n\010extended\030\002 \001(\r\022\r\n\005value\030\003 \001(\004\022\024\n\014s"
+  "tring_value\030\004 \001(\t\"\232\001\n\036CMsgClientToGCAggr"
+  "egateMetrics\022=\n\007metrics\030\001 \003(\0132,.CMsgClie"
+  "ntToGCAggregateMetrics.SingleMetric\0329\n\014S"
+  "ingleMetric\022\023\n\013metric_name\030\001 \001(\t\022\024\n\014metr"
+  "ic_count\030\002 \001(\r\"E\n%CMsgGCToClientAggregat"
+  "eMetricsBackoff\022\034\n\024upload_rate_modifier\030"
+  "\001 \001(\002\"a\n+CMsgGCToServerSteamLearnAccessT"
+  "okensChanged\0222\n\raccess_tokens\030\001 \001(\0132\033.CM"
+  "sgSteamLearnAccessTokens\"3\n\037CMsgGCToServ"
+  "erSteamLearnUseHTTP\022\020\n\010use_http\030\001 \001(\010*\364\006"
+  "\n\nEGCBaseMsg\022\032\n\025k_EMsgGCInviteToParty\020\225#"
+  "\022\036\n\031k_EMsgGCInvitationCreated\020\226#\022 \n\033k_EM"
+  "sgGCPartyInviteResponse\020\227#\022\032\n\025k_EMsgGCKi"
+  "ckFromParty\020\230#\022\027\n\022k_EMsgGCLeaveParty\020\231#\022"
+  "\034\n\027k_EMsgGCServerAvailable\020\232#\022\"\n\035k_EMsgG"
+  "CClientConnectToServer\020\233#\022\033\n\026k_EMsgGCGam"
+  "eServerInfo\020\234#\022\037\n\032k_EMsgGCLANServerAvail"
+  "able\020\237#\022\032\n\025k_EMsgGCInviteToLobby\020\240#\022 \n\033k"
+  "_EMsgGCLobbyInviteResponse\020\241#\022$\n\037k_EMsgG"
+  "CToClientPollFileRequest\020\242#\022%\n k_EMsgGCT"
+  "oClientPollFileResponse\020\243#\022 \n\033k_EMsgGCTo"
+  "GCPerformManualOp\020\244#\022)\n$k_EMsgGCToGCPerf"
+  "ormManualOpCompleted\020\245#\022+\n&k_EMsgGCToGCR"
+  "eloadServerRegionSettings\020\246#\022%\n k_EMsgGC"
+  "AdditionalWelcomeMsgList\020\247#\022\'\n\"k_EMsgGCT"
+  "oClientApplyRemoteConVars\020\250#\022\'\n\"k_EMsgGC"
+  "ToServerApplyRemoteConVars\020\251#\022$\n\037k_EMsgC"
+  "lientToGCIntegrityStatus\020\252#\022%\n k_EMsgCli"
+  "entToGCAggregateMetrics\020\253#\022,\n\'k_EMsgGCTo"
+  "ClientAggregateMetricsBackoff\020\254#\0222\n-k_EM"
+  "sgGCToServerSteamLearnAccessTokensChange"
+  "d\020\255#\022&\n!k_EMsgGCToServerSteamLearnUseHTT"
+  "P\020\256#*\350\003\n\030ECustomGameInstallStatus\022&\n\"k_E"
+  "CustomGameInstallStatus_Unknown\020\000\022$\n k_E"
+  "CustomGameInstallStatus_Ready\020\001\022#\n\037k_ECu"
+  "stomGameInstallStatus_Busy\020\002\022,\n(k_ECusto"
+  "mGameInstallStatus_FailedGeneric\020e\0222\n.k_"
+  "ECustomGameInstallStatus_FailedInternalE"
+  "rror\020f\0227\n3k_ECustomGameInstallStatus_Req"
+  "uestedTimestampTooOld\020g\0227\n3k_ECustomGame"
+  "InstallStatus_RequestedTimestampTooNew\020h"
+  "\022*\n&k_ECustomGameInstallStatus_CRCMismat"
+  "ch\020i\022*\n&k_ECustomGameInstallStatus_Faile"
+  "dSteam\020j\022-\n)k_ECustomGameInstallStatus_F"
+  "ailedCanceled\020k"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_base_5fgcmessages_2eproto_deps[3] = {
   &::descriptor_table_gcsdk_5fgcmessages_2eproto,
@@ -1983,9 +2008,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_base_5fgcmessages_2
 };
 static ::_pbi::once_flag descriptor_table_base_5fgcmessages_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_base_5fgcmessages_2eproto = {
-    false, false, 8100, descriptor_table_protodef_base_5fgcmessages_2eproto,
+    false, false, 8135, descriptor_table_protodef_base_5fgcmessages_2eproto,
     "base_gcmessages.proto",
-    &descriptor_table_base_5fgcmessages_2eproto_once, descriptor_table_base_5fgcmessages_2eproto_deps, 3, 62,
+    &descriptor_table_base_5fgcmessages_2eproto_once, descriptor_table_base_5fgcmessages_2eproto_deps, 3, 63,
     schemas, file_default_instances, TableStruct_base_5fgcmessages_2eproto::offsets,
     file_level_metadata_base_5fgcmessages_2eproto, file_level_enum_descriptors_base_5fgcmessages_2eproto,
     file_level_service_descriptors_base_5fgcmessages_2eproto,
@@ -8327,6 +8352,197 @@ void CMsgSortItems::InternalSwap(CMsgSortItems* other) {
 
 // ===================================================================
 
+class CMsgDeleteItem::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CMsgDeleteItem>()._impl_._has_bits_);
+  static void set_has_item_id(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+};
+
+CMsgDeleteItem::CMsgDeleteItem(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CMsgDeleteItem)
+}
+CMsgDeleteItem::CMsgDeleteItem(const CMsgDeleteItem& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CMsgDeleteItem* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.item_id_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_impl_.item_id_ = from._impl_.item_id_;
+  // @@protoc_insertion_point(copy_constructor:CMsgDeleteItem)
+}
+
+inline void CMsgDeleteItem::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.item_id_){uint64_t{0u}}
+  };
+}
+
+CMsgDeleteItem::~CMsgDeleteItem() {
+  // @@protoc_insertion_point(destructor:CMsgDeleteItem)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CMsgDeleteItem::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void CMsgDeleteItem::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CMsgDeleteItem::Clear() {
+// @@protoc_insertion_point(message_clear_start:CMsgDeleteItem)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.item_id_ = uint64_t{0u};
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CMsgDeleteItem::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional uint64 item_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _Internal::set_has_item_id(&has_bits);
+          _impl_.item_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CMsgDeleteItem::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CMsgDeleteItem)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional uint64 item_id = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(1, this->_internal_item_id(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CMsgDeleteItem)
+  return target;
+}
+
+size_t CMsgDeleteItem::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CMsgDeleteItem)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // optional uint64 item_id = 1;
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_item_id());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CMsgDeleteItem::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CMsgDeleteItem::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgDeleteItem::GetClassData() const { return &_class_data_; }
+
+
+void CMsgDeleteItem::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CMsgDeleteItem*>(&to_msg);
+  auto& from = static_cast<const CMsgDeleteItem&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CMsgDeleteItem)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_item_id()) {
+    _this->_internal_set_item_id(from._internal_item_id());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CMsgDeleteItem::CopyFrom(const CMsgDeleteItem& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CMsgDeleteItem)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CMsgDeleteItem::IsInitialized() const {
+  return true;
+}
+
+void CMsgDeleteItem::InternalSwap(CMsgDeleteItem* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_.item_id_, other->_impl_.item_id_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CMsgDeleteItem::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
+      file_level_metadata_base_5fgcmessages_2eproto[22]);
+}
+
+// ===================================================================
+
 class CMsgItemAcknowledged::_Internal {
  public:
   using HasBits = decltype(std::declval<CMsgItemAcknowledged>()._impl_._has_bits_);
@@ -8671,7 +8887,7 @@ void CMsgItemAcknowledged::InternalSwap(CMsgItemAcknowledged* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgItemAcknowledged::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[22]);
+      file_level_metadata_base_5fgcmessages_2eproto[23]);
 }
 
 // ===================================================================
@@ -8908,7 +9124,7 @@ void CMsgSetItemPositions_ItemPosition::InternalSwap(CMsgSetItemPositions_ItemPo
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSetItemPositions_ItemPosition::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[23]);
+      file_level_metadata_base_5fgcmessages_2eproto[24]);
 }
 
 // ===================================================================
@@ -9093,7 +9309,7 @@ void CMsgSetItemPositions::InternalSwap(CMsgSetItemPositions* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSetItemPositions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[24]);
+      file_level_metadata_base_5fgcmessages_2eproto[25]);
 }
 
 // ===================================================================
@@ -9284,7 +9500,7 @@ void CMsgGCStorePurchaseCancel::InternalSwap(CMsgGCStorePurchaseCancel* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseCancel::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[25]);
+      file_level_metadata_base_5fgcmessages_2eproto[26]);
 }
 
 // ===================================================================
@@ -9475,7 +9691,7 @@ void CMsgGCStorePurchaseCancelResponse::InternalSwap(CMsgGCStorePurchaseCancelRe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseCancelResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[26]);
+      file_level_metadata_base_5fgcmessages_2eproto[27]);
 }
 
 // ===================================================================
@@ -9666,7 +9882,7 @@ void CMsgGCStorePurchaseFinalize::InternalSwap(CMsgGCStorePurchaseFinalize* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseFinalize::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[27]);
+      file_level_metadata_base_5fgcmessages_2eproto[28]);
 }
 
 // ===================================================================
@@ -9894,7 +10110,7 @@ void CMsgGCStorePurchaseFinalizeResponse::InternalSwap(CMsgGCStorePurchaseFinali
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseFinalizeResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[28]);
+      file_level_metadata_base_5fgcmessages_2eproto[29]);
 }
 
 // ===================================================================
@@ -10085,7 +10301,7 @@ void CMsgGCToGCBannedWordListUpdated::InternalSwap(CMsgGCToGCBannedWordListUpdat
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCBannedWordListUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[29]);
+      file_level_metadata_base_5fgcmessages_2eproto[30]);
 }
 
 // ===================================================================
@@ -10322,7 +10538,7 @@ void CMsgGCToGCDirtySDOCache::InternalSwap(CMsgGCToGCDirtySDOCache* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCDirtySDOCache::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[30]);
+      file_level_metadata_base_5fgcmessages_2eproto[31]);
 }
 
 // ===================================================================
@@ -10362,7 +10578,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgSDONoMemcached::GetClassDa
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSDONoMemcached::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[31]);
+      file_level_metadata_base_5fgcmessages_2eproto[32]);
 }
 
 // ===================================================================
@@ -10582,7 +10798,7 @@ void CMsgGCToGCUpdateSQLKeyValue::InternalSwap(CMsgGCToGCUpdateSQLKeyValue* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCUpdateSQLKeyValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[32]);
+      file_level_metadata_base_5fgcmessages_2eproto[33]);
 }
 
 // ===================================================================
@@ -10773,7 +10989,7 @@ void CMsgGCServerVersionUpdated::InternalSwap(CMsgGCServerVersionUpdated* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCServerVersionUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[33]);
+      file_level_metadata_base_5fgcmessages_2eproto[34]);
 }
 
 // ===================================================================
@@ -10964,7 +11180,7 @@ void CMsgGCClientVersionUpdated::InternalSwap(CMsgGCClientVersionUpdated* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCClientVersionUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[34]);
+      file_level_metadata_base_5fgcmessages_2eproto[35]);
 }
 
 // ===================================================================
@@ -11004,7 +11220,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCToGCWebAPIAccountChanged
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCWebAPIAccountChanged::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[35]);
+      file_level_metadata_base_5fgcmessages_2eproto[36]);
 }
 
 // ===================================================================
@@ -11271,7 +11487,7 @@ void CMsgExtractGems::InternalSwap(CMsgExtractGems* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgExtractGems::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[36]);
+      file_level_metadata_base_5fgcmessages_2eproto[37]);
 }
 
 // ===================================================================
@@ -11514,7 +11730,7 @@ void CMsgExtractGemsResponse::InternalSwap(CMsgExtractGemsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgExtractGemsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[37]);
+      file_level_metadata_base_5fgcmessages_2eproto[38]);
 }
 
 // ===================================================================
@@ -11779,7 +11995,7 @@ void CMsgAddSocket::InternalSwap(CMsgAddSocket* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAddSocket::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[38]);
+      file_level_metadata_base_5fgcmessages_2eproto[39]);
 }
 
 // ===================================================================
@@ -12059,7 +12275,7 @@ void CMsgAddSocketResponse::InternalSwap(CMsgAddSocketResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAddSocketResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[39]);
+      file_level_metadata_base_5fgcmessages_2eproto[40]);
 }
 
 // ===================================================================
@@ -12291,7 +12507,7 @@ void CMsgAddItemToSocketData::InternalSwap(CMsgAddItemToSocketData* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAddItemToSocketData::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[40]);
+      file_level_metadata_base_5fgcmessages_2eproto[41]);
 }
 
 // ===================================================================
@@ -12516,7 +12732,7 @@ void CMsgAddItemToSocket::InternalSwap(CMsgAddItemToSocket* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAddItemToSocket::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[41]);
+      file_level_metadata_base_5fgcmessages_2eproto[42]);
 }
 
 // ===================================================================
@@ -12796,7 +13012,7 @@ void CMsgAddItemToSocketResponse::InternalSwap(CMsgAddItemToSocketResponse* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAddItemToSocketResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[42]);
+      file_level_metadata_base_5fgcmessages_2eproto[43]);
 }
 
 // ===================================================================
@@ -13028,7 +13244,7 @@ void CMsgResetStrangeGemCount::InternalSwap(CMsgResetStrangeGemCount* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgResetStrangeGemCount::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[43]);
+      file_level_metadata_base_5fgcmessages_2eproto[44]);
 }
 
 // ===================================================================
@@ -13225,7 +13441,7 @@ void CMsgResetStrangeGemCountResponse::InternalSwap(CMsgResetStrangeGemCountResp
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgResetStrangeGemCountResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[44]);
+      file_level_metadata_base_5fgcmessages_2eproto[45]);
 }
 
 // ===================================================================
@@ -13521,7 +13737,7 @@ void CMsgGCToClientPollFileRequest::InternalSwap(CMsgGCToClientPollFileRequest* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientPollFileRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[45]);
+      file_level_metadata_base_5fgcmessages_2eproto[46]);
 }
 
 // ===================================================================
@@ -13786,7 +14002,7 @@ void CMsgGCToClientPollFileResponse::InternalSwap(CMsgGCToClientPollFileResponse
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientPollFileResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[46]);
+      file_level_metadata_base_5fgcmessages_2eproto[47]);
 }
 
 // ===================================================================
@@ -14023,7 +14239,7 @@ void CMsgGCToGCPerformManualOp::InternalSwap(CMsgGCToGCPerformManualOp* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCPerformManualOp::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[47]);
+      file_level_metadata_base_5fgcmessages_2eproto[48]);
 }
 
 // ===================================================================
@@ -14255,7 +14471,7 @@ void CMsgGCToGCPerformManualOpCompleted::InternalSwap(CMsgGCToGCPerformManualOpC
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCPerformManualOpCompleted::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[48]);
+      file_level_metadata_base_5fgcmessages_2eproto[49]);
 }
 
 // ===================================================================
@@ -14295,7 +14511,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCToGCReloadServerRegionSe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCReloadServerRegionSettings::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[49]);
+      file_level_metadata_base_5fgcmessages_2eproto[50]);
 }
 
 // ===================================================================
@@ -14483,7 +14699,7 @@ void CMsgGCAdditionalWelcomeMsgList::InternalSwap(CMsgGCAdditionalWelcomeMsgList
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCAdditionalWelcomeMsgList::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[50]);
+      file_level_metadata_base_5fgcmessages_2eproto[51]);
 }
 
 // ===================================================================
@@ -14872,7 +15088,7 @@ void CMsgApplyRemoteConVars_ConVar::InternalSwap(CMsgApplyRemoteConVars_ConVar* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgApplyRemoteConVars_ConVar::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[51]);
+      file_level_metadata_base_5fgcmessages_2eproto[52]);
 }
 
 // ===================================================================
@@ -15057,7 +15273,7 @@ void CMsgApplyRemoteConVars::InternalSwap(CMsgApplyRemoteConVars* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgApplyRemoteConVars::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[52]);
+      file_level_metadata_base_5fgcmessages_2eproto[53]);
 }
 
 // ===================================================================
@@ -15263,7 +15479,7 @@ void CMsgGCToClientApplyRemoteConVars::InternalSwap(CMsgGCToClientApplyRemoteCon
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientApplyRemoteConVars::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[53]);
+      file_level_metadata_base_5fgcmessages_2eproto[54]);
 }
 
 // ===================================================================
@@ -15469,7 +15685,7 @@ void CMsgGCToServerApplyRemoteConVars::InternalSwap(CMsgGCToServerApplyRemoteCon
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToServerApplyRemoteConVars::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[54]);
+      file_level_metadata_base_5fgcmessages_2eproto[55]);
 }
 
 // ===================================================================
@@ -15793,7 +16009,7 @@ void CMsgClientToGCIntegrityStatus_keyvalue::InternalSwap(CMsgClientToGCIntegrit
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCIntegrityStatus_keyvalue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[55]);
+      file_level_metadata_base_5fgcmessages_2eproto[56]);
 }
 
 // ===================================================================
@@ -16084,7 +16300,7 @@ void CMsgClientToGCIntegrityStatus::InternalSwap(CMsgClientToGCIntegrityStatus* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCIntegrityStatus::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[56]);
+      file_level_metadata_base_5fgcmessages_2eproto[57]);
 }
 
 // ===================================================================
@@ -16341,7 +16557,7 @@ void CMsgClientToGCAggregateMetrics_SingleMetric::InternalSwap(CMsgClientToGCAgg
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCAggregateMetrics_SingleMetric::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[57]);
+      file_level_metadata_base_5fgcmessages_2eproto[58]);
 }
 
 // ===================================================================
@@ -16526,7 +16742,7 @@ void CMsgClientToGCAggregateMetrics::InternalSwap(CMsgClientToGCAggregateMetrics
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClientToGCAggregateMetrics::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[58]);
+      file_level_metadata_base_5fgcmessages_2eproto[59]);
 }
 
 // ===================================================================
@@ -16717,7 +16933,7 @@ void CMsgGCToClientAggregateMetricsBackoff::InternalSwap(CMsgGCToClientAggregate
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToClientAggregateMetricsBackoff::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[59]);
+      file_level_metadata_base_5fgcmessages_2eproto[60]);
 }
 
 // ===================================================================
@@ -16927,7 +17143,7 @@ void CMsgGCToServerSteamLearnAccessTokensChanged::InternalSwap(CMsgGCToServerSte
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToServerSteamLearnAccessTokensChanged::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[60]);
+      file_level_metadata_base_5fgcmessages_2eproto[61]);
 }
 
 // ===================================================================
@@ -17118,7 +17334,7 @@ void CMsgGCToServerSteamLearnUseHTTP::InternalSwap(CMsgGCToServerSteamLearnUseHT
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToServerSteamLearnUseHTTP::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[61]);
+      file_level_metadata_base_5fgcmessages_2eproto[62]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -17210,6 +17426,10 @@ Arena::CreateMaybeMessage< ::CSOEconItem >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::CMsgSortItems*
 Arena::CreateMaybeMessage< ::CMsgSortItems >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CMsgSortItems >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CMsgDeleteItem*
+Arena::CreateMaybeMessage< ::CMsgDeleteItem >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CMsgDeleteItem >(arena);
 }
 template<> PROTOBUF_NOINLINE ::CMsgItemAcknowledged*
 Arena::CreateMaybeMessage< ::CMsgItemAcknowledged >(Arena* arena) {

@@ -735,8 +735,7 @@ PROTOBUF_CONSTEXPR CSVCMsg_CreateStringTable::CSVCMsg_CreateStringTable(
   , /*decltype(_impl_.flags_)*/0
   , /*decltype(_impl_.user_data_fixed_size_)*/false
   , /*decltype(_impl_.data_compressed_)*/false
-  , /*decltype(_impl_.using_varint_bitcounts_)*/false
-  , /*decltype(_impl_.uncompressed_size_)*/0} {}
+  , /*decltype(_impl_.using_varint_bitcounts_)*/false} {}
 struct CSVCMsg_CreateStringTableDefaultTypeInternal {
   PROTOBUF_CONSTEXPR CSVCMsg_CreateStringTableDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -1916,7 +1915,6 @@ const uint32_t TableStruct_netmessages_2eproto::offsets[] PROTOBUF_SECTION_VARIA
   PROTOBUF_FIELD_OFFSET(::CSVCMsg_CreateStringTable, _impl_.user_data_size_bits_),
   PROTOBUF_FIELD_OFFSET(::CSVCMsg_CreateStringTable, _impl_.flags_),
   PROTOBUF_FIELD_OFFSET(::CSVCMsg_CreateStringTable, _impl_.string_data_),
-  PROTOBUF_FIELD_OFFSET(::CSVCMsg_CreateStringTable, _impl_.uncompressed_size_),
   PROTOBUF_FIELD_OFFSET(::CSVCMsg_CreateStringTable, _impl_.data_compressed_),
   PROTOBUF_FIELD_OFFSET(::CSVCMsg_CreateStringTable, _impl_.using_varint_bitcounts_),
   0,
@@ -1926,7 +1924,6 @@ const uint32_t TableStruct_netmessages_2eproto::offsets[] PROTOBUF_SECTION_VARIA
   4,
   5,
   1,
-  9,
   7,
   8,
   PROTOBUF_FIELD_OFFSET(::CSVCMsg_UpdateStringTable, _impl_._has_bits_),
@@ -2471,41 +2468,41 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 492, 500, -1, sizeof(::CSVCMsg_PacketEntities_outofpvs_entity_updates_t)},
   { 502, 530, -1, sizeof(::CSVCMsg_PacketEntities)},
   { 552, 561, -1, sizeof(::CSVCMsg_TempEntities)},
-  { 564, 580, -1, sizeof(::CSVCMsg_CreateStringTable)},
-  { 590, 599, -1, sizeof(::CSVCMsg_UpdateStringTable)},
-  { 602, 617, -1, sizeof(::CSVCMsg_VoiceData)},
-  { 626, 634, -1, sizeof(::CSVCMsg_EncryptedData)},
-  { 636, 645, -1, sizeof(::CSVCMsg_PacketReliable)},
-  { 648, 658, -1, sizeof(::CSVCMsg_FullFrameSplit)},
-  { 662, 672, -1, sizeof(::CSVCMsg_HLTVStatus)},
-  { 676, 683, -1, sizeof(::CSVCMsg_ServerSteamID)},
-  { 684, 691, -1, sizeof(::CSVCMsg_CmdKeyValues)},
-  { 692, 700, -1, sizeof(::CSVCMsg_RconServerDetails)},
-  { 702, 710, -1, sizeof(::CMsgIPCAddress)},
-  { 712, 724, -1, sizeof(::CMsgServerPeer)},
-  { 730, -1, -1, sizeof(::CSVCMsg_PeerList)},
-  { 737, 745, -1, sizeof(::CSVCMsg_ClearAllStringTables)},
-  { 747, 755, -1, sizeof(::ProtoFlattenedSerializerField_t_polymorphic_field_t)},
-  { 757, 764, -1, sizeof(::ProtoFlattenedSerializerField_t_proto_enum_info_t)},
-  { 765, 784, -1, sizeof(::ProtoFlattenedSerializerField_t)},
-  { 797, 806, -1, sizeof(::ProtoFlattenedSerializer_t)},
-  { 809, 821, -1, sizeof(::ProtoCoordSizeParams_t)},
-  { 827, 837, -1, sizeof(::CSVCMsg_FlattenedSerializer)},
-  { 841, 848, -1, sizeof(::CSVCMsg_StopSound)},
-  { 849, 859, -1, sizeof(::CBidirMsg_RebroadcastGameEvent)},
-  { 863, 870, -1, sizeof(::CBidirMsg_RebroadcastSource)},
-  { 871, 881, -1, sizeof(::CBidirMsg_PredictionEvent)},
-  { 885, 893, -1, sizeof(::CMsgServerNetworkStats_Port)},
-  { 895, 909, -1, sizeof(::CMsgServerNetworkStats_Player)},
-  { 917, 948, -1, sizeof(::CMsgServerNetworkStats)},
-  { 973, 987, -1, sizeof(::CSVCMsg_HltvReplay)},
-  { 995, 1006, -1, sizeof(::CCLCMsg_HltvReplay)},
-  { 1011, 1018, -1, sizeof(::CSVCMsg_Broadcast_Command)},
-  { 1019, 1033, -1, sizeof(::CCLCMsg_HltvFixupOperatorTick)},
-  { 1041, 1049, -1, sizeof(::CSVCMsg_HltvFixupOperatorStatus)},
-  { 1051, 1064, -1, sizeof(::CMsgServerUserCmd)},
-  { 1071, -1, -1, sizeof(::CSVCMsg_UserCommands)},
-  { 1078, 1086, -1, sizeof(::CSVCMsg_NextMsgPredicted)},
+  { 564, 579, -1, sizeof(::CSVCMsg_CreateStringTable)},
+  { 588, 597, -1, sizeof(::CSVCMsg_UpdateStringTable)},
+  { 600, 615, -1, sizeof(::CSVCMsg_VoiceData)},
+  { 624, 632, -1, sizeof(::CSVCMsg_EncryptedData)},
+  { 634, 643, -1, sizeof(::CSVCMsg_PacketReliable)},
+  { 646, 656, -1, sizeof(::CSVCMsg_FullFrameSplit)},
+  { 660, 670, -1, sizeof(::CSVCMsg_HLTVStatus)},
+  { 674, 681, -1, sizeof(::CSVCMsg_ServerSteamID)},
+  { 682, 689, -1, sizeof(::CSVCMsg_CmdKeyValues)},
+  { 690, 698, -1, sizeof(::CSVCMsg_RconServerDetails)},
+  { 700, 708, -1, sizeof(::CMsgIPCAddress)},
+  { 710, 722, -1, sizeof(::CMsgServerPeer)},
+  { 728, -1, -1, sizeof(::CSVCMsg_PeerList)},
+  { 735, 743, -1, sizeof(::CSVCMsg_ClearAllStringTables)},
+  { 745, 753, -1, sizeof(::ProtoFlattenedSerializerField_t_polymorphic_field_t)},
+  { 755, 762, -1, sizeof(::ProtoFlattenedSerializerField_t_proto_enum_info_t)},
+  { 763, 782, -1, sizeof(::ProtoFlattenedSerializerField_t)},
+  { 795, 804, -1, sizeof(::ProtoFlattenedSerializer_t)},
+  { 807, 819, -1, sizeof(::ProtoCoordSizeParams_t)},
+  { 825, 835, -1, sizeof(::CSVCMsg_FlattenedSerializer)},
+  { 839, 846, -1, sizeof(::CSVCMsg_StopSound)},
+  { 847, 857, -1, sizeof(::CBidirMsg_RebroadcastGameEvent)},
+  { 861, 868, -1, sizeof(::CBidirMsg_RebroadcastSource)},
+  { 869, 879, -1, sizeof(::CBidirMsg_PredictionEvent)},
+  { 883, 891, -1, sizeof(::CMsgServerNetworkStats_Port)},
+  { 893, 907, -1, sizeof(::CMsgServerNetworkStats_Player)},
+  { 915, 946, -1, sizeof(::CMsgServerNetworkStats)},
+  { 971, 985, -1, sizeof(::CSVCMsg_HltvReplay)},
+  { 993, 1004, -1, sizeof(::CCLCMsg_HltvReplay)},
+  { 1009, 1016, -1, sizeof(::CSVCMsg_Broadcast_Command)},
+  { 1017, 1031, -1, sizeof(::CCLCMsg_HltvFixupOperatorTick)},
+  { 1039, 1047, -1, sizeof(::CSVCMsg_HltvFixupOperatorStatus)},
+  { 1049, 1062, -1, sizeof(::CMsgServerUserCmd)},
+  { 1069, -1, -1, sizeof(::CSVCMsg_UserCommands)},
+  { 1076, 1084, -1, sizeof(::CSVCMsg_NextMsgPredicted)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -2714,177 +2711,176 @@ const char descriptor_table_protodef_netmessages_2eproto[] PROTOBUF_SECTION_VARI
   "utofpvs_entity_updates_t\022\r\n\005count\030\001 \001(\005\022"
   "\014\n\004data\030\002 \001(\014:\004\200\265\030\000\"R\n\024CSVCMsg_TempEntit"
   "ies\022\020\n\010reliable\030\001 \001(\010\022\023\n\013num_entries\030\002 \001"
-  "(\005\022\023\n\013entity_data\030\003 \001(\014\"\221\002\n\031CSVCMsg_Crea"
+  "(\005\022\023\n\013entity_data\030\003 \001(\014\"\366\001\n\031CSVCMsg_Crea"
   "teStringTable\022\014\n\004name\030\001 \001(\t\022\023\n\013num_entri"
   "es\030\002 \001(\005\022\034\n\024user_data_fixed_size\030\003 \001(\010\022\026"
   "\n\016user_data_size\030\004 \001(\005\022\033\n\023user_data_size"
   "_bits\030\005 \001(\005\022\r\n\005flags\030\006 \001(\005\022\023\n\013string_dat"
-  "a\030\007 \001(\014\022\031\n\021uncompressed_size\030\010 \001(\005\022\027\n\017da"
-  "ta_compressed\030\t \001(\010\022\036\n\026using_varint_bitc"
-  "ounts\030\n \001(\010:\006\200\265\030\200\240\006\"g\n\031CSVCMsg_UpdateStr"
-  "ingTable\022\020\n\010table_id\030\001 \001(\005\022\033\n\023num_change"
-  "d_entries\030\002 \001(\005\022\023\n\013string_data\030\003 \001(\014:\006\200\265"
-  "\030\200\200\020\"\320\001\n\021CSVCMsg_VoiceData\022\036\n\005audio\030\001 \001("
-  "\0132\017.CMsgVoiceAudio\022\035\n\021client_deprecated\030"
-  "\002 \001(\005:\002-1\022\021\n\tproximity\030\003 \001(\010\022\014\n\004xuid\030\004 \001"
-  "(\006\022\024\n\014audible_mask\030\005 \001(\005\022\014\n\004tick\030\006 \001(\r\022\023"
-  "\n\013passthrough\030\007 \001(\005\022\022\n\006entity\030\010 \001(\005:\002-1\022"
-  "\016\n\006caster\030\t \001(\010\"<\n\025CSVCMsg_EncryptedData"
-  "\022\021\n\tencrypted\030\001 \001(\014\022\020\n\010key_type\030\002 \001(\005\"K\n"
-  "\026CSVCMsg_PacketReliable\022\014\n\004tick\030\001 \001(\005\022\024\n"
-  "\014messagessize\030\002 \001(\005\022\r\n\005state\030\003 \001(\010\"T\n\026CS"
-  "VCMsg_FullFrameSplit\022\014\n\004tick\030\001 \001(\005\022\017\n\007se"
-  "ction\030\002 \001(\005\022\r\n\005total\030\003 \001(\005\022\014\n\004data\030\004 \001(\014"
-  "\"U\n\022CSVCMsg_HLTVStatus\022\016\n\006master\030\001 \001(\t\022\017"
-  "\n\007clients\030\002 \001(\005\022\r\n\005slots\030\003 \001(\005\022\017\n\007proxie"
-  "s\030\004 \001(\005\")\n\025CSVCMsg_ServerSteamID\022\020\n\010stea"
-  "m_id\030\001 \001(\004\"$\n\024CSVCMsg_CmdKeyValues\022\014\n\004da"
-  "ta\030\001 \001(\014\";\n\031CSVCMsg_RconServerDetails\022\r\n"
-  "\005token\030\001 \001(\014\022\017\n\007details\030\002 \001(\t\";\n\016CMsgIPC"
-  "Address\022\025\n\rcomputer_guid\030\001 \001(\006\022\022\n\nproces"
-  "s_id\030\002 \001(\r\"\244\001\n\016CMsgServerPeer\022\027\n\013player_"
-  "slot\030\001 \001(\005:\002-1\022\017\n\007steamid\030\002 \001(\006\022\034\n\003ipc\030\003"
-  " \001(\0132\017.CMsgIPCAddress\022\025\n\rthey_hear_you\030\004"
-  " \001(\010\022\025\n\ryou_hear_them\030\005 \001(\010\022\034\n\024is_listen"
-  "server_host\030\006 \001(\010\"1\n\020CSVCMsg_PeerList\022\035\n"
-  "\004peer\030\001 \003(\0132\017.CMsgServerPeer\"N\n\034CSVCMsg_"
-  "ClearAllStringTables\022\017\n\007mapname\030\001 \001(\t\022\035\n"
-  "\025create_tables_skipped\030\003 \001(\010\"\353\004\n\037ProtoFl"
-  "attenedSerializerField_t\022\024\n\014var_type_sym"
-  "\030\001 \001(\005\022\024\n\014var_name_sym\030\002 \001(\005\022\021\n\tbit_coun"
-  "t\030\003 \001(\005\022\021\n\tlow_value\030\004 \001(\002\022\022\n\nhigh_value"
-  "\030\005 \001(\002\022\024\n\014encode_flags\030\006 \001(\005\022!\n\031field_se"
-  "rializer_name_sym\030\007 \001(\005\022 \n\030field_seriali"
-  "zer_version\030\010 \001(\005\022\025\n\rsend_node_sym\030\t \001(\005"
-  "\022\027\n\017var_encoder_sym\030\n \001(\005\022O\n\021polymorphic"
-  "_types\030\013 \003(\01324.ProtoFlattenedSerializerF"
-  "ield_t.polymorphic_field_t\022\032\n\022var_serial"
-  "izer_sym\030\014 \001(\005\022I\n\rvar_enum_info\030\r \001(\01322."
-  "ProtoFlattenedSerializerField_t.proto_en"
-  "um_info_t\032r\n\023polymorphic_field_t\022-\n%poly"
-  "morphic_field_serializer_name_sym\030\001 \001(\005\022"
-  ",\n$polymorphic_field_serializer_version\030"
-  "\002 \001(\005\032+\n\021proto_enum_info_t\022\026\n\016is_signed_"
-  "enum\030\001 \001(\010\"k\n\032ProtoFlattenedSerializer_t"
-  "\022\033\n\023serializer_name_sym\030\001 \001(\005\022\032\n\022seriali"
-  "zer_version\030\002 \001(\005\022\024\n\014fields_index\030\003 \003(\005\""
-  "\310\001\n\026ProtoCoordSizeParams_t\022\032\n\022coord_inte"
-  "ger_bits\030\001 \001(\005\022\035\n\025coord_fractional_bits\030"
-  "\002 \001(\005\022\035\n\025coord_integer_bits_mp\030\003 \001(\005\022 \n\030"
-  "coord_fractional_bits_mp\030\004 \001(\005\022\036\n\026normal"
-  "_fractional_bits\030\005 \001(\005\022\022\n\nangle_bits\030\006 \001"
-  "(\005\"\314\001\n\033CSVCMsg_FlattenedSerializer\0220\n\013se"
-  "rializers\030\001 \003(\0132\033.ProtoFlattenedSerializ"
-  "er_t\022\017\n\007symbols\030\002 \003(\t\0220\n\006fields\030\003 \003(\0132 ."
-  "ProtoFlattenedSerializerField_t\0222\n\021coord"
-  "_size_params\030\004 \001(\0132\027.ProtoCoordSizeParam"
-  "s_t:\004\200\265\030\000\"!\n\021CSVCMsg_StopSound\022\014\n\004guid\030\001"
-  " \001(\007\"y\n\036CBidirMsg_RebroadcastGameEvent\022\024"
-  "\n\014posttoserver\030\001 \001(\010\022\017\n\007buftype\030\002 \001(\005\022\026\n"
-  "\016clientbitcount\030\003 \001(\r\022\030\n\020receivingclient"
-  "s\030\004 \001(\004\"2\n\033CBidirMsg_RebroadcastSource\022\023"
-  "\n\013eventsource\030\001 \001(\005\"\232\001\n\031CBidirMsg_Predic"
-  "tionEvent\022\020\n\010event_id\030\001 \001(\r\022\022\n\nevent_dat"
-  "a\030\002 \001(\014\022\021\n\tsync_type\030\003 \001(\r\022\027\n\017sync_val_u"
-  "int32\030\004 \001(\r\"+\n\tESyncType\022\013\n\007ST_Tick\020\000\022\021\n"
-  "\rST_UserCmdNum\020\001\"\305\006\n\026CMsgServerNetworkSt"
-  "ats\022\021\n\tdedicated\030\001 \001(\010\022\021\n\tcpu_usage\030\002 \001("
-  "\005\022\026\n\016memory_used_mb\030\003 \001(\005\022\026\n\016memory_free"
-  "_mb\030\004 \001(\005\022\016\n\006uptime\030\005 \001(\005\022\023\n\013spawn_count"
-  "\030\006 \001(\005\022\023\n\013num_clients\030\010 \001(\005\022\020\n\010num_bots\030"
-  "\t \001(\005\022\026\n\016num_spectators\030\n \001(\005\022\025\n\rnum_tv_"
-  "relays\030\013 \001(\005\022\013\n\003fps\030\014 \001(\002\022+\n\005ports\030\021 \003(\013"
-  "2\034.CMsgServerNetworkStats.Port\022\023\n\013avg_pi"
-  "ng_ms\030\022 \001(\002\022\036\n\026avg_engine_latency_out\030\023 "
-  "\001(\002\022\027\n\017avg_packets_out\030\024 \001(\002\022\026\n\016avg_pack"
-  "ets_in\030\025 \001(\002\022\024\n\014avg_loss_out\030\026 \001(\002\022\023\n\013av"
-  "g_loss_in\030\027 \001(\002\022\024\n\014avg_data_out\030\030 \001(\002\022\023\n"
-  "\013avg_data_in\030\031 \001(\002\022\025\n\rtotal_data_in\030\032 \001("
-  "\004\022\030\n\020total_packets_in\030\033 \001(\004\022\026\n\016total_dat"
-  "a_out\030\034 \001(\004\022\031\n\021total_packets_out\030\035 \001(\004\022/"
-  "\n\007players\030\036 \003(\0132\036.CMsgServerNetworkStats"
-  ".Player\032\"\n\004Port\022\014\n\004port\030\001 \001(\005\022\014\n\004name\030\002 "
-  "\001(\t\032\252\001\n\006Player\022\017\n\007steamid\030\001 \001(\004\022\023\n\013remot"
-  "e_addr\030\002 \001(\t\022\023\n\013ping_avg_ms\030\004 \001(\005\022\027\n\017pac"
-  "ket_loss_pct\030\005 \001(\002\022\016\n\006is_bot\030\006 \001(\010\022\017\n\007lo"
-  "ss_in\030\007 \001(\002\022\020\n\010loss_out\030\010 \001(\002\022\031\n\021engine_"
-  "latency_ms\030\t \001(\005\"\332\001\n\022CSVCMsg_HltvReplay\022"
-  "\r\n\005delay\030\001 \001(\005\022\032\n\016primary_target\030\002 \001(\005:\002"
-  "-1\022\026\n\016replay_stop_at\030\003 \001(\005\022\027\n\017replay_sta"
-  "rt_at\030\004 \001(\005\022\035\n\025replay_slowdown_begin\030\005 \001"
-  "(\005\022\033\n\023replay_slowdown_end\030\006 \001(\005\022\034\n\024repla"
-  "y_slowdown_rate\030\007 \001(\002\022\016\n\006reason\030\010 \001(\005\"\205\001"
-  "\n\022CCLCMsg_HltvReplay\022\017\n\007request\030\001 \001(\005\022\027\n"
-  "\017slowdown_length\030\002 \001(\002\022\025\n\rslowdown_rate\030"
-  "\003 \001(\002\022\032\n\016primary_target\030\004 \001(\005:\002-1\022\022\n\neve"
-  "nt_time\030\005 \001(\002\"(\n\031CSVCMsg_Broadcast_Comma"
-  "nd\022\013\n\003cmd\030\001 \001(\t\"\357\001\n\035CCLCMsg_HltvFixupOpe"
-  "ratorTick\022\014\n\004tick\030\001 \001(\005\022\022\n\nprops_data\030\002 "
-  "\001(\014\022\033\n\006origin\030\003 \001(\0132\013.CMsgVector\022\037\n\neye_"
-  "angles\030\004 \001(\0132\013.CMsgQAngle\022\025\n\robserver_mo"
-  "de\030\005 \001(\005\022\034\n\024cameraman_scoreboard\030\006 \001(\010\022\027"
-  "\n\017observer_target\030\007 \001(\005\022 \n\013view_offset\030\010"
-  " \001(\0132\013.CMsgVector\"O\n\037CSVCMsg_HltvFixupOp"
-  "eratorStatus\022\014\n\004mode\030\001 \001(\r\022\036\n\026override_o"
-  "perator_name\030\002 \001(\t\"\256\001\n\021CMsgServerUserCmd"
-  "\022\014\n\004data\030\001 \001(\014\022\022\n\ncmd_number\030\002 \001(\005\022\027\n\013pl"
-  "ayer_slot\030\003 \001(\005:\002-1\022\034\n\024server_tick_execu"
-  "ted\030\004 \001(\005\022\023\n\013client_tick\030\005 \001(\005\022\022\n\ndelta_"
-  "data\030\006 \001(\014\022\027\n\017delta_processed\030\007 \001(\010\"<\n\024C"
-  "SVCMsg_UserCommands\022$\n\010commands\030\001 \003(\0132\022."
-  "CMsgServerUserCmd\"Y\n\030CSVCMsg_NextMsgPred"
-  "icted\022$\n\030predicted_by_player_slot\030\001 \001(\005:"
-  "\002-1\022\027\n\017message_type_id\030\002 \001(\r*\313\002\n\014CLC_Mes"
-  "sages\022\022\n\016clc_ClientInfo\020\024\022\014\n\010clc_Move\020\025\022"
-  "\021\n\rclc_VoiceData\020\026\022\023\n\017clc_BaselineAck\020\027\022"
-  "\030\n\024clc_RespondCvarValue\020\031\022\027\n\023clc_Loading"
-  "Progress\020\033\022\032\n\026clc_SplitPlayerConnect\020\034\022\035"
-  "\n\031clc_SplitPlayerDisconnect\020\036\022\024\n\020clc_Ser"
-  "verStatus\020\037\022\024\n\020clc_RequestPause\020!\022\024\n\020clc"
-  "_CmdKeyValues\020\"\022\031\n\025clc_RconServerDetails"
-  "\020#\022\022\n\016clc_HltvReplay\020$\022\022\n\016clc_Diagnostic"
-  "\020%*\341\005\n\014SVC_Messages\022\022\n\016svc_ServerInfo\020(\022"
-  "\033\n\027svc_FlattenedSerializer\020)\022\021\n\rsvc_Clas"
-  "sInfo\020*\022\020\n\014svc_SetPause\020+\022\031\n\025svc_CreateS"
-  "tringTable\020,\022\031\n\025svc_UpdateStringTable\020-\022"
-  "\021\n\rsvc_VoiceInit\020.\022\021\n\rsvc_VoiceData\020/\022\r\n"
-  "\tsvc_Print\0200\022\016\n\nsvc_Sounds\0201\022\017\n\013svc_SetV"
-  "iew\0202\022\034\n\030svc_ClearAllStringTables\0203\022\024\n\020s"
-  "vc_CmdKeyValues\0204\022\020\n\014svc_BSPDecal\0205\022\023\n\017s"
-  "vc_SplitScreen\0206\022\026\n\022svc_PacketEntities\0207"
-  "\022\020\n\014svc_Prefetch\0208\022\014\n\010svc_Menu\0209\022\024\n\020svc_"
-  "GetCvarValue\020:\022\021\n\rsvc_StopSound\020;\022\020\n\014svc"
-  "_PeerList\020<\022\026\n\022svc_PacketReliable\020=\022\022\n\016s"
-  "vc_HLTVStatus\020>\022\025\n\021svc_ServerSteamID\020\?\022\026"
-  "\n\022svc_FullFrameSplit\020F\022\031\n\025svc_RconServer"
-  "Details\020G\022\023\n\017svc_UserMessage\020H\022\031\n\025svc_Br"
-  "oadcast_Command\020J\022\037\n\033svc_HltvFixupOperat"
-  "orStatus\020K\022\020\n\014svc_UserCmds\020L\022\030\n\024svc_Next"
-  "MsgPredicted\020M\022\025\n\021svc_EncryptedData\020N\022\027\n"
-  "\023svc_UserCmdKeyframe\020O*g\n\021VoiceDataForma"
-  "t_t\022\032\n\026VOICEDATA_FORMAT_STEAM\020\000\022\033\n\027VOICE"
-  "DATA_FORMAT_ENGINE\020\001\022\031\n\025VOICEDATA_FORMAT"
-  "_OPUS\020\002*B\n\016RequestPause_t\022\014\n\010RP_PAUSE\020\000\022"
-  "\016\n\nRP_UNPAUSE\020\001\022\022\n\016RP_TOGGLEPAUSE\020\002*\035\n\014P"
-  "refetchType\022\r\n\tPFT_SOUND\020\000*V\n\027ESplitScre"
-  "enMessageType\022\033\n\027MSG_SPLITSCREEN_ADDUSER"
-  "\020\000\022\036\n\032MSG_SPLITSCREEN_REMOVEUSER\020\001*\263\001\n\025E"
-  "QueryCvarValueStatus\022%\n!eQueryCvarValueS"
-  "tatus_ValueIntact\020\000\022&\n\"eQueryCvarValueSt"
-  "atus_CvarNotFound\020\001\022\"\n\036eQueryCvarValueSt"
-  "atus_NotACvar\020\002\022\'\n#eQueryCvarValueStatus"
-  "_CvarProtected\020\003*h\n\013DIALOG_TYPE\022\016\n\nDIALO"
-  "G_MSG\020\000\022\017\n\013DIALOG_MENU\020\001\022\017\n\013DIALOG_TEXT\020"
-  "\002\022\020\n\014DIALOG_ENTRY\020\003\022\025\n\021DIALOG_ASKCONNECT"
-  "\020\004*+\n\031SVC_Messages_LowFrequency\022\016\n\tsvc_d"
-  "ummy\020\330\004*\204\001\n\026Bidirectional_Messages\022\033\n\027bi"
-  "_RebroadcastGameEvent\020\020\022\030\n\024bi_Rebroadcas"
-  "tSource\020\021\022\033\n\027bi_GameEvent_DEPRECATED\020\022\022\026"
-  "\n\022bi_PredictionEvent\020\023*\241\001\n\021ReplayEventTy"
-  "pe_t\022\027\n\023REPLAY_EVENT_CANCEL\020\000\022\026\n\022REPLAY_"
-  "EVENT_DEATH\020\001\022\030\n\024REPLAY_EVENT_GENERIC\020\002\022"
-  "\'\n#REPLAY_EVENT_STUCK_NEED_FULL_UPDATE\020\003"
-  "\022\030\n\024REPLAY_EVENT_VICTORY\020\004"
+  "a\030\007 \001(\014\022\027\n\017data_compressed\030\t \001(\010\022\036\n\026usin"
+  "g_varint_bitcounts\030\n \001(\010:\006\200\265\030\200\240\006\"g\n\031CSVC"
+  "Msg_UpdateStringTable\022\020\n\010table_id\030\001 \001(\005\022"
+  "\033\n\023num_changed_entries\030\002 \001(\005\022\023\n\013string_d"
+  "ata\030\003 \001(\014:\006\200\265\030\200\200\020\"\320\001\n\021CSVCMsg_VoiceData\022"
+  "\036\n\005audio\030\001 \001(\0132\017.CMsgVoiceAudio\022\035\n\021clien"
+  "t_deprecated\030\002 \001(\005:\002-1\022\021\n\tproximity\030\003 \001("
+  "\010\022\014\n\004xuid\030\004 \001(\006\022\024\n\014audible_mask\030\005 \001(\005\022\014\n"
+  "\004tick\030\006 \001(\r\022\023\n\013passthrough\030\007 \001(\005\022\022\n\006enti"
+  "ty\030\010 \001(\005:\002-1\022\016\n\006caster\030\t \001(\010\"<\n\025CSVCMsg_"
+  "EncryptedData\022\021\n\tencrypted\030\001 \001(\014\022\020\n\010key_"
+  "type\030\002 \001(\005\"K\n\026CSVCMsg_PacketReliable\022\014\n\004"
+  "tick\030\001 \001(\005\022\024\n\014messagessize\030\002 \001(\005\022\r\n\005stat"
+  "e\030\003 \001(\010\"T\n\026CSVCMsg_FullFrameSplit\022\014\n\004tic"
+  "k\030\001 \001(\005\022\017\n\007section\030\002 \001(\005\022\r\n\005total\030\003 \001(\005\022"
+  "\014\n\004data\030\004 \001(\014\"U\n\022CSVCMsg_HLTVStatus\022\016\n\006m"
+  "aster\030\001 \001(\t\022\017\n\007clients\030\002 \001(\005\022\r\n\005slots\030\003 "
+  "\001(\005\022\017\n\007proxies\030\004 \001(\005\")\n\025CSVCMsg_ServerSt"
+  "eamID\022\020\n\010steam_id\030\001 \001(\004\"$\n\024CSVCMsg_CmdKe"
+  "yValues\022\014\n\004data\030\001 \001(\014\";\n\031CSVCMsg_RconSer"
+  "verDetails\022\r\n\005token\030\001 \001(\014\022\017\n\007details\030\002 \001"
+  "(\t\";\n\016CMsgIPCAddress\022\025\n\rcomputer_guid\030\001 "
+  "\001(\006\022\022\n\nprocess_id\030\002 \001(\r\"\244\001\n\016CMsgServerPe"
+  "er\022\027\n\013player_slot\030\001 \001(\005:\002-1\022\017\n\007steamid\030\002"
+  " \001(\006\022\034\n\003ipc\030\003 \001(\0132\017.CMsgIPCAddress\022\025\n\rth"
+  "ey_hear_you\030\004 \001(\010\022\025\n\ryou_hear_them\030\005 \001(\010"
+  "\022\034\n\024is_listenserver_host\030\006 \001(\010\"1\n\020CSVCMs"
+  "g_PeerList\022\035\n\004peer\030\001 \003(\0132\017.CMsgServerPee"
+  "r\"N\n\034CSVCMsg_ClearAllStringTables\022\017\n\007map"
+  "name\030\001 \001(\t\022\035\n\025create_tables_skipped\030\003 \001("
+  "\010\"\353\004\n\037ProtoFlattenedSerializerField_t\022\024\n"
+  "\014var_type_sym\030\001 \001(\005\022\024\n\014var_name_sym\030\002 \001("
+  "\005\022\021\n\tbit_count\030\003 \001(\005\022\021\n\tlow_value\030\004 \001(\002\022"
+  "\022\n\nhigh_value\030\005 \001(\002\022\024\n\014encode_flags\030\006 \001("
+  "\005\022!\n\031field_serializer_name_sym\030\007 \001(\005\022 \n\030"
+  "field_serializer_version\030\010 \001(\005\022\025\n\rsend_n"
+  "ode_sym\030\t \001(\005\022\027\n\017var_encoder_sym\030\n \001(\005\022O"
+  "\n\021polymorphic_types\030\013 \003(\01324.ProtoFlatten"
+  "edSerializerField_t.polymorphic_field_t\022"
+  "\032\n\022var_serializer_sym\030\014 \001(\005\022I\n\rvar_enum_"
+  "info\030\r \001(\01322.ProtoFlattenedSerializerFie"
+  "ld_t.proto_enum_info_t\032r\n\023polymorphic_fi"
+  "eld_t\022-\n%polymorphic_field_serializer_na"
+  "me_sym\030\001 \001(\005\022,\n$polymorphic_field_serial"
+  "izer_version\030\002 \001(\005\032+\n\021proto_enum_info_t\022"
+  "\026\n\016is_signed_enum\030\001 \001(\010\"k\n\032ProtoFlattene"
+  "dSerializer_t\022\033\n\023serializer_name_sym\030\001 \001"
+  "(\005\022\032\n\022serializer_version\030\002 \001(\005\022\024\n\014fields"
+  "_index\030\003 \003(\005\"\310\001\n\026ProtoCoordSizeParams_t\022"
+  "\032\n\022coord_integer_bits\030\001 \001(\005\022\035\n\025coord_fra"
+  "ctional_bits\030\002 \001(\005\022\035\n\025coord_integer_bits"
+  "_mp\030\003 \001(\005\022 \n\030coord_fractional_bits_mp\030\004 "
+  "\001(\005\022\036\n\026normal_fractional_bits\030\005 \001(\005\022\022\n\na"
+  "ngle_bits\030\006 \001(\005\"\314\001\n\033CSVCMsg_FlattenedSer"
+  "ializer\0220\n\013serializers\030\001 \003(\0132\033.ProtoFlat"
+  "tenedSerializer_t\022\017\n\007symbols\030\002 \003(\t\0220\n\006fi"
+  "elds\030\003 \003(\0132 .ProtoFlattenedSerializerFie"
+  "ld_t\0222\n\021coord_size_params\030\004 \001(\0132\027.ProtoC"
+  "oordSizeParams_t:\004\200\265\030\000\"!\n\021CSVCMsg_StopSo"
+  "und\022\014\n\004guid\030\001 \001(\007\"y\n\036CBidirMsg_Rebroadca"
+  "stGameEvent\022\024\n\014posttoserver\030\001 \001(\010\022\017\n\007buf"
+  "type\030\002 \001(\005\022\026\n\016clientbitcount\030\003 \001(\r\022\030\n\020re"
+  "ceivingclients\030\004 \001(\004\"2\n\033CBidirMsg_Rebroa"
+  "dcastSource\022\023\n\013eventsource\030\001 \001(\005\"\232\001\n\031CBi"
+  "dirMsg_PredictionEvent\022\020\n\010event_id\030\001 \001(\r"
+  "\022\022\n\nevent_data\030\002 \001(\014\022\021\n\tsync_type\030\003 \001(\r\022"
+  "\027\n\017sync_val_uint32\030\004 \001(\r\"+\n\tESyncType\022\013\n"
+  "\007ST_Tick\020\000\022\021\n\rST_UserCmdNum\020\001\"\305\006\n\026CMsgSe"
+  "rverNetworkStats\022\021\n\tdedicated\030\001 \001(\010\022\021\n\tc"
+  "pu_usage\030\002 \001(\005\022\026\n\016memory_used_mb\030\003 \001(\005\022\026"
+  "\n\016memory_free_mb\030\004 \001(\005\022\016\n\006uptime\030\005 \001(\005\022\023"
+  "\n\013spawn_count\030\006 \001(\005\022\023\n\013num_clients\030\010 \001(\005"
+  "\022\020\n\010num_bots\030\t \001(\005\022\026\n\016num_spectators\030\n \001"
+  "(\005\022\025\n\rnum_tv_relays\030\013 \001(\005\022\013\n\003fps\030\014 \001(\002\022+"
+  "\n\005ports\030\021 \003(\0132\034.CMsgServerNetworkStats.P"
+  "ort\022\023\n\013avg_ping_ms\030\022 \001(\002\022\036\n\026avg_engine_l"
+  "atency_out\030\023 \001(\002\022\027\n\017avg_packets_out\030\024 \001("
+  "\002\022\026\n\016avg_packets_in\030\025 \001(\002\022\024\n\014avg_loss_ou"
+  "t\030\026 \001(\002\022\023\n\013avg_loss_in\030\027 \001(\002\022\024\n\014avg_data"
+  "_out\030\030 \001(\002\022\023\n\013avg_data_in\030\031 \001(\002\022\025\n\rtotal"
+  "_data_in\030\032 \001(\004\022\030\n\020total_packets_in\030\033 \001(\004"
+  "\022\026\n\016total_data_out\030\034 \001(\004\022\031\n\021total_packet"
+  "s_out\030\035 \001(\004\022/\n\007players\030\036 \003(\0132\036.CMsgServe"
+  "rNetworkStats.Player\032\"\n\004Port\022\014\n\004port\030\001 \001"
+  "(\005\022\014\n\004name\030\002 \001(\t\032\252\001\n\006Player\022\017\n\007steamid\030\001"
+  " \001(\004\022\023\n\013remote_addr\030\002 \001(\t\022\023\n\013ping_avg_ms"
+  "\030\004 \001(\005\022\027\n\017packet_loss_pct\030\005 \001(\002\022\016\n\006is_bo"
+  "t\030\006 \001(\010\022\017\n\007loss_in\030\007 \001(\002\022\020\n\010loss_out\030\010 \001"
+  "(\002\022\031\n\021engine_latency_ms\030\t \001(\005\"\332\001\n\022CSVCMs"
+  "g_HltvReplay\022\r\n\005delay\030\001 \001(\005\022\032\n\016primary_t"
+  "arget\030\002 \001(\005:\002-1\022\026\n\016replay_stop_at\030\003 \001(\005\022"
+  "\027\n\017replay_start_at\030\004 \001(\005\022\035\n\025replay_slowd"
+  "own_begin\030\005 \001(\005\022\033\n\023replay_slowdown_end\030\006"
+  " \001(\005\022\034\n\024replay_slowdown_rate\030\007 \001(\002\022\016\n\006re"
+  "ason\030\010 \001(\005\"\205\001\n\022CCLCMsg_HltvReplay\022\017\n\007req"
+  "uest\030\001 \001(\005\022\027\n\017slowdown_length\030\002 \001(\002\022\025\n\rs"
+  "lowdown_rate\030\003 \001(\002\022\032\n\016primary_target\030\004 \001"
+  "(\005:\002-1\022\022\n\nevent_time\030\005 \001(\002\"(\n\031CSVCMsg_Br"
+  "oadcast_Command\022\013\n\003cmd\030\001 \001(\t\"\357\001\n\035CCLCMsg"
+  "_HltvFixupOperatorTick\022\014\n\004tick\030\001 \001(\005\022\022\n\n"
+  "props_data\030\002 \001(\014\022\033\n\006origin\030\003 \001(\0132\013.CMsgV"
+  "ector\022\037\n\neye_angles\030\004 \001(\0132\013.CMsgQAngle\022\025"
+  "\n\robserver_mode\030\005 \001(\005\022\034\n\024cameraman_score"
+  "board\030\006 \001(\010\022\027\n\017observer_target\030\007 \001(\005\022 \n\013"
+  "view_offset\030\010 \001(\0132\013.CMsgVector\"O\n\037CSVCMs"
+  "g_HltvFixupOperatorStatus\022\014\n\004mode\030\001 \001(\r\022"
+  "\036\n\026override_operator_name\030\002 \001(\t\"\256\001\n\021CMsg"
+  "ServerUserCmd\022\014\n\004data\030\001 \001(\014\022\022\n\ncmd_numbe"
+  "r\030\002 \001(\005\022\027\n\013player_slot\030\003 \001(\005:\002-1\022\034\n\024serv"
+  "er_tick_executed\030\004 \001(\005\022\023\n\013client_tick\030\005 "
+  "\001(\005\022\022\n\ndelta_data\030\006 \001(\014\022\027\n\017delta_process"
+  "ed\030\007 \001(\010\"<\n\024CSVCMsg_UserCommands\022$\n\010comm"
+  "ands\030\001 \003(\0132\022.CMsgServerUserCmd\"Y\n\030CSVCMs"
+  "g_NextMsgPredicted\022$\n\030predicted_by_playe"
+  "r_slot\030\001 \001(\005:\002-1\022\027\n\017message_type_id\030\002 \001("
+  "\r*\313\002\n\014CLC_Messages\022\022\n\016clc_ClientInfo\020\024\022\014"
+  "\n\010clc_Move\020\025\022\021\n\rclc_VoiceData\020\026\022\023\n\017clc_B"
+  "aselineAck\020\027\022\030\n\024clc_RespondCvarValue\020\031\022\027"
+  "\n\023clc_LoadingProgress\020\033\022\032\n\026clc_SplitPlay"
+  "erConnect\020\034\022\035\n\031clc_SplitPlayerDisconnect"
+  "\020\036\022\024\n\020clc_ServerStatus\020\037\022\024\n\020clc_RequestP"
+  "ause\020!\022\024\n\020clc_CmdKeyValues\020\"\022\031\n\025clc_Rcon"
+  "ServerDetails\020#\022\022\n\016clc_HltvReplay\020$\022\022\n\016c"
+  "lc_Diagnostic\020%*\341\005\n\014SVC_Messages\022\022\n\016svc_"
+  "ServerInfo\020(\022\033\n\027svc_FlattenedSerializer\020"
+  ")\022\021\n\rsvc_ClassInfo\020*\022\020\n\014svc_SetPause\020+\022\031"
+  "\n\025svc_CreateStringTable\020,\022\031\n\025svc_UpdateS"
+  "tringTable\020-\022\021\n\rsvc_VoiceInit\020.\022\021\n\rsvc_V"
+  "oiceData\020/\022\r\n\tsvc_Print\0200\022\016\n\nsvc_Sounds\020"
+  "1\022\017\n\013svc_SetView\0202\022\034\n\030svc_ClearAllString"
+  "Tables\0203\022\024\n\020svc_CmdKeyValues\0204\022\020\n\014svc_BS"
+  "PDecal\0205\022\023\n\017svc_SplitScreen\0206\022\026\n\022svc_Pac"
+  "ketEntities\0207\022\020\n\014svc_Prefetch\0208\022\014\n\010svc_M"
+  "enu\0209\022\024\n\020svc_GetCvarValue\020:\022\021\n\rsvc_StopS"
+  "ound\020;\022\020\n\014svc_PeerList\020<\022\026\n\022svc_PacketRe"
+  "liable\020=\022\022\n\016svc_HLTVStatus\020>\022\025\n\021svc_Serv"
+  "erSteamID\020\?\022\026\n\022svc_FullFrameSplit\020F\022\031\n\025s"
+  "vc_RconServerDetails\020G\022\023\n\017svc_UserMessag"
+  "e\020H\022\031\n\025svc_Broadcast_Command\020J\022\037\n\033svc_Hl"
+  "tvFixupOperatorStatus\020K\022\020\n\014svc_UserCmds\020"
+  "L\022\030\n\024svc_NextMsgPredicted\020M\022\025\n\021svc_Encry"
+  "ptedData\020N\022\027\n\023svc_UserCmdKeyframe\020O*g\n\021V"
+  "oiceDataFormat_t\022\032\n\026VOICEDATA_FORMAT_STE"
+  "AM\020\000\022\033\n\027VOICEDATA_FORMAT_ENGINE\020\001\022\031\n\025VOI"
+  "CEDATA_FORMAT_OPUS\020\002*B\n\016RequestPause_t\022\014"
+  "\n\010RP_PAUSE\020\000\022\016\n\nRP_UNPAUSE\020\001\022\022\n\016RP_TOGGL"
+  "EPAUSE\020\002*\035\n\014PrefetchType\022\r\n\tPFT_SOUND\020\000*"
+  "V\n\027ESplitScreenMessageType\022\033\n\027MSG_SPLITS"
+  "CREEN_ADDUSER\020\000\022\036\n\032MSG_SPLITSCREEN_REMOV"
+  "EUSER\020\001*\263\001\n\025EQueryCvarValueStatus\022%\n!eQu"
+  "eryCvarValueStatus_ValueIntact\020\000\022&\n\"eQue"
+  "ryCvarValueStatus_CvarNotFound\020\001\022\"\n\036eQue"
+  "ryCvarValueStatus_NotACvar\020\002\022\'\n#eQueryCv"
+  "arValueStatus_CvarProtected\020\003*h\n\013DIALOG_"
+  "TYPE\022\016\n\nDIALOG_MSG\020\000\022\017\n\013DIALOG_MENU\020\001\022\017\n"
+  "\013DIALOG_TEXT\020\002\022\020\n\014DIALOG_ENTRY\020\003\022\025\n\021DIAL"
+  "OG_ASKCONNECT\020\004*+\n\031SVC_Messages_LowFrequ"
+  "ency\022\016\n\tsvc_dummy\020\330\004*\204\001\n\026Bidirectional_M"
+  "essages\022\033\n\027bi_RebroadcastGameEvent\020\020\022\030\n\024"
+  "bi_RebroadcastSource\020\021\022\033\n\027bi_GameEvent_D"
+  "EPRECATED\020\022\022\026\n\022bi_PredictionEvent\020\023*\241\001\n\021"
+  "ReplayEventType_t\022\027\n\023REPLAY_EVENT_CANCEL"
+  "\020\000\022\026\n\022REPLAY_EVENT_DEATH\020\001\022\030\n\024REPLAY_EVE"
+  "NT_GENERIC\020\002\022\'\n#REPLAY_EVENT_STUCK_NEED_"
+  "FULL_UPDATE\020\003\022\030\n\024REPLAY_EVENT_VICTORY\020\004"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_netmessages_2eproto_deps[2] = {
   &::descriptor_table_networkbasetypes_2eproto,
@@ -2892,7 +2888,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_netmessages_2eproto
 };
 static ::_pbi::once_flag descriptor_table_netmessages_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_netmessages_2eproto = {
-    false, false, 11826, descriptor_table_protodef_netmessages_2eproto,
+    false, false, 11799, descriptor_table_protodef_netmessages_2eproto,
     "netmessages.proto",
     &descriptor_table_netmessages_2eproto_once, descriptor_table_netmessages_2eproto_deps, 2, 77,
     schemas, file_default_instances, TableStruct_netmessages_2eproto::offsets,
@@ -16022,9 +16018,6 @@ class CSVCMsg_CreateStringTable::_Internal {
   static void set_has_string_data(HasBits* has_bits) {
     (*has_bits)[0] |= 2u;
   }
-  static void set_has_uncompressed_size(HasBits* has_bits) {
-    (*has_bits)[0] |= 512u;
-  }
   static void set_has_data_compressed(HasBits* has_bits) {
     (*has_bits)[0] |= 128u;
   }
@@ -16053,8 +16046,7 @@ CSVCMsg_CreateStringTable::CSVCMsg_CreateStringTable(const CSVCMsg_CreateStringT
     , decltype(_impl_.flags_){}
     , decltype(_impl_.user_data_fixed_size_){}
     , decltype(_impl_.data_compressed_){}
-    , decltype(_impl_.using_varint_bitcounts_){}
-    , decltype(_impl_.uncompressed_size_){}};
+    , decltype(_impl_.using_varint_bitcounts_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _impl_.name_.InitDefault();
@@ -16074,8 +16066,8 @@ CSVCMsg_CreateStringTable::CSVCMsg_CreateStringTable(const CSVCMsg_CreateStringT
       _this->GetArenaForAllocation());
   }
   ::memcpy(&_impl_.num_entries_, &from._impl_.num_entries_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.uncompressed_size_) -
-    reinterpret_cast<char*>(&_impl_.num_entries_)) + sizeof(_impl_.uncompressed_size_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.using_varint_bitcounts_) -
+    reinterpret_cast<char*>(&_impl_.num_entries_)) + sizeof(_impl_.using_varint_bitcounts_));
   // @@protoc_insertion_point(copy_constructor:CSVCMsg_CreateStringTable)
 }
 
@@ -16095,7 +16087,6 @@ inline void CSVCMsg_CreateStringTable::SharedCtor(
     , decltype(_impl_.user_data_fixed_size_){false}
     , decltype(_impl_.data_compressed_){false}
     , decltype(_impl_.using_varint_bitcounts_){false}
-    , decltype(_impl_.uncompressed_size_){0}
   };
   _impl_.name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -16146,11 +16137,7 @@ void CSVCMsg_CreateStringTable::Clear() {
         reinterpret_cast<char*>(&_impl_.data_compressed_) -
         reinterpret_cast<char*>(&_impl_.num_entries_)) + sizeof(_impl_.data_compressed_));
   }
-  if (cached_has_bits & 0x00000300u) {
-    ::memset(&_impl_.using_varint_bitcounts_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&_impl_.uncompressed_size_) -
-        reinterpret_cast<char*>(&_impl_.using_varint_bitcounts_)) + sizeof(_impl_.uncompressed_size_));
-  }
+  _impl_.using_varint_bitcounts_ = false;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -16224,15 +16211,6 @@ const char* CSVCMsg_CreateStringTable::_InternalParse(const char* ptr, ::_pbi::P
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 58)) {
           auto str = _internal_mutable_string_data();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(ptr);
-        } else
-          goto handle_unusual;
-        continue;
-      // optional int32 uncompressed_size = 8;
-      case 8:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
-          _Internal::set_has_uncompressed_size(&has_bits);
-          _impl_.uncompressed_size_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -16332,12 +16310,6 @@ uint8_t* CSVCMsg_CreateStringTable::_InternalSerialize(
         7, this->_internal_string_data(), target);
   }
 
-  // optional int32 uncompressed_size = 8;
-  if (cached_has_bits & 0x00000200u) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteInt32ToArray(8, this->_internal_uncompressed_size(), target);
-  }
-
   // optional bool data_compressed = 9;
   if (cached_has_bits & 0x00000080u) {
     target = stream->EnsureSpace(target);
@@ -16413,18 +16385,11 @@ size_t CSVCMsg_CreateStringTable::ByteSizeLong() const {
     }
 
   }
-  if (cached_has_bits & 0x00000300u) {
-    // optional bool using_varint_bitcounts = 10;
-    if (cached_has_bits & 0x00000100u) {
-      total_size += 1 + 1;
-    }
-
-    // optional int32 uncompressed_size = 8;
-    if (cached_has_bits & 0x00000200u) {
-      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_uncompressed_size());
-    }
-
+  // optional bool using_varint_bitcounts = 10;
+  if (cached_has_bits & 0x00000100u) {
+    total_size += 1 + 1;
   }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -16471,14 +16436,8 @@ void CSVCMsg_CreateStringTable::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_m
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x00000300u) {
-    if (cached_has_bits & 0x00000100u) {
-      _this->_impl_.using_varint_bitcounts_ = from._impl_.using_varint_bitcounts_;
-    }
-    if (cached_has_bits & 0x00000200u) {
-      _this->_impl_.uncompressed_size_ = from._impl_.uncompressed_size_;
-    }
-    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  if (cached_has_bits & 0x00000100u) {
+    _this->_internal_set_using_varint_bitcounts(from._internal_using_varint_bitcounts());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -16509,8 +16468,8 @@ void CSVCMsg_CreateStringTable::InternalSwap(CSVCMsg_CreateStringTable* other) {
       &other->_impl_.string_data_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CSVCMsg_CreateStringTable, _impl_.uncompressed_size_)
-      + sizeof(CSVCMsg_CreateStringTable::_impl_.uncompressed_size_)
+      PROTOBUF_FIELD_OFFSET(CSVCMsg_CreateStringTable, _impl_.using_varint_bitcounts_)
+      + sizeof(CSVCMsg_CreateStringTable::_impl_.using_varint_bitcounts_)
       - PROTOBUF_FIELD_OFFSET(CSVCMsg_CreateStringTable, _impl_.num_entries_)>(
           reinterpret_cast<char*>(&_impl_.num_entries_),
           reinterpret_cast<char*>(&other->_impl_.num_entries_));

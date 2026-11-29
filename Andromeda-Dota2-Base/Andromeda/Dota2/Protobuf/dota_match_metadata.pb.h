@@ -8851,6 +8851,7 @@ class CDOTAMatchPrivateMetadata_Team_Player_GoldReceived final :
     kWardsFieldNumber = 7,
     kOtherFieldNumber = 8,
     kSummonsFieldNumber = 9,
+    kMidasFieldNumber = 10,
   };
   // optional uint32 creep = 1;
   bool has_creep() const;
@@ -8969,6 +8970,19 @@ class CDOTAMatchPrivateMetadata_Team_Player_GoldReceived final :
   void _internal_set_summons(uint32_t value);
   public:
 
+  // optional uint32 midas = 10;
+  bool has_midas() const;
+  private:
+  bool _internal_has_midas() const;
+  public:
+  void clear_midas();
+  uint32_t midas() const;
+  void set_midas(uint32_t value);
+  private:
+  uint32_t _internal_midas() const;
+  void _internal_set_midas(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:CDOTAMatchPrivateMetadata.Team.Player.GoldReceived)
  private:
   class _Internal;
@@ -8988,6 +9002,7 @@ class CDOTAMatchPrivateMetadata_Team_Player_GoldReceived final :
     uint32_t wards_;
     uint32_t other_;
     uint32_t summons_;
+    uint32_t midas_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_dota_5fmatch_5fmetadata_2eproto;
@@ -19778,6 +19793,34 @@ inline void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_internal_set_su
 inline void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::set_summons(uint32_t value) {
   _internal_set_summons(value);
   // @@protoc_insertion_point(field_set:CDOTAMatchPrivateMetadata.Team.Player.GoldReceived.summons)
+}
+
+// optional uint32 midas = 10;
+inline bool CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_internal_has_midas() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000200u) != 0;
+  return value;
+}
+inline bool CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::has_midas() const {
+  return _internal_has_midas();
+}
+inline void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::clear_midas() {
+  _impl_.midas_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000200u;
+}
+inline uint32_t CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_internal_midas() const {
+  return _impl_.midas_;
+}
+inline uint32_t CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::midas() const {
+  // @@protoc_insertion_point(field_get:CDOTAMatchPrivateMetadata.Team.Player.GoldReceived.midas)
+  return _internal_midas();
+}
+inline void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::_internal_set_midas(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000200u;
+  _impl_.midas_ = value;
+}
+inline void CDOTAMatchPrivateMetadata_Team_Player_GoldReceived::set_midas(uint32_t value) {
+  _internal_set_midas(value);
+  // @@protoc_insertion_point(field_set:CDOTAMatchPrivateMetadata.Team.Player.GoldReceived.midas)
 }
 
 // -------------------------------------------------------------------

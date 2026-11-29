@@ -490,7 +490,7 @@ const char descriptor_table_protodef_dota_5fcommonmessages_2eproto[] PROTOBUF_SE
   "T_Textline\020\000\022\025\n\021k_EDOTA_SPT_Basic\020\001\022\024\n\020k"
   "_EDOTA_SPT_Poll\020\002\022\024\n\020k_EDOTA_SPT_Grid\020\003\022"
   "\031\n\025k_EDOTA_SPT_DualImage\020\004\022\025\n\021k_EDOTA_SP"
-  "T_Movie\020\005*\205\014\n\017dotaunitorder_t\022\030\n\024DOTA_UN"
+  "T_Movie\020\005*\257\014\n\017dotaunitorder_t\022\030\n\024DOTA_UN"
   "IT_ORDER_NONE\020\000\022$\n DOTA_UNIT_ORDER_MOVE_"
   "TO_POSITION\020\001\022\"\n\036DOTA_UNIT_ORDER_MOVE_TO"
   "_TARGET\020\002\022\037\n\033DOTA_UNIT_ORDER_ATTACK_MOVE"
@@ -528,18 +528,19 @@ const char descriptor_table_protodef_dota_5fcommonmessages_2eproto[] PROTOBUF_SE
   "H\020&\022!\n\035DOTA_UNIT_ORDER_MOVE_RELATIVE\020\'\022#"
   "\n\037DOTA_UNIT_ORDER_CAST_TOGGLE_ALT\020(\022 \n\034D"
   "OTA_UNIT_ORDER_CONSUME_ITEM\020)\022*\n&DOTA_UN"
-  "IT_ORDER_SET_ITEM_MARK_FOR_SELL\020**\217\001\n\036ED"
-  "OTAVersusScenePlayerBehavior\022$\n VS_PLAYE"
-  "R_BEHAVIOR_PLAY_ACTIVITY\020\001\022!\n\035VS_PLAYER_"
-  "BEHAVIOR_CHAT_WHEEL\020\002\022$\n VS_PLAYER_BEHAV"
-  "IOR_PLAYBACK_RATE\020\003"
+  "IT_ORDER_SET_ITEM_MARK_FOR_SELL\020*\022(\n$DOT"
+  "A_UNIT_ORDER_INTERACT_WITH_TARGET\020+*\217\001\n\036"
+  "EDOTAVersusScenePlayerBehavior\022$\n VS_PLA"
+  "YER_BEHAVIOR_PLAY_ACTIVITY\020\001\022!\n\035VS_PLAYE"
+  "R_BEHAVIOR_CHAT_WHEEL\020\002\022$\n VS_PLAYER_BEH"
+  "AVIOR_PLAYBACK_RATE\020\003"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_dota_5fcommonmessages_2eproto_deps[1] = {
   &::descriptor_table_networkbasetypes_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_dota_5fcommonmessages_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_dota_5fcommonmessages_2eproto = {
-    false, false, 3419, descriptor_table_protodef_dota_5fcommonmessages_2eproto,
+    false, false, 3461, descriptor_table_protodef_dota_5fcommonmessages_2eproto,
     "dota_commonmessages.proto",
     &descriptor_table_dota_5fcommonmessages_2eproto_once, descriptor_table_dota_5fcommonmessages_2eproto_deps, 1, 13,
     schemas, file_default_instances, TableStruct_dota_5fcommonmessages_2eproto::offsets,
@@ -635,6 +636,7 @@ bool dotaunitorder_t_IsValid(int value) {
     case 40:
     case 41:
     case 42:
+    case 43:
       return true;
     default:
       return false;

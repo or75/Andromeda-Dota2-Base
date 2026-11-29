@@ -3598,6 +3598,7 @@ class CMsgDotaScenario_Hero final :
     kRefresherChargesUsedFieldNumber = 157,
     kSummonKillGoldFieldNumber = 158,
     kWisdomShrinesTakenFieldNumber = 159,
+    kMidasGoldFieldNumber = 160,
     kPlayerIdFieldNumber = 2,
     kRespawnSecondsFieldNumber = 68,
   };
@@ -4515,6 +4516,19 @@ class CMsgDotaScenario_Hero final :
   void _internal_set_wisdom_shrines_taken(int32_t value);
   public:
 
+  // optional int32 midas_gold = 160;
+  bool has_midas_gold() const;
+  private:
+  bool _internal_has_midas_gold() const;
+  public:
+  void clear_midas_gold();
+  int32_t midas_gold() const;
+  void set_midas_gold(int32_t value);
+  private:
+  int32_t _internal_midas_gold() const;
+  void _internal_set_midas_gold(int32_t value);
+  public:
+
   // optional int32 player_id = 2 [default = -1];
   bool has_player_id() const;
   private:
@@ -4619,6 +4633,7 @@ class CMsgDotaScenario_Hero final :
     int32_t refresher_charges_used_;
     int32_t summon_kill_gold_;
     int32_t wisdom_shrines_taken_;
+    int32_t midas_gold_;
     int32_t player_id_;
     int32_t respawn_seconds_;
   };
@@ -8688,7 +8703,7 @@ inline void CMsgDotaScenario_Hero::set_steam_id(uint64_t value) {
 
 // optional int32 player_id = 2 [default = -1];
 inline bool CMsgDotaScenario_Hero::_internal_has_player_id() const {
-  bool value = (_impl_._has_bits_[2] & 0x00000001u) != 0;
+  bool value = (_impl_._has_bits_[2] & 0x00000002u) != 0;
   return value;
 }
 inline bool CMsgDotaScenario_Hero::has_player_id() const {
@@ -8696,7 +8711,7 @@ inline bool CMsgDotaScenario_Hero::has_player_id() const {
 }
 inline void CMsgDotaScenario_Hero::clear_player_id() {
   _impl_.player_id_ = -1;
-  _impl_._has_bits_[2] &= ~0x00000001u;
+  _impl_._has_bits_[2] &= ~0x00000002u;
 }
 inline int32_t CMsgDotaScenario_Hero::_internal_player_id() const {
   return _impl_.player_id_;
@@ -8706,7 +8721,7 @@ inline int32_t CMsgDotaScenario_Hero::player_id() const {
   return _internal_player_id();
 }
 inline void CMsgDotaScenario_Hero::_internal_set_player_id(int32_t value) {
-  _impl_._has_bits_[2] |= 0x00000001u;
+  _impl_._has_bits_[2] |= 0x00000002u;
   _impl_.player_id_ = value;
 }
 inline void CMsgDotaScenario_Hero::set_player_id(int32_t value) {
@@ -10184,7 +10199,7 @@ inline void CMsgDotaScenario_Hero::set_kill_streak(int32_t value) {
 
 // optional int32 respawn_seconds = 68 [default = -1];
 inline bool CMsgDotaScenario_Hero::_internal_has_respawn_seconds() const {
-  bool value = (_impl_._has_bits_[2] & 0x00000002u) != 0;
+  bool value = (_impl_._has_bits_[2] & 0x00000004u) != 0;
   return value;
 }
 inline bool CMsgDotaScenario_Hero::has_respawn_seconds() const {
@@ -10192,7 +10207,7 @@ inline bool CMsgDotaScenario_Hero::has_respawn_seconds() const {
 }
 inline void CMsgDotaScenario_Hero::clear_respawn_seconds() {
   _impl_.respawn_seconds_ = -1;
-  _impl_._has_bits_[2] &= ~0x00000002u;
+  _impl_._has_bits_[2] &= ~0x00000004u;
 }
 inline int32_t CMsgDotaScenario_Hero::_internal_respawn_seconds() const {
   return _impl_.respawn_seconds_;
@@ -10202,7 +10217,7 @@ inline int32_t CMsgDotaScenario_Hero::respawn_seconds() const {
   return _internal_respawn_seconds();
 }
 inline void CMsgDotaScenario_Hero::_internal_set_respawn_seconds(int32_t value) {
-  _impl_._has_bits_[2] |= 0x00000002u;
+  _impl_._has_bits_[2] |= 0x00000004u;
   _impl_.respawn_seconds_ = value;
 }
 inline void CMsgDotaScenario_Hero::set_respawn_seconds(int32_t value) {
@@ -10766,6 +10781,34 @@ inline void CMsgDotaScenario_Hero::_internal_set_wisdom_shrines_taken(int32_t va
 inline void CMsgDotaScenario_Hero::set_wisdom_shrines_taken(int32_t value) {
   _internal_set_wisdom_shrines_taken(value);
   // @@protoc_insertion_point(field_set:CMsgDotaScenario.Hero.wisdom_shrines_taken)
+}
+
+// optional int32 midas_gold = 160;
+inline bool CMsgDotaScenario_Hero::_internal_has_midas_gold() const {
+  bool value = (_impl_._has_bits_[2] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CMsgDotaScenario_Hero::has_midas_gold() const {
+  return _internal_has_midas_gold();
+}
+inline void CMsgDotaScenario_Hero::clear_midas_gold() {
+  _impl_.midas_gold_ = 0;
+  _impl_._has_bits_[2] &= ~0x00000001u;
+}
+inline int32_t CMsgDotaScenario_Hero::_internal_midas_gold() const {
+  return _impl_.midas_gold_;
+}
+inline int32_t CMsgDotaScenario_Hero::midas_gold() const {
+  // @@protoc_insertion_point(field_get:CMsgDotaScenario.Hero.midas_gold)
+  return _internal_midas_gold();
+}
+inline void CMsgDotaScenario_Hero::_internal_set_midas_gold(int32_t value) {
+  _impl_._has_bits_[2] |= 0x00000001u;
+  _impl_.midas_gold_ = value;
+}
+inline void CMsgDotaScenario_Hero::set_midas_gold(int32_t value) {
+  _internal_set_midas_gold(value);
+  // @@protoc_insertion_point(field_set:CMsgDotaScenario.Hero.midas_gold)
 }
 
 // -------------------------------------------------------------------

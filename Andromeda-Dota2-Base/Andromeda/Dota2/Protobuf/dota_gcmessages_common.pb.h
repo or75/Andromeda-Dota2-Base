@@ -1150,12 +1150,11 @@ enum CMsgDOTAClaimEventActionResponse_ResultCode : int {
   CMsgDOTAClaimEventActionResponse_ResultCode_EventNotOwned = 10,
   CMsgDOTAClaimEventActionResponse_ResultCode_Timeout = 11,
   CMsgDOTAClaimEventActionResponse_ResultCode_RequiresPlusSubscription = 12,
-  CMsgDOTAClaimEventActionResponse_ResultCode_InvalidItem = 13,
-  CMsgDOTAClaimEventActionResponse_ResultCode_AsyncRewards = 14
+  CMsgDOTAClaimEventActionResponse_ResultCode_InvalidItem = 13
 };
 bool CMsgDOTAClaimEventActionResponse_ResultCode_IsValid(int value);
 constexpr CMsgDOTAClaimEventActionResponse_ResultCode CMsgDOTAClaimEventActionResponse_ResultCode_ResultCode_MIN = CMsgDOTAClaimEventActionResponse_ResultCode_Success;
-constexpr CMsgDOTAClaimEventActionResponse_ResultCode CMsgDOTAClaimEventActionResponse_ResultCode_ResultCode_MAX = CMsgDOTAClaimEventActionResponse_ResultCode_AsyncRewards;
+constexpr CMsgDOTAClaimEventActionResponse_ResultCode CMsgDOTAClaimEventActionResponse_ResultCode_ResultCode_MAX = CMsgDOTAClaimEventActionResponse_ResultCode_InvalidItem;
 constexpr int CMsgDOTAClaimEventActionResponse_ResultCode_ResultCode_ARRAYSIZE = CMsgDOTAClaimEventActionResponse_ResultCode_ResultCode_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* CMsgDOTAClaimEventActionResponse_ResultCode_descriptor();
@@ -43346,8 +43345,6 @@ class CMsgDOTAClaimEventActionResponse final :
     CMsgDOTAClaimEventActionResponse_ResultCode_RequiresPlusSubscription;
   static constexpr ResultCode InvalidItem =
     CMsgDOTAClaimEventActionResponse_ResultCode_InvalidItem;
-  static constexpr ResultCode AsyncRewards =
-    CMsgDOTAClaimEventActionResponse_ResultCode_AsyncRewards;
   static inline bool ResultCode_IsValid(int value) {
     return CMsgDOTAClaimEventActionResponse_ResultCode_IsValid(value);
   }

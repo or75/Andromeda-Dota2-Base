@@ -236,6 +236,9 @@ extern CMsgGCGetAccountSubscriptionItemDefaultTypeInternal _CMsgGCGetAccountSubs
 class CMsgGCGetAccountSubscriptionItemResponse;
 struct CMsgGCGetAccountSubscriptionItemResponseDefaultTypeInternal;
 extern CMsgGCGetAccountSubscriptionItemResponseDefaultTypeInternal _CMsgGCGetAccountSubscriptionItemResponse_default_instance_;
+class CMsgGCGiftedItems;
+struct CMsgGCGiftedItemsDefaultTypeInternal;
+extern CMsgGCGiftedItemsDefaultTypeInternal _CMsgGCGiftedItems_default_instance_;
 class CMsgGCRequestStoreSalesData;
 struct CMsgGCRequestStoreSalesDataDefaultTypeInternal;
 extern CMsgGCRequestStoreSalesDataDefaultTypeInternal _CMsgGCRequestStoreSalesData_default_instance_;
@@ -368,6 +371,9 @@ extern CMsgGCToGCUpdateSubscriptionItemsDefaultTypeInternal _CMsgGCToGCUpdateSub
 class CMsgGCToGCUpdateWelcomeMsg;
 struct CMsgGCToGCUpdateWelcomeMsgDefaultTypeInternal;
 extern CMsgGCToGCUpdateWelcomeMsgDefaultTypeInternal _CMsgGCToGCUpdateWelcomeMsg_default_instance_;
+class CMsgGCUseItemResponse;
+struct CMsgGCUseItemResponseDefaultTypeInternal;
+extern CMsgGCUseItemResponseDefaultTypeInternal _CMsgGCUseItemResponse_default_instance_;
 class CMsgItemAges;
 struct CMsgItemAgesDefaultTypeInternal;
 extern CMsgItemAgesDefaultTypeInternal _CMsgItemAges_default_instance_;
@@ -542,6 +548,7 @@ template<> ::CMsgGCAddGiftItem* Arena::CreateMaybeMessage<::CMsgGCAddGiftItem>(A
 template<> ::CMsgGCEconSQLWorkItemEmbeddedRollbackData* Arena::CreateMaybeMessage<::CMsgGCEconSQLWorkItemEmbeddedRollbackData>(Arena*);
 template<> ::CMsgGCGetAccountSubscriptionItem* Arena::CreateMaybeMessage<::CMsgGCGetAccountSubscriptionItem>(Arena*);
 template<> ::CMsgGCGetAccountSubscriptionItemResponse* Arena::CreateMaybeMessage<::CMsgGCGetAccountSubscriptionItemResponse>(Arena*);
+template<> ::CMsgGCGiftedItems* Arena::CreateMaybeMessage<::CMsgGCGiftedItems>(Arena*);
 template<> ::CMsgGCRequestStoreSalesData* Arena::CreateMaybeMessage<::CMsgGCRequestStoreSalesData>(Arena*);
 template<> ::CMsgGCRequestStoreSalesDataResponse* Arena::CreateMaybeMessage<::CMsgGCRequestStoreSalesDataResponse>(Arena*);
 template<> ::CMsgGCRequestStoreSalesDataResponse_Price* Arena::CreateMaybeMessage<::CMsgGCRequestStoreSalesDataResponse_Price>(Arena*);
@@ -586,6 +593,7 @@ template<> ::CMsgGCToGCStoreProcessSettlementResponse* Arena::CreateMaybeMessage
 template<> ::CMsgGCToGCUnlockCrate* Arena::CreateMaybeMessage<::CMsgGCToGCUnlockCrate>(Arena*);
 template<> ::CMsgGCToGCUpdateSubscriptionItems* Arena::CreateMaybeMessage<::CMsgGCToGCUpdateSubscriptionItems>(Arena*);
 template<> ::CMsgGCToGCUpdateWelcomeMsg* Arena::CreateMaybeMessage<::CMsgGCToGCUpdateWelcomeMsg>(Arena*);
+template<> ::CMsgGCUseItemResponse* Arena::CreateMaybeMessage<::CMsgGCUseItemResponse>(Arena*);
 template<> ::CMsgItemAges* Arena::CreateMaybeMessage<::CMsgItemAges>(Arena*);
 template<> ::CMsgItemAges_MaxItemIDTimestamp* Arena::CreateMaybeMessage<::CMsgItemAges_MaxItemIDTimestamp>(Arena*);
 template<> ::CMsgLookupMultipleAccountNames* Arena::CreateMaybeMessage<::CMsgLookupMultipleAccountNames>(Arena*);
@@ -1028,6 +1036,7 @@ enum EGCItemMsg : int {
   k_EMsgGCGiftedItems = 1027,
   k_EMsgGCUnwrapGiftRequest = 1037,
   k_EMsgGCUnwrapGiftResponse = 1038,
+  k_EMsgGCDeleteItem = 1040,
   k_EMsgGCSortItems = 1041,
   k_EMsgGCBackpackSortFinished = 1058,
   k_EMsgGCAdjustItemEquippedState = 1059,
@@ -8278,6 +8287,380 @@ class CMsgUseMultipleItems final :
 };
 // -------------------------------------------------------------------
 
+class CMsgGCUseItemResponse final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CMsgGCUseItemResponse) */ {
+ public:
+  inline CMsgGCUseItemResponse() : CMsgGCUseItemResponse(nullptr) {}
+  ~CMsgGCUseItemResponse() override;
+  explicit PROTOBUF_CONSTEXPR CMsgGCUseItemResponse(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CMsgGCUseItemResponse(const CMsgGCUseItemResponse& from);
+  CMsgGCUseItemResponse(CMsgGCUseItemResponse&& from) noexcept
+    : CMsgGCUseItemResponse() {
+    *this = ::std::move(from);
+  }
+
+  inline CMsgGCUseItemResponse& operator=(const CMsgGCUseItemResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CMsgGCUseItemResponse& operator=(CMsgGCUseItemResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CMsgGCUseItemResponse& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CMsgGCUseItemResponse* internal_default_instance() {
+    return reinterpret_cast<const CMsgGCUseItemResponse*>(
+               &_CMsgGCUseItemResponse_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    37;
+
+  friend void swap(CMsgGCUseItemResponse& a, CMsgGCUseItemResponse& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CMsgGCUseItemResponse* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CMsgGCUseItemResponse* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CMsgGCUseItemResponse* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CMsgGCUseItemResponse>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CMsgGCUseItemResponse& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CMsgGCUseItemResponse& from) {
+    CMsgGCUseItemResponse::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CMsgGCUseItemResponse* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CMsgGCUseItemResponse";
+  }
+  protected:
+  explicit CMsgGCUseItemResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kResponseFieldNumber = 1,
+    kDefindexFieldNumber = 2,
+  };
+  // optional .EGCMsgUseItemResponse response = 1 [default = k_EGCMsgUseItemResponse_ItemUsed];
+  bool has_response() const;
+  private:
+  bool _internal_has_response() const;
+  public:
+  void clear_response();
+  ::EGCMsgUseItemResponse response() const;
+  void set_response(::EGCMsgUseItemResponse value);
+  private:
+  ::EGCMsgUseItemResponse _internal_response() const;
+  void _internal_set_response(::EGCMsgUseItemResponse value);
+  public:
+
+  // optional uint32 defindex = 2;
+  bool has_defindex() const;
+  private:
+  bool _internal_has_defindex() const;
+  public:
+  void clear_defindex();
+  uint32_t defindex() const;
+  void set_defindex(uint32_t value);
+  private:
+  uint32_t _internal_defindex() const;
+  void _internal_set_defindex(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CMsgGCUseItemResponse)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    int response_;
+    uint32_t defindex_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_econ_5fgcmessages_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CMsgGCGiftedItems final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CMsgGCGiftedItems) */ {
+ public:
+  inline CMsgGCGiftedItems() : CMsgGCGiftedItems(nullptr) {}
+  ~CMsgGCGiftedItems() override;
+  explicit PROTOBUF_CONSTEXPR CMsgGCGiftedItems(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CMsgGCGiftedItems(const CMsgGCGiftedItems& from);
+  CMsgGCGiftedItems(CMsgGCGiftedItems&& from) noexcept
+    : CMsgGCGiftedItems() {
+    *this = ::std::move(from);
+  }
+
+  inline CMsgGCGiftedItems& operator=(const CMsgGCGiftedItems& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CMsgGCGiftedItems& operator=(CMsgGCGiftedItems&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CMsgGCGiftedItems& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CMsgGCGiftedItems* internal_default_instance() {
+    return reinterpret_cast<const CMsgGCGiftedItems*>(
+               &_CMsgGCGiftedItems_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    38;
+
+  friend void swap(CMsgGCGiftedItems& a, CMsgGCGiftedItems& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CMsgGCGiftedItems* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CMsgGCGiftedItems* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CMsgGCGiftedItems* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CMsgGCGiftedItems>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CMsgGCGiftedItems& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CMsgGCGiftedItems& from) {
+    CMsgGCGiftedItems::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CMsgGCGiftedItems* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CMsgGCGiftedItems";
+  }
+  protected:
+  explicit CMsgGCGiftedItems(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRecipientAccountIdsFieldNumber = 3,
+    kGifterAccountIdFieldNumber = 1,
+    kWasRandomPersonFieldNumber = 2,
+  };
+  // repeated uint32 recipient_account_ids = 3;
+  int recipient_account_ids_size() const;
+  private:
+  int _internal_recipient_account_ids_size() const;
+  public:
+  void clear_recipient_account_ids();
+  private:
+  uint32_t _internal_recipient_account_ids(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      _internal_recipient_account_ids() const;
+  void _internal_add_recipient_account_ids(uint32_t value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      _internal_mutable_recipient_account_ids();
+  public:
+  uint32_t recipient_account_ids(int index) const;
+  void set_recipient_account_ids(int index, uint32_t value);
+  void add_recipient_account_ids(uint32_t value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      recipient_account_ids() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      mutable_recipient_account_ids();
+
+  // optional uint32 gifter_account_id = 1;
+  bool has_gifter_account_id() const;
+  private:
+  bool _internal_has_gifter_account_id() const;
+  public:
+  void clear_gifter_account_id();
+  uint32_t gifter_account_id() const;
+  void set_gifter_account_id(uint32_t value);
+  private:
+  uint32_t _internal_gifter_account_id() const;
+  void _internal_set_gifter_account_id(uint32_t value);
+  public:
+
+  // optional bool was_random_person = 2;
+  bool has_was_random_person() const;
+  private:
+  bool _internal_has_was_random_person() const;
+  public:
+  void clear_was_random_person();
+  bool was_random_person() const;
+  void set_was_random_person(bool value);
+  private:
+  bool _internal_was_random_person() const;
+  void _internal_set_was_random_person(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CMsgGCGiftedItems)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t > recipient_account_ids_;
+    uint32_t gifter_account_id_;
+    bool was_random_person_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_econ_5fgcmessages_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CGCStoreRechargeRedirect_LineItem final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CGCStoreRechargeRedirect_LineItem) */ {
  public:
@@ -8333,7 +8716,7 @@ class CGCStoreRechargeRedirect_LineItem final :
                &_CGCStoreRechargeRedirect_LineItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    39;
 
   friend void swap(CGCStoreRechargeRedirect_LineItem& a, CGCStoreRechargeRedirect_LineItem& b) {
     a.Swap(&b);
@@ -8508,7 +8891,7 @@ class CMsgGCEconSQLWorkItemEmbeddedRollbackData final :
                &_CMsgGCEconSQLWorkItemEmbeddedRollbackData_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    40;
 
   friend void swap(CMsgGCEconSQLWorkItemEmbeddedRollbackData& a, CMsgGCEconSQLWorkItemEmbeddedRollbackData& b) {
     a.Swap(&b);
@@ -8728,7 +9111,7 @@ class CMsgCraftStatue final :
                &_CMsgCraftStatue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    41;
 
   friend void swap(CMsgCraftStatue& a, CMsgCraftStatue& b) {
     a.Swap(&b);
@@ -8973,7 +9356,7 @@ class CMsgRedeemCode final :
                &_CMsgRedeemCode_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    42;
 
   friend void swap(CMsgRedeemCode& a, CMsgRedeemCode& b) {
     a.Swap(&b);
@@ -9138,7 +9521,7 @@ class CMsgRedeemCodeResponse final :
                &_CMsgRedeemCodeResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    43;
 
   friend void swap(CMsgRedeemCodeResponse& a, CMsgRedeemCodeResponse& b) {
     a.Swap(&b);
@@ -9347,7 +9730,7 @@ class CMsgDevNewItemRequest final :
                &_CMsgDevNewItemRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    44;
 
   friend void swap(CMsgDevNewItemRequest& a, CMsgDevNewItemRequest& b) {
     a.Swap(&b);
@@ -9599,7 +9982,7 @@ class CMsgDevNewItemRequestResponse final :
                &_CMsgDevNewItemRequestResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    45;
 
   friend void swap(CMsgDevNewItemRequestResponse& a, CMsgDevNewItemRequestResponse& b) {
     a.Swap(&b);
@@ -9801,7 +10184,7 @@ class CMsgDevUnlockAllItemStyles final :
                &_CMsgDevUnlockAllItemStyles_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    46;
 
   friend void swap(CMsgDevUnlockAllItemStyles& a, CMsgDevUnlockAllItemStyles& b) {
     a.Swap(&b);
@@ -9961,7 +10344,7 @@ class CMsgDevUnlockAllItemStylesResponse final :
                &_CMsgDevUnlockAllItemStylesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    47;
 
   friend void swap(CMsgDevUnlockAllItemStylesResponse& a, CMsgDevUnlockAllItemStylesResponse& b) {
     a.Swap(&b);
@@ -10121,7 +10504,7 @@ class CMsgGCGetAccountSubscriptionItem final :
                &_CMsgGCGetAccountSubscriptionItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    48;
 
   friend void swap(CMsgGCGetAccountSubscriptionItem& a, CMsgGCGetAccountSubscriptionItem& b) {
     a.Swap(&b);
@@ -10281,7 +10664,7 @@ class CMsgGCGetAccountSubscriptionItemResponse final :
                &_CMsgGCGetAccountSubscriptionItemResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    49;
 
   friend void swap(CMsgGCGetAccountSubscriptionItemResponse& a, CMsgGCGetAccountSubscriptionItemResponse& b) {
     a.Swap(&b);
@@ -10441,7 +10824,7 @@ class CMsgGCAddGiftItem final :
                &_CMsgGCAddGiftItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    50;
 
   friend void swap(CMsgGCAddGiftItem& a, CMsgGCAddGiftItem& b) {
     a.Swap(&b);
@@ -10671,7 +11054,7 @@ class CMsgClientToGCWrapAndDeliverGift final :
                &_CMsgClientToGCWrapAndDeliverGift_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    51;
 
   friend void swap(CMsgClientToGCWrapAndDeliverGift& a, CMsgClientToGCWrapAndDeliverGift& b) {
     a.Swap(&b);
@@ -10866,7 +11249,7 @@ class CMsgSQLGCToGCRevokeUntrustedGift final :
                &_CMsgSQLGCToGCRevokeUntrustedGift_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    52;
 
   friend void swap(CMsgSQLGCToGCRevokeUntrustedGift& a, CMsgSQLGCToGCRevokeUntrustedGift& b) {
     a.Swap(&b);
@@ -11041,7 +11424,7 @@ class CMsgClientToGCWrapAndDeliverGiftResponse final :
                &_CMsgClientToGCWrapAndDeliverGiftResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    53;
 
   friend void swap(CMsgClientToGCWrapAndDeliverGiftResponse& a, CMsgClientToGCWrapAndDeliverGiftResponse& b) {
     a.Swap(&b);
@@ -11291,7 +11674,7 @@ class CMsgClientToGCUnwrapGift final :
                &_CMsgClientToGCUnwrapGift_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    54;
 
   friend void swap(CMsgClientToGCUnwrapGift& a, CMsgClientToGCUnwrapGift& b) {
     a.Swap(&b);
@@ -11450,7 +11833,7 @@ class CMsgClientToGCGetGiftPermissions final :
                &_CMsgClientToGCGetGiftPermissions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    55;
 
   friend void swap(CMsgClientToGCGetGiftPermissions& a, CMsgClientToGCGetGiftPermissions& b) {
     a.Swap(&b);
@@ -11576,7 +11959,7 @@ class CMsgClientToGCGetGiftPermissionsResponse_FriendPermission final :
                &_CMsgClientToGCGetGiftPermissionsResponse_FriendPermission_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    56;
 
   friend void swap(CMsgClientToGCGetGiftPermissionsResponse_FriendPermission& a, CMsgClientToGCGetGiftPermissionsResponse_FriendPermission& b) {
     a.Swap(&b);
@@ -11751,7 +12134,7 @@ class CMsgClientToGCGetGiftPermissionsResponse final :
                &_CMsgClientToGCGetGiftPermissionsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    57;
 
   friend void swap(CMsgClientToGCGetGiftPermissionsResponse& a, CMsgClientToGCGetGiftPermissionsResponse& b) {
     a.Swap(&b);
@@ -11993,7 +12376,7 @@ class CMsgClientToGCUnpackBundle final :
                &_CMsgClientToGCUnpackBundle_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    58;
 
   friend void swap(CMsgClientToGCUnpackBundle& a, CMsgClientToGCUnpackBundle& b) {
     a.Swap(&b);
@@ -12153,7 +12536,7 @@ class CMsgClientToGCUnpackBundleResponse final :
                &_CMsgClientToGCUnpackBundleResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    59;
 
   friend void swap(CMsgClientToGCUnpackBundleResponse& a, CMsgClientToGCUnpackBundleResponse& b) {
     a.Swap(&b);
@@ -12401,7 +12784,7 @@ class CMsgClientToGCPackBundle final :
                &_CMsgClientToGCPackBundle_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    60;
 
   friend void swap(CMsgClientToGCPackBundle& a, CMsgClientToGCPackBundle& b) {
     a.Swap(&b);
@@ -12585,7 +12968,7 @@ class CMsgClientToGCPackBundleResponse final :
                &_CMsgClientToGCPackBundleResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    61;
 
   friend void swap(CMsgClientToGCPackBundleResponse& a, CMsgClientToGCPackBundleResponse& b) {
     a.Swap(&b);
@@ -12816,7 +13199,7 @@ class CMsgGCToClientStoreTransactionCompleted final :
                &_CMsgGCToClientStoreTransactionCompleted_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    62;
 
   friend void swap(CMsgGCToClientStoreTransactionCompleted& a, CMsgGCToClientStoreTransactionCompleted& b) {
     a.Swap(&b);
@@ -13000,7 +13383,7 @@ class CMsgClientToGCEquipItems final :
                &_CMsgClientToGCEquipItems_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    63;
 
   friend void swap(CMsgClientToGCEquipItems& a, CMsgClientToGCEquipItems& b) {
     a.Swap(&b);
@@ -13164,7 +13547,7 @@ class CMsgClientToGCEquipItemsResponse final :
                &_CMsgClientToGCEquipItemsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    64;
 
   friend void swap(CMsgClientToGCEquipItemsResponse& a, CMsgClientToGCEquipItemsResponse& b) {
     a.Swap(&b);
@@ -13324,7 +13707,7 @@ class CMsgClientToGCSetItemStyle final :
                &_CMsgClientToGCSetItemStyle_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    65;
 
   friend void swap(CMsgClientToGCSetItemStyle& a, CMsgClientToGCSetItemStyle& b) {
     a.Swap(&b);
@@ -13499,7 +13882,7 @@ class CMsgClientToGCSetItemStyleResponse final :
                &_CMsgClientToGCSetItemStyleResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    66;
 
   friend void swap(CMsgClientToGCSetItemStyleResponse& a, CMsgClientToGCSetItemStyleResponse& b) {
     a.Swap(&b);
@@ -13691,7 +14074,7 @@ class CMsgClientToGCUnlockItemStyle final :
                &_CMsgClientToGCUnlockItemStyle_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    67;
 
   friend void swap(CMsgClientToGCUnlockItemStyle& a, CMsgClientToGCUnlockItemStyle& b) {
     a.Swap(&b);
@@ -13890,7 +14273,7 @@ class CMsgClientToGCUnlockItemStyleResponse final :
                &_CMsgClientToGCUnlockItemStyleResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    68;
 
   friend void swap(CMsgClientToGCUnlockItemStyleResponse& a, CMsgClientToGCUnlockItemStyleResponse& b) {
     a.Swap(&b);
@@ -14145,7 +14528,7 @@ class CMsgClientToGCSetItemInventoryCategory final :
                &_CMsgClientToGCSetItemInventoryCategory_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    69;
 
   friend void swap(CMsgClientToGCSetItemInventoryCategory& a, CMsgClientToGCSetItemInventoryCategory& b) {
     a.Swap(&b);
@@ -14359,7 +14742,7 @@ class CMsgClientToGCUnlockCrate final :
                &_CMsgClientToGCUnlockCrate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    70;
 
   friend void swap(CMsgClientToGCUnlockCrate& a, CMsgClientToGCUnlockCrate& b) {
     a.Swap(&b);
@@ -14534,7 +14917,7 @@ class CMsgClientToGCUnlockCrateResponse_Item final :
                &_CMsgClientToGCUnlockCrateResponse_Item_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    71;
 
   friend void swap(CMsgClientToGCUnlockCrateResponse_Item& a, CMsgClientToGCUnlockCrateResponse_Item& b) {
     a.Swap(&b);
@@ -14709,7 +15092,7 @@ class CMsgClientToGCUnlockCrateResponse final :
                &_CMsgClientToGCUnlockCrateResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    72;
 
   friend void swap(CMsgClientToGCUnlockCrateResponse& a, CMsgClientToGCUnlockCrateResponse& b) {
     a.Swap(&b);
@@ -14891,7 +15274,7 @@ class CMsgClientToGCRemoveItemAttribute final :
                &_CMsgClientToGCRemoveItemAttribute_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    71;
+    73;
 
   friend void swap(CMsgClientToGCRemoveItemAttribute& a, CMsgClientToGCRemoveItemAttribute& b) {
     a.Swap(&b);
@@ -15051,7 +15434,7 @@ class CMsgClientToGCRemoveItemAttributeResponse final :
                &_CMsgClientToGCRemoveItemAttributeResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    72;
+    74;
 
   friend void swap(CMsgClientToGCRemoveItemAttributeResponse& a, CMsgClientToGCRemoveItemAttributeResponse& b) {
     a.Swap(&b);
@@ -15262,7 +15645,7 @@ class CMsgClientToGCNameItem final :
                &_CMsgClientToGCNameItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    73;
+    75;
 
   friend void swap(CMsgClientToGCNameItem& a, CMsgClientToGCNameItem& b) {
     a.Swap(&b);
@@ -15457,7 +15840,7 @@ class CMsgClientToGCNameItemResponse final :
                &_CMsgClientToGCNameItemResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    74;
+    76;
 
   friend void swap(CMsgClientToGCNameItemResponse& a, CMsgClientToGCNameItemResponse& b) {
     a.Swap(&b);
@@ -15668,7 +16051,7 @@ class CMsgGCSetItemPosition final :
                &_CMsgGCSetItemPosition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    75;
+    77;
 
   friend void swap(CMsgGCSetItemPosition& a, CMsgGCSetItemPosition& b) {
     a.Swap(&b);
@@ -15843,7 +16226,7 @@ class CAttribute_ItemDynamicRecipeComponent final :
                &_CAttribute_ItemDynamicRecipeComponent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    76;
+    78;
 
   friend void swap(CAttribute_ItemDynamicRecipeComponent& a, CAttribute_ItemDynamicRecipeComponent& b) {
     a.Swap(&b);
@@ -16148,7 +16531,7 @@ class CProtoItemSocket final :
                &_CProtoItemSocket_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    77;
+    79;
 
   friend void swap(CProtoItemSocket& a, CProtoItemSocket& b) {
     a.Swap(&b);
@@ -16408,7 +16791,7 @@ class CProtoItemSocket_Empty final :
                &_CProtoItemSocket_Empty_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    78;
+    80;
 
   friend void swap(CProtoItemSocket_Empty& a, CProtoItemSocket_Empty& b) {
     a.Swap(&b);
@@ -16573,7 +16956,7 @@ class CProtoItemSocket_Effect final :
                &_CProtoItemSocket_Effect_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    79;
+    81;
 
   friend void swap(CProtoItemSocket_Effect& a, CProtoItemSocket_Effect& b) {
     a.Swap(&b);
@@ -16753,7 +17136,7 @@ class CProtoItemSocket_Color final :
                &_CProtoItemSocket_Color_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    80;
+    82;
 
   friend void swap(CProtoItemSocket_Color& a, CProtoItemSocket_Color& b) {
     a.Swap(&b);
@@ -16963,7 +17346,7 @@ class CProtoItemSocket_Strange final :
                &_CProtoItemSocket_Strange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    81;
+    83;
 
   friend void swap(CProtoItemSocket_Strange& a, CProtoItemSocket_Strange& b) {
     a.Swap(&b);
@@ -17158,7 +17541,7 @@ class CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY final :
                &_CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    82;
+    84;
 
   friend void swap(CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY& a, CProtoItemSocket_Strange_DESERIALIZE_FROM_STRING_ONLY& b) {
     a.Swap(&b);
@@ -17368,7 +17751,7 @@ class CProtoItemSocket_Spectator final :
                &_CProtoItemSocket_Spectator_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    83;
+    85;
 
   friend void swap(CProtoItemSocket_Spectator& a, CProtoItemSocket_Spectator& b) {
     a.Swap(&b);
@@ -17593,7 +17976,7 @@ class CProtoItemSocket_AssetModifier final :
                &_CProtoItemSocket_AssetModifier_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    84;
+    86;
 
   friend void swap(CProtoItemSocket_AssetModifier& a, CProtoItemSocket_AssetModifier& b) {
     a.Swap(&b);
@@ -17773,7 +18156,7 @@ class CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY final :
                &_CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    85;
+    87;
 
   friend void swap(CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY& a, CProtoItemSocket_AssetModifier_DESERIALIZE_FROM_STRING_ONLY& b) {
     a.Swap(&b);
@@ -17983,7 +18366,7 @@ class CProtoItemSocket_Autograph final :
                &_CProtoItemSocket_Autograph_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    86;
+    88;
 
   friend void swap(CProtoItemSocket_Autograph& a, CProtoItemSocket_Autograph& b) {
     a.Swap(&b);
@@ -18198,7 +18581,7 @@ class CProtoItemSocket_StaticVisuals final :
                &_CProtoItemSocket_StaticVisuals_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    87;
+    89;
 
   friend void swap(CProtoItemSocket_StaticVisuals& a, CProtoItemSocket_StaticVisuals& b) {
     a.Swap(&b);
@@ -18363,7 +18746,7 @@ class CAttribute_String final :
                &_CAttribute_String_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    88;
+    90;
 
   friend void swap(CAttribute_String& a, CAttribute_String& b) {
     a.Swap(&b);
@@ -18528,7 +18911,7 @@ class CWorkshop_GetItemDailyRevenue_Request final :
                &_CWorkshop_GetItemDailyRevenue_Request_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    89;
+    91;
 
   friend void swap(CWorkshop_GetItemDailyRevenue_Request& a, CWorkshop_GetItemDailyRevenue_Request& b) {
     a.Swap(&b);
@@ -18733,7 +19116,7 @@ class CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue final :
                &_CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    90;
+    92;
 
   friend void swap(CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue& a, CWorkshop_GetItemDailyRevenue_Response_CountryDailyRevenue& b) {
     a.Swap(&b);
@@ -18943,7 +19326,7 @@ class CWorkshop_GetItemDailyRevenue_Response final :
                &_CWorkshop_GetItemDailyRevenue_Response_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    91;
+    93;
 
   friend void swap(CWorkshop_GetItemDailyRevenue_Response& a, CWorkshop_GetItemDailyRevenue_Response& b) {
     a.Swap(&b);
@@ -19109,7 +19492,7 @@ class CWorkshop_GetPackageDailyRevenue_Request final :
                &_CWorkshop_GetPackageDailyRevenue_Request_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    92;
+    94;
 
   friend void swap(CWorkshop_GetPackageDailyRevenue_Request& a, CWorkshop_GetPackageDailyRevenue_Request& b) {
     a.Swap(&b);
@@ -19299,7 +19682,7 @@ class CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue final :
                &_CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    93;
+    95;
 
   friend void swap(CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue& a, CWorkshop_GetPackageDailyRevenue_Response_CountryDailyRevenue& b) {
     a.Swap(&b);
@@ -19509,7 +19892,7 @@ class CWorkshop_GetPackageDailyRevenue_Response final :
                &_CWorkshop_GetPackageDailyRevenue_Response_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    94;
+    96;
 
   friend void swap(CWorkshop_GetPackageDailyRevenue_Response& a, CWorkshop_GetPackageDailyRevenue_Response& b) {
     a.Swap(&b);
@@ -19675,7 +20058,7 @@ class CMsgSQLGCToGCGrantBackpackSlots final :
                &_CMsgSQLGCToGCGrantBackpackSlots_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    95;
+    97;
 
   friend void swap(CMsgSQLGCToGCGrantBackpackSlots& a, CMsgSQLGCToGCGrantBackpackSlots& b) {
     a.Swap(&b);
@@ -19850,7 +20233,7 @@ class CMsgClientToGCLookupAccountName final :
                &_CMsgClientToGCLookupAccountName_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    96;
+    98;
 
   friend void swap(CMsgClientToGCLookupAccountName& a, CMsgClientToGCLookupAccountName& b) {
     a.Swap(&b);
@@ -20010,7 +20393,7 @@ class CMsgClientToGCLookupAccountNameResponse final :
                &_CMsgClientToGCLookupAccountNameResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    97;
+    99;
 
   friend void swap(CMsgClientToGCLookupAccountNameResponse& a, CMsgClientToGCLookupAccountNameResponse& b) {
     a.Swap(&b);
@@ -20190,7 +20573,7 @@ class CMsgClientToGCCreateStaticRecipe_Item final :
                &_CMsgClientToGCCreateStaticRecipe_Item_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    98;
+    100;
 
   friend void swap(CMsgClientToGCCreateStaticRecipe_Item& a, CMsgClientToGCCreateStaticRecipe_Item& b) {
     a.Swap(&b);
@@ -20365,7 +20748,7 @@ class CMsgClientToGCCreateStaticRecipe final :
                &_CMsgClientToGCCreateStaticRecipe_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    99;
+    101;
 
   friend void swap(CMsgClientToGCCreateStaticRecipe& a, CMsgClientToGCCreateStaticRecipe& b) {
     a.Swap(&b);
@@ -20547,7 +20930,7 @@ class CMsgClientToGCCreateStaticRecipeResponse_OutputItem final :
                &_CMsgClientToGCCreateStaticRecipeResponse_OutputItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    100;
+    102;
 
   friend void swap(CMsgClientToGCCreateStaticRecipeResponse_OutputItem& a, CMsgClientToGCCreateStaticRecipeResponse_OutputItem& b) {
     a.Swap(&b);
@@ -20737,7 +21120,7 @@ class CMsgClientToGCCreateStaticRecipeResponse_InputError final :
                &_CMsgClientToGCCreateStaticRecipeResponse_InputError_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    101;
+    103;
 
   friend void swap(CMsgClientToGCCreateStaticRecipeResponse_InputError& a, CMsgClientToGCCreateStaticRecipeResponse_InputError& b) {
     a.Swap(&b);
@@ -20912,7 +21295,7 @@ class CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput final :
                &_CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    102;
+    104;
 
   friend void swap(CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput& a, CMsgClientToGCCreateStaticRecipeResponse_AdditionalOutput& b) {
     a.Swap(&b);
@@ -21087,7 +21470,7 @@ class CMsgClientToGCCreateStaticRecipeResponse final :
                &_CMsgClientToGCCreateStaticRecipeResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    103;
+    105;
 
   friend void swap(CMsgClientToGCCreateStaticRecipeResponse& a, CMsgClientToGCCreateStaticRecipeResponse& b) {
     a.Swap(&b);
@@ -21349,7 +21732,7 @@ class CMsgProcessTransactionOrder_Item final :
                &_CMsgProcessTransactionOrder_Item_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    104;
+    106;
 
   friend void swap(CMsgProcessTransactionOrder_Item& a, CMsgProcessTransactionOrder_Item& b) {
     a.Swap(&b);
@@ -21634,7 +22017,7 @@ class CMsgProcessTransactionOrder final :
                &_CMsgProcessTransactionOrder_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    105;
+    107;
 
   friend void swap(CMsgProcessTransactionOrder& a, CMsgProcessTransactionOrder& b) {
     a.Swap(&b);
@@ -21906,7 +22289,7 @@ class CMsgGCToGCStoreProcessCDKeyTransaction final :
                &_CMsgGCToGCStoreProcessCDKeyTransaction_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    106;
+    108;
 
   friend void swap(CMsgGCToGCStoreProcessCDKeyTransaction& a, CMsgGCToGCStoreProcessCDKeyTransaction& b) {
     a.Swap(&b);
@@ -22101,7 +22484,7 @@ class CMsgGCToGCStoreProcessCDKeyTransactionResponse final :
                &_CMsgGCToGCStoreProcessCDKeyTransactionResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    107;
+    109;
 
   friend void swap(CMsgGCToGCStoreProcessCDKeyTransactionResponse& a, CMsgGCToGCStoreProcessCDKeyTransactionResponse& b) {
     a.Swap(&b);
@@ -22261,7 +22644,7 @@ class CMsgGCToGCStoreProcessSettlement final :
                &_CMsgGCToGCStoreProcessSettlement_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    108;
+    110;
 
   friend void swap(CMsgGCToGCStoreProcessSettlement& a, CMsgGCToGCStoreProcessSettlement& b) {
     a.Swap(&b);
@@ -22426,7 +22809,7 @@ class CMsgGCToGCStoreProcessSettlementResponse final :
                &_CMsgGCToGCStoreProcessSettlementResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    109;
+    111;
 
   friend void swap(CMsgGCToGCStoreProcessSettlementResponse& a, CMsgGCToGCStoreProcessSettlementResponse& b) {
     a.Swap(&b);
@@ -22586,7 +22969,7 @@ class CMsgGCToGCBroadcastConsoleCommand final :
                &_CMsgGCToGCBroadcastConsoleCommand_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    110;
+    112;
 
   friend void swap(CMsgGCToGCBroadcastConsoleCommand& a, CMsgGCToGCBroadcastConsoleCommand& b) {
     a.Swap(&b);
@@ -22821,7 +23204,7 @@ class CMsgGCToGCConsoleOutput_OutputLine final :
                &_CMsgGCToGCConsoleOutput_OutputLine_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    111;
+    113;
 
   friend void swap(CMsgGCToGCConsoleOutput_OutputLine& a, CMsgGCToGCConsoleOutput_OutputLine& b) {
     a.Swap(&b);
@@ -23001,7 +23384,7 @@ class CMsgGCToGCConsoleOutput final :
                &_CMsgGCToGCConsoleOutput_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    112;
+    114;
 
   friend void swap(CMsgGCToGCConsoleOutput& a, CMsgGCToGCConsoleOutput& b) {
     a.Swap(&b);
@@ -23218,7 +23601,7 @@ class CMsgItemAges_MaxItemIDTimestamp final :
                &_CMsgItemAges_MaxItemIDTimestamp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    113;
+    115;
 
   friend void swap(CMsgItemAges_MaxItemIDTimestamp& a, CMsgItemAges_MaxItemIDTimestamp& b) {
     a.Swap(&b);
@@ -23393,7 +23776,7 @@ class CMsgItemAges final :
                &_CMsgItemAges_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    114;
+    116;
 
   friend void swap(CMsgItemAges& a, CMsgItemAges& b) {
     a.Swap(&b);
@@ -23559,7 +23942,7 @@ class CMsgGCToGCInternalTestMsg final :
                &_CMsgGCToGCInternalTestMsg_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    115;
+    117;
 
   friend void swap(CMsgGCToGCInternalTestMsg& a, CMsgGCToGCInternalTestMsg& b) {
     a.Swap(&b);
@@ -23814,7 +24197,7 @@ class CMsgGCToGCClientServerVersionsUpdated final :
                &_CMsgGCToGCClientServerVersionsUpdated_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    116;
+    118;
 
   friend void swap(CMsgGCToGCClientServerVersionsUpdated& a, CMsgGCToGCClientServerVersionsUpdated& b) {
     a.Swap(&b);
@@ -24034,7 +24417,7 @@ class CMsgGCToGCBroadcastMessageFromSub final :
                &_CMsgGCToGCBroadcastMessageFromSub_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    117;
+    119;
 
   friend void swap(CMsgGCToGCBroadcastMessageFromSub& a, CMsgGCToGCBroadcastMessageFromSub& b) {
     a.Swap(&b);
@@ -24263,7 +24646,7 @@ class CMsgGCToClientCurrencyPricePoints_Currency final :
                &_CMsgGCToClientCurrencyPricePoints_Currency_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    118;
+    120;
 
   friend void swap(CMsgGCToClientCurrencyPricePoints_Currency& a, CMsgGCToClientCurrencyPricePoints_Currency& b) {
     a.Swap(&b);
@@ -24448,7 +24831,7 @@ class CMsgGCToClientCurrencyPricePoints final :
                &_CMsgGCToClientCurrencyPricePoints_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    119;
+    121;
 
   friend void swap(CMsgGCToClientCurrencyPricePoints& a, CMsgGCToClientCurrencyPricePoints& b) {
     a.Swap(&b);
@@ -24639,7 +25022,7 @@ class CMsgBannedWordList final :
                &_CMsgBannedWordList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    120;
+    122;
 
   friend void swap(CMsgBannedWordList& a, CMsgBannedWordList& b) {
     a.Swap(&b);
@@ -24825,7 +25208,7 @@ class CMsgGCToGCFlushSteamInventoryCache_Key final :
                &_CMsgGCToGCFlushSteamInventoryCache_Key_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    121;
+    123;
 
   friend void swap(CMsgGCToGCFlushSteamInventoryCache_Key& a, CMsgGCToGCFlushSteamInventoryCache_Key& b) {
     a.Swap(&b);
@@ -25000,7 +25383,7 @@ class CMsgGCToGCFlushSteamInventoryCache final :
                &_CMsgGCToGCFlushSteamInventoryCache_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    122;
+    124;
 
   friend void swap(CMsgGCToGCFlushSteamInventoryCache& a, CMsgGCToGCFlushSteamInventoryCache& b) {
     a.Swap(&b);
@@ -25166,7 +25549,7 @@ class CMsgGCToGCUpdateSubscriptionItems final :
                &_CMsgGCToGCUpdateSubscriptionItems_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    123;
+    125;
 
   friend void swap(CMsgGCToGCUpdateSubscriptionItems& a, CMsgGCToGCUpdateSubscriptionItems& b) {
     a.Swap(&b);
@@ -25341,7 +25724,7 @@ class CMsgGCToGCSelfPing final :
                &_CMsgGCToGCSelfPing_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    124;
+    126;
 
   friend void swap(CMsgGCToGCSelfPing& a, CMsgGCToGCSelfPing& b) {
     a.Swap(&b);
@@ -25500,7 +25883,7 @@ class CMsgGCToGCGetInfuxIntervalStats final :
                &_CMsgGCToGCGetInfuxIntervalStats_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    125;
+    127;
 
   friend void swap(CMsgGCToGCGetInfuxIntervalStats& a, CMsgGCToGCGetInfuxIntervalStats& b) {
     a.Swap(&b);
@@ -25626,7 +26009,7 @@ class CMsgGCToGCGetInfuxIntervalStatsResponse final :
                &_CMsgGCToGCGetInfuxIntervalStatsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    126;
+    128;
 
   friend void swap(CMsgGCToGCGetInfuxIntervalStatsResponse& a, CMsgGCToGCGetInfuxIntervalStatsResponse& b) {
     a.Swap(&b);
@@ -25884,7 +26267,7 @@ class CMsgGCToGCPurchaseSucceeded final :
                &_CMsgGCToGCPurchaseSucceeded_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    127;
+    129;
 
   friend void swap(CMsgGCToGCPurchaseSucceeded& a, CMsgGCToGCPurchaseSucceeded& b) {
     a.Swap(&b);
@@ -26010,7 +26393,7 @@ class CMsgClientToGCGetLimitedItemPurchaseQuantity final :
                &_CMsgClientToGCGetLimitedItemPurchaseQuantity_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    128;
+    130;
 
   friend void swap(CMsgClientToGCGetLimitedItemPurchaseQuantity& a, CMsgClientToGCGetLimitedItemPurchaseQuantity& b) {
     a.Swap(&b);
@@ -26170,7 +26553,7 @@ class CMsgClientToGCGetLimitedItemPurchaseQuantityResponse final :
                &_CMsgClientToGCGetLimitedItemPurchaseQuantityResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    129;
+    131;
 
   friend void swap(CMsgClientToGCGetLimitedItemPurchaseQuantityResponse& a, CMsgClientToGCGetLimitedItemPurchaseQuantityResponse& b) {
     a.Swap(&b);
@@ -26385,7 +26768,7 @@ class CMsgClientToGCGetInFlightItemCharges final :
                &_CMsgClientToGCGetInFlightItemCharges_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    130;
+    132;
 
   friend void swap(CMsgClientToGCGetInFlightItemCharges& a, CMsgClientToGCGetInFlightItemCharges& b) {
     a.Swap(&b);
@@ -26545,7 +26928,7 @@ class CMsgClientToGCGetInFlightItemChargesResponse final :
                &_CMsgClientToGCGetInFlightItemChargesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    131;
+    133;
 
   friend void swap(CMsgClientToGCGetInFlightItemChargesResponse& a, CMsgClientToGCGetInFlightItemChargesResponse& b) {
     a.Swap(&b);
@@ -26758,7 +27141,7 @@ class CMsgClientToGCPurchaseChargeCostItems_Item final :
                &_CMsgClientToGCPurchaseChargeCostItems_Item_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    132;
+    134;
 
   friend void swap(CMsgClientToGCPurchaseChargeCostItems_Item& a, CMsgClientToGCPurchaseChargeCostItems_Item& b) {
     a.Swap(&b);
@@ -26963,7 +27346,7 @@ class CMsgClientToGCPurchaseChargeCostItems final :
                &_CMsgClientToGCPurchaseChargeCostItems_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    133;
+    135;
 
   friend void swap(CMsgClientToGCPurchaseChargeCostItems& a, CMsgClientToGCPurchaseChargeCostItems& b) {
     a.Swap(&b);
@@ -27145,7 +27528,7 @@ class CMsgClientToGCPurchaseChargeCostItemsResponse final :
                &_CMsgClientToGCPurchaseChargeCostItemsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    134;
+    136;
 
   friend void swap(CMsgClientToGCPurchaseChargeCostItemsResponse& a, CMsgClientToGCPurchaseChargeCostItemsResponse& b) {
     a.Swap(&b);
@@ -27375,7 +27758,7 @@ class CMsgGCToClientInFlightChargesUpdated_ItemCharges final :
                &_CMsgGCToClientInFlightChargesUpdated_ItemCharges_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    135;
+    137;
 
   friend void swap(CMsgGCToClientInFlightChargesUpdated_ItemCharges& a, CMsgGCToClientInFlightChargesUpdated_ItemCharges& b) {
     a.Swap(&b);
@@ -27550,7 +27933,7 @@ class CMsgGCToClientInFlightChargesUpdated final :
                &_CMsgGCToClientInFlightChargesUpdated_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    136;
+    138;
 
   friend void swap(CMsgGCToClientInFlightChargesUpdated& a, CMsgGCToClientInFlightChargesUpdated& b) {
     a.Swap(&b);
@@ -27716,7 +28099,7 @@ class CMsgClientToGCCancelUnfinalizedTransactions final :
                &_CMsgClientToGCCancelUnfinalizedTransactions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    137;
+    139;
 
   friend void swap(CMsgClientToGCCancelUnfinalizedTransactions& a, CMsgClientToGCCancelUnfinalizedTransactions& b) {
     a.Swap(&b);
@@ -27876,7 +28259,7 @@ class CMsgClientToGCCancelUnfinalizedTransactionsResponse final :
                &_CMsgClientToGCCancelUnfinalizedTransactionsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    138;
+    140;
 
   friend void swap(CMsgClientToGCCancelUnfinalizedTransactionsResponse& a, CMsgClientToGCCancelUnfinalizedTransactionsResponse& b) {
     a.Swap(&b);
@@ -28036,7 +28419,7 @@ class CMsgGCToGCUpdateWelcomeMsg final :
                &_CMsgGCToGCUpdateWelcomeMsg_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    139;
+    141;
 
   friend void swap(CMsgGCToGCUpdateWelcomeMsg& a, CMsgGCToGCUpdateWelcomeMsg& b) {
     a.Swap(&b);
@@ -28231,7 +28614,7 @@ class CMsgClientToGCRecycleMultipleItems_Item final :
                &_CMsgClientToGCRecycleMultipleItems_Item_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    140;
+    142;
 
   friend void swap(CMsgClientToGCRecycleMultipleItems_Item& a, CMsgClientToGCRecycleMultipleItems_Item& b) {
     a.Swap(&b);
@@ -28421,7 +28804,7 @@ class CMsgClientToGCRecycleMultipleItems final :
                &_CMsgClientToGCRecycleMultipleItems_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    141;
+    143;
 
   friend void swap(CMsgClientToGCRecycleMultipleItems& a, CMsgClientToGCRecycleMultipleItems& b) {
     a.Swap(&b);
@@ -28587,7 +28970,7 @@ class CMsgClientToGCRecycleMultipleItemsResponse final :
                &_CMsgClientToGCRecycleMultipleItemsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    142;
+    144;
 
   friend void swap(CMsgClientToGCRecycleMultipleItemsResponse& a, CMsgClientToGCRecycleMultipleItemsResponse& b) {
     a.Swap(&b);
@@ -32175,6 +32558,174 @@ inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
 CMsgUseMultipleItems::mutable_item_ids() {
   // @@protoc_insertion_point(field_mutable_list:CMsgUseMultipleItems.item_ids)
   return _internal_mutable_item_ids();
+}
+
+// -------------------------------------------------------------------
+
+// CMsgGCUseItemResponse
+
+// optional .EGCMsgUseItemResponse response = 1 [default = k_EGCMsgUseItemResponse_ItemUsed];
+inline bool CMsgGCUseItemResponse::_internal_has_response() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CMsgGCUseItemResponse::has_response() const {
+  return _internal_has_response();
+}
+inline void CMsgGCUseItemResponse::clear_response() {
+  _impl_.response_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline ::EGCMsgUseItemResponse CMsgGCUseItemResponse::_internal_response() const {
+  return static_cast< ::EGCMsgUseItemResponse >(_impl_.response_);
+}
+inline ::EGCMsgUseItemResponse CMsgGCUseItemResponse::response() const {
+  // @@protoc_insertion_point(field_get:CMsgGCUseItemResponse.response)
+  return _internal_response();
+}
+inline void CMsgGCUseItemResponse::_internal_set_response(::EGCMsgUseItemResponse value) {
+  assert(::EGCMsgUseItemResponse_IsValid(value));
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.response_ = value;
+}
+inline void CMsgGCUseItemResponse::set_response(::EGCMsgUseItemResponse value) {
+  _internal_set_response(value);
+  // @@protoc_insertion_point(field_set:CMsgGCUseItemResponse.response)
+}
+
+// optional uint32 defindex = 2;
+inline bool CMsgGCUseItemResponse::_internal_has_defindex() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CMsgGCUseItemResponse::has_defindex() const {
+  return _internal_has_defindex();
+}
+inline void CMsgGCUseItemResponse::clear_defindex() {
+  _impl_.defindex_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline uint32_t CMsgGCUseItemResponse::_internal_defindex() const {
+  return _impl_.defindex_;
+}
+inline uint32_t CMsgGCUseItemResponse::defindex() const {
+  // @@protoc_insertion_point(field_get:CMsgGCUseItemResponse.defindex)
+  return _internal_defindex();
+}
+inline void CMsgGCUseItemResponse::_internal_set_defindex(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.defindex_ = value;
+}
+inline void CMsgGCUseItemResponse::set_defindex(uint32_t value) {
+  _internal_set_defindex(value);
+  // @@protoc_insertion_point(field_set:CMsgGCUseItemResponse.defindex)
+}
+
+// -------------------------------------------------------------------
+
+// CMsgGCGiftedItems
+
+// optional uint32 gifter_account_id = 1;
+inline bool CMsgGCGiftedItems::_internal_has_gifter_account_id() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CMsgGCGiftedItems::has_gifter_account_id() const {
+  return _internal_has_gifter_account_id();
+}
+inline void CMsgGCGiftedItems::clear_gifter_account_id() {
+  _impl_.gifter_account_id_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t CMsgGCGiftedItems::_internal_gifter_account_id() const {
+  return _impl_.gifter_account_id_;
+}
+inline uint32_t CMsgGCGiftedItems::gifter_account_id() const {
+  // @@protoc_insertion_point(field_get:CMsgGCGiftedItems.gifter_account_id)
+  return _internal_gifter_account_id();
+}
+inline void CMsgGCGiftedItems::_internal_set_gifter_account_id(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.gifter_account_id_ = value;
+}
+inline void CMsgGCGiftedItems::set_gifter_account_id(uint32_t value) {
+  _internal_set_gifter_account_id(value);
+  // @@protoc_insertion_point(field_set:CMsgGCGiftedItems.gifter_account_id)
+}
+
+// optional bool was_random_person = 2;
+inline bool CMsgGCGiftedItems::_internal_has_was_random_person() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CMsgGCGiftedItems::has_was_random_person() const {
+  return _internal_has_was_random_person();
+}
+inline void CMsgGCGiftedItems::clear_was_random_person() {
+  _impl_.was_random_person_ = false;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline bool CMsgGCGiftedItems::_internal_was_random_person() const {
+  return _impl_.was_random_person_;
+}
+inline bool CMsgGCGiftedItems::was_random_person() const {
+  // @@protoc_insertion_point(field_get:CMsgGCGiftedItems.was_random_person)
+  return _internal_was_random_person();
+}
+inline void CMsgGCGiftedItems::_internal_set_was_random_person(bool value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.was_random_person_ = value;
+}
+inline void CMsgGCGiftedItems::set_was_random_person(bool value) {
+  _internal_set_was_random_person(value);
+  // @@protoc_insertion_point(field_set:CMsgGCGiftedItems.was_random_person)
+}
+
+// repeated uint32 recipient_account_ids = 3;
+inline int CMsgGCGiftedItems::_internal_recipient_account_ids_size() const {
+  return _impl_.recipient_account_ids_.size();
+}
+inline int CMsgGCGiftedItems::recipient_account_ids_size() const {
+  return _internal_recipient_account_ids_size();
+}
+inline void CMsgGCGiftedItems::clear_recipient_account_ids() {
+  _impl_.recipient_account_ids_.Clear();
+}
+inline uint32_t CMsgGCGiftedItems::_internal_recipient_account_ids(int index) const {
+  return _impl_.recipient_account_ids_.Get(index);
+}
+inline uint32_t CMsgGCGiftedItems::recipient_account_ids(int index) const {
+  // @@protoc_insertion_point(field_get:CMsgGCGiftedItems.recipient_account_ids)
+  return _internal_recipient_account_ids(index);
+}
+inline void CMsgGCGiftedItems::set_recipient_account_ids(int index, uint32_t value) {
+  _impl_.recipient_account_ids_.Set(index, value);
+  // @@protoc_insertion_point(field_set:CMsgGCGiftedItems.recipient_account_ids)
+}
+inline void CMsgGCGiftedItems::_internal_add_recipient_account_ids(uint32_t value) {
+  _impl_.recipient_account_ids_.Add(value);
+}
+inline void CMsgGCGiftedItems::add_recipient_account_ids(uint32_t value) {
+  _internal_add_recipient_account_ids(value);
+  // @@protoc_insertion_point(field_add:CMsgGCGiftedItems.recipient_account_ids)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+CMsgGCGiftedItems::_internal_recipient_account_ids() const {
+  return _impl_.recipient_account_ids_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+CMsgGCGiftedItems::recipient_account_ids() const {
+  // @@protoc_insertion_point(field_list:CMsgGCGiftedItems.recipient_account_ids)
+  return _internal_recipient_account_ids();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+CMsgGCGiftedItems::_internal_mutable_recipient_account_ids() {
+  return &_impl_.recipient_account_ids_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+CMsgGCGiftedItems::mutable_recipient_account_ids() {
+  // @@protoc_insertion_point(field_mutable_list:CMsgGCGiftedItems.recipient_account_ids)
+  return _internal_mutable_recipient_account_ids();
 }
 
 // -------------------------------------------------------------------
@@ -42853,6 +43404,10 @@ CMsgClientToGCRecycleMultipleItemsResponse::responses() const {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

@@ -77,6 +77,22 @@ struct CMsgClearWorldDecalsEventDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgClearWorldDecalsEventDefaultTypeInternal _CMsgClearWorldDecalsEvent_default_instance_;
+PROTOBUF_CONSTEXPR CMsgMoveWorldDecalsEvent::CMsgMoveWorldDecalsEvent(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.mins_)*/nullptr
+  , /*decltype(_impl_.maxs_)*/nullptr
+  , /*decltype(_impl_.offset_)*/nullptr} {}
+struct CMsgMoveWorldDecalsEventDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CMsgMoveWorldDecalsEventDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CMsgMoveWorldDecalsEventDefaultTypeInternal() {}
+  union {
+    CMsgMoveWorldDecalsEvent _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgMoveWorldDecalsEventDefaultTypeInternal _CMsgMoveWorldDecalsEvent_default_instance_;
 PROTOBUF_CONSTEXPR CMsgClearEntityDecalsEvent::CMsgClearEntityDecalsEvent(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -320,7 +336,7 @@ struct CMsgClothEffectAnimEventDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgClothEffectAnimEventDefaultTypeInternal _CMsgClothEffectAnimEvent_default_instance_;
-static ::_pb::Metadata file_level_metadata_gameevents_2eproto[18];
+static ::_pb::Metadata file_level_metadata_gameevents_2eproto[19];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_gameevents_2eproto[1];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_gameevents_2eproto = nullptr;
 
@@ -379,6 +395,18 @@ const uint32_t TableStruct_gameevents_2eproto::offsets[] PROTOBUF_SECTION_VARIAB
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::CMsgClearWorldDecalsEvent, _impl_.flagstoclear_),
   0,
+  PROTOBUF_FIELD_OFFSET(::CMsgMoveWorldDecalsEvent, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CMsgMoveWorldDecalsEvent, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CMsgMoveWorldDecalsEvent, _impl_.mins_),
+  PROTOBUF_FIELD_OFFSET(::CMsgMoveWorldDecalsEvent, _impl_.maxs_),
+  PROTOBUF_FIELD_OFFSET(::CMsgMoveWorldDecalsEvent, _impl_.offset_),
+  0,
+  1,
+  2,
   PROTOBUF_FIELD_OFFSET(::CMsgClearEntityDecalsEvent, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CMsgClearEntityDecalsEvent, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -571,27 +599,29 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 0, 8, -1, sizeof(::CMsgVDebugGameSessionIDEvent)},
   { 10, 31, -1, sizeof(::CMsgPlaceDecalEvent)},
   { 46, 53, -1, sizeof(::CMsgClearWorldDecalsEvent)},
-  { 54, 61, -1, sizeof(::CMsgClearEntityDecalsEvent)},
-  { 62, 70, -1, sizeof(::CMsgClearDecalsForEntityEvent)},
-  { 72, 80, -1, sizeof(::CMsgSource1LegacyGameEventList_key_t)},
-  { 82, 91, -1, sizeof(::CMsgSource1LegacyGameEventList_descriptor_t)},
-  { 94, -1, -1, sizeof(::CMsgSource1LegacyGameEventList)},
-  { 101, 109, -1, sizeof(::CMsgSource1LegacyListenEvents)},
-  { 111, 125, -1, sizeof(::CMsgSource1LegacyGameEvent_key_t)},
-  { 133, 144, -1, sizeof(::CMsgSource1LegacyGameEvent)},
-  { 149, 161, -1, sizeof(::CMsgSosStartSoundEvent)},
-  { 167, 174, -1, sizeof(::CMsgSosStopSoundEvent)},
-  { 175, 183, -1, sizeof(::CMsgSosStopSoundEventHash)},
-  { 185, 193, -1, sizeof(::CMsgSosSetSoundEventParams)},
-  { 195, 203, -1, sizeof(::CMsgSosSetLibraryStackFields)},
-  { 205, 217, -1, sizeof(::CMsgClothStiffenAnimEvent)},
-  { 223, 235, -1, sizeof(::CMsgClothEffectAnimEvent)},
+  { 54, 63, -1, sizeof(::CMsgMoveWorldDecalsEvent)},
+  { 66, 73, -1, sizeof(::CMsgClearEntityDecalsEvent)},
+  { 74, 82, -1, sizeof(::CMsgClearDecalsForEntityEvent)},
+  { 84, 92, -1, sizeof(::CMsgSource1LegacyGameEventList_key_t)},
+  { 94, 103, -1, sizeof(::CMsgSource1LegacyGameEventList_descriptor_t)},
+  { 106, -1, -1, sizeof(::CMsgSource1LegacyGameEventList)},
+  { 113, 121, -1, sizeof(::CMsgSource1LegacyListenEvents)},
+  { 123, 137, -1, sizeof(::CMsgSource1LegacyGameEvent_key_t)},
+  { 145, 156, -1, sizeof(::CMsgSource1LegacyGameEvent)},
+  { 161, 173, -1, sizeof(::CMsgSosStartSoundEvent)},
+  { 179, 186, -1, sizeof(::CMsgSosStopSoundEvent)},
+  { 187, 195, -1, sizeof(::CMsgSosStopSoundEventHash)},
+  { 197, 205, -1, sizeof(::CMsgSosSetSoundEventParams)},
+  { 207, 215, -1, sizeof(::CMsgSosSetLibraryStackFields)},
+  { 217, 229, -1, sizeof(::CMsgClothStiffenAnimEvent)},
+  { 235, 247, -1, sizeof(::CMsgClothEffectAnimEvent)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::_CMsgVDebugGameSessionIDEvent_default_instance_._instance,
   &::_CMsgPlaceDecalEvent_default_instance_._instance,
   &::_CMsgClearWorldDecalsEvent_default_instance_._instance,
+  &::_CMsgMoveWorldDecalsEvent_default_instance_._instance,
   &::_CMsgClearEntityDecalsEvent_default_instance_._instance,
   &::_CMsgClearDecalsForEntityEvent_default_instance_._instance,
   &::_CMsgSource1LegacyGameEventList_key_t_default_instance_._instance,
@@ -624,67 +654,71 @@ const char descriptor_table_protodef_gameevents_2eproto[] PROTOBUF_SECTION_VARIA
   "\014 \001(\r\022)\n\024position_objectspace\030\016 \001(\0132\013.CM"
   "sgVector\022\'\n\022normal_objectspace\030\017 \001(\0132\013.C"
   "MsgVector\"1\n\031CMsgClearWorldDecalsEvent\022\024"
-  "\n\014flagstoclear\030\001 \001(\r\"2\n\032CMsgClearEntityD"
-  "ecalsEvent\022\024\n\014flagstoclear\030\001 \001(\r\"U\n\035CMsg"
-  "ClearDecalsForEntityEvent\022\024\n\014flagstoclea"
-  "r\030\001 \001(\r\022\036\n\014entityhandle\030\002 \001(\r:\01016777215\""
-  "\364\001\n\036CMsgSource1LegacyGameEventList\022A\n\013de"
-  "scriptors\030\001 \003(\0132,.CMsgSource1LegacyGameE"
-  "ventList.descriptor_t\032#\n\005key_t\022\014\n\004type\030\001"
-  " \001(\005\022\014\n\004name\030\002 \001(\t\032b\n\014descriptor_t\022\017\n\007ev"
-  "entid\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\0223\n\004keys\030\003 \003(\0132"
-  "%.CMsgSource1LegacyGameEventList.key_t:\006"
-  "\200\265\030\200\200\002\"K\n\035CMsgSource1LegacyListenEvents\022"
-  "\022\n\nplayerslot\030\001 \001(\005\022\026\n\016eventarraybits\030\002 "
-  "\003(\r\"\270\002\n\032CMsgSource1LegacyGameEvent\022\022\n\nev"
-  "ent_name\030\001 \001(\t\022\017\n\007eventid\030\002 \001(\005\022/\n\004keys\030"
-  "\003 \003(\0132!.CMsgSource1LegacyGameEvent.key_t"
-  "\022\023\n\013server_tick\030\004 \001(\005\022\023\n\013passthrough\030\005 \001"
-  "(\005\032\231\001\n\005key_t\022\014\n\004type\030\001 \001(\005\022\022\n\nval_string"
-  "\030\002 \001(\t\022\021\n\tval_float\030\003 \001(\002\022\020\n\010val_long\030\004 "
-  "\001(\005\022\021\n\tval_short\030\005 \001(\005\022\020\n\010val_byte\030\006 \001(\005"
-  "\022\020\n\010val_bool\030\007 \001(\010\022\022\n\nval_uint64\030\010 \001(\004\"\244"
-  "\001\n\026CMsgSosStartSoundEvent\022\027\n\017soundevent_"
-  "guid\030\001 \001(\005\022\027\n\017soundevent_hash\030\002 \001(\007\022\037\n\023s"
-  "ource_entity_index\030\003 \001(\005:\002-1\022\014\n\004seed\030\004 \001"
-  "(\005\022\025\n\rpacked_params\030\005 \001(\014\022\022\n\nstart_time\030"
-  "\006 \001(\002\"0\n\025CMsgSosStopSoundEvent\022\027\n\017sounde"
-  "vent_guid\030\001 \001(\005\"U\n\031CMsgSosStopSoundEvent"
-  "Hash\022\027\n\017soundevent_hash\030\001 \001(\007\022\037\n\023source_"
-  "entity_index\030\002 \001(\005:\002-1\"L\n\032CMsgSosSetSoun"
-  "dEventParams\022\027\n\017soundevent_guid\030\001 \001(\005\022\025\n"
-  "\rpacked_params\030\005 \001(\014\"I\n\034CMsgSosSetLibrar"
-  "yStackFields\022\022\n\nstack_hash\030\001 \001(\007\022\025\n\rpack"
-  "ed_fields\030\005 \001(\014\"\235\001\n\031CMsgClothStiffenAnim"
-  "Event\022\037\n\023source_entity_index\030\001 \001(\005:\002-1\022\027"
-  "\n\017vertex_set_hash\030\002 \001(\005\022\021\n\tintensity\030\003 \001"
-  "(\002\022\016\n\006length\030\004 \001(\002\022\020\n\010speed_in\030\005 \001(\002\022\021\n\t"
-  "speed_out\030\006 \001(\002\"\237\001\n\030CMsgClothEffectAnimE"
-  "vent\022\037\n\023source_entity_index\030\001 \001(\005:\002-1\022\030\n"
-  "\020effect_name_hash\030\002 \001(\005\022\021\n\toperation\030\003 \001"
-  "(\005\022\r\n\005flags\030\004 \001(\005\022\014\n\004tags\030\005 \001(\t\022\030\n\003pte\030\006"
-  " \001(\0132\013.CMsgVector*\352\003\n\017EBaseGameEvents\022 \n"
-  "\033GE_VDebugGameSessionIDEvent\020\310\001\022\027\n\022GE_Pl"
-  "aceDecalEvent\020\311\001\022\035\n\030GE_ClearWorldDecalsE"
-  "vent\020\312\001\022\036\n\031GE_ClearEntityDecalsEvent\020\313\001\022"
-  "!\n\034GE_ClearDecalsForEntityEvent\020\314\001\022\"\n\035GE"
-  "_Source1LegacyGameEventList\020\315\001\022!\n\034GE_Sou"
-  "rce1LegacyListenEvents\020\316\001\022\036\n\031GE_Source1L"
-  "egacyGameEvent\020\317\001\022\032\n\025GE_SosStartSoundEve"
-  "nt\020\320\001\022\031\n\024GE_SosStopSoundEvent\020\321\001\022\036\n\031GE_S"
-  "osSetSoundEventParams\020\322\001\022 \n\033GE_SosSetLib"
-  "raryStackFields\020\323\001\022\035\n\030GE_SosStopSoundEve"
-  "ntHash\020\324\001\022\035\n\030GE_ClothStiffenAnimEvent\020\325\001"
-  "\022\034\n\027GE_ClothEffectAnimEvent\020\326\001"
+  "\n\014flagstoclear\030\001 \001(\r\"m\n\030CMsgMoveWorldDec"
+  "alsEvent\022\031\n\004mins\030\001 \001(\0132\013.CMsgVector\022\031\n\004m"
+  "axs\030\002 \001(\0132\013.CMsgVector\022\033\n\006offset\030\003 \001(\0132\013"
+  ".CMsgVector\"2\n\032CMsgClearEntityDecalsEven"
+  "t\022\024\n\014flagstoclear\030\001 \001(\r\"U\n\035CMsgClearDeca"
+  "lsForEntityEvent\022\024\n\014flagstoclear\030\001 \001(\r\022\036"
+  "\n\014entityhandle\030\002 \001(\r:\01016777215\"\364\001\n\036CMsgS"
+  "ource1LegacyGameEventList\022A\n\013descriptors"
+  "\030\001 \003(\0132,.CMsgSource1LegacyGameEventList."
+  "descriptor_t\032#\n\005key_t\022\014\n\004type\030\001 \001(\005\022\014\n\004n"
+  "ame\030\002 \001(\t\032b\n\014descriptor_t\022\017\n\007eventid\030\001 \001"
+  "(\005\022\014\n\004name\030\002 \001(\t\0223\n\004keys\030\003 \003(\0132%.CMsgSou"
+  "rce1LegacyGameEventList.key_t:\006\200\265\030\200\200\002\"K\n"
+  "\035CMsgSource1LegacyListenEvents\022\022\n\nplayer"
+  "slot\030\001 \001(\005\022\026\n\016eventarraybits\030\002 \003(\r\"\270\002\n\032C"
+  "MsgSource1LegacyGameEvent\022\022\n\nevent_name\030"
+  "\001 \001(\t\022\017\n\007eventid\030\002 \001(\005\022/\n\004keys\030\003 \003(\0132!.C"
+  "MsgSource1LegacyGameEvent.key_t\022\023\n\013serve"
+  "r_tick\030\004 \001(\005\022\023\n\013passthrough\030\005 \001(\005\032\231\001\n\005ke"
+  "y_t\022\014\n\004type\030\001 \001(\005\022\022\n\nval_string\030\002 \001(\t\022\021\n"
+  "\tval_float\030\003 \001(\002\022\020\n\010val_long\030\004 \001(\005\022\021\n\tva"
+  "l_short\030\005 \001(\005\022\020\n\010val_byte\030\006 \001(\005\022\020\n\010val_b"
+  "ool\030\007 \001(\010\022\022\n\nval_uint64\030\010 \001(\004\"\244\001\n\026CMsgSo"
+  "sStartSoundEvent\022\027\n\017soundevent_guid\030\001 \001("
+  "\005\022\027\n\017soundevent_hash\030\002 \001(\007\022\037\n\023source_ent"
+  "ity_index\030\003 \001(\005:\002-1\022\014\n\004seed\030\004 \001(\005\022\025\n\rpac"
+  "ked_params\030\005 \001(\014\022\022\n\nstart_time\030\006 \001(\002\"0\n\025"
+  "CMsgSosStopSoundEvent\022\027\n\017soundevent_guid"
+  "\030\001 \001(\005\"U\n\031CMsgSosStopSoundEventHash\022\027\n\017s"
+  "oundevent_hash\030\001 \001(\007\022\037\n\023source_entity_in"
+  "dex\030\002 \001(\005:\002-1\"L\n\032CMsgSosSetSoundEventPar"
+  "ams\022\027\n\017soundevent_guid\030\001 \001(\005\022\025\n\rpacked_p"
+  "arams\030\005 \001(\014\"I\n\034CMsgSosSetLibraryStackFie"
+  "lds\022\022\n\nstack_hash\030\001 \001(\007\022\025\n\rpacked_fields"
+  "\030\005 \001(\014\"\235\001\n\031CMsgClothStiffenAnimEvent\022\037\n\023"
+  "source_entity_index\030\001 \001(\005:\002-1\022\027\n\017vertex_"
+  "set_hash\030\002 \001(\005\022\021\n\tintensity\030\003 \001(\002\022\016\n\006len"
+  "gth\030\004 \001(\002\022\020\n\010speed_in\030\005 \001(\002\022\021\n\tspeed_out"
+  "\030\006 \001(\002\"\237\001\n\030CMsgClothEffectAnimEvent\022\037\n\023s"
+  "ource_entity_index\030\001 \001(\005:\002-1\022\030\n\020effect_n"
+  "ame_hash\030\002 \001(\005\022\021\n\toperation\030\003 \001(\005\022\r\n\005fla"
+  "gs\030\004 \001(\005\022\014\n\004tags\030\005 \001(\t\022\030\n\003pte\030\006 \001(\0132\013.CM"
+  "sgVector*\210\004\n\017EBaseGameEvents\022 \n\033GE_VDebu"
+  "gGameSessionIDEvent\020\310\001\022\027\n\022GE_PlaceDecalE"
+  "vent\020\311\001\022\035\n\030GE_ClearWorldDecalsEvent\020\312\001\022\036"
+  "\n\031GE_ClearEntityDecalsEvent\020\313\001\022!\n\034GE_Cle"
+  "arDecalsForEntityEvent\020\314\001\022\"\n\035GE_Source1L"
+  "egacyGameEventList\020\315\001\022!\n\034GE_Source1Legac"
+  "yListenEvents\020\316\001\022\036\n\031GE_Source1LegacyGame"
+  "Event\020\317\001\022\032\n\025GE_SosStartSoundEvent\020\320\001\022\031\n\024"
+  "GE_SosStopSoundEvent\020\321\001\022\036\n\031GE_SosSetSoun"
+  "dEventParams\020\322\001\022 \n\033GE_SosSetLibraryStack"
+  "Fields\020\323\001\022\035\n\030GE_SosStopSoundEventHash\020\324\001"
+  "\022\035\n\030GE_ClothStiffenAnimEvent\020\325\001\022\034\n\027GE_Cl"
+  "othEffectAnimEvent\020\326\001\022\034\n\027GE_MoveWorldDec"
+  "alsEvent\020\327\001"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_gameevents_2eproto_deps[1] = {
   &::descriptor_table_networkbasetypes_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_gameevents_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_gameevents_2eproto = {
-    false, false, 2630, descriptor_table_protodef_gameevents_2eproto,
+    false, false, 2771, descriptor_table_protodef_gameevents_2eproto,
     "gameevents.proto",
-    &descriptor_table_gameevents_2eproto_once, descriptor_table_gameevents_2eproto_deps, 1, 18,
+    &descriptor_table_gameevents_2eproto_once, descriptor_table_gameevents_2eproto_deps, 1, 19,
     schemas, file_default_instances, TableStruct_gameevents_2eproto::offsets,
     file_level_metadata_gameevents_2eproto, file_level_enum_descriptors_gameevents_2eproto,
     file_level_service_descriptors_gameevents_2eproto,
@@ -716,6 +750,7 @@ bool EBaseGameEvents_IsValid(int value) {
     case 212:
     case 213:
     case 214:
+    case 215:
       return true;
     default:
       return false;
@@ -1888,6 +1923,324 @@ void CMsgClearWorldDecalsEvent::InternalSwap(CMsgClearWorldDecalsEvent* other) {
 
 // ===================================================================
 
+class CMsgMoveWorldDecalsEvent::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CMsgMoveWorldDecalsEvent>()._impl_._has_bits_);
+  static const ::CMsgVector& mins(const CMsgMoveWorldDecalsEvent* msg);
+  static void set_has_mins(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static const ::CMsgVector& maxs(const CMsgMoveWorldDecalsEvent* msg);
+  static void set_has_maxs(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+  static const ::CMsgVector& offset(const CMsgMoveWorldDecalsEvent* msg);
+  static void set_has_offset(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
+};
+
+const ::CMsgVector&
+CMsgMoveWorldDecalsEvent::_Internal::mins(const CMsgMoveWorldDecalsEvent* msg) {
+  return *msg->_impl_.mins_;
+}
+const ::CMsgVector&
+CMsgMoveWorldDecalsEvent::_Internal::maxs(const CMsgMoveWorldDecalsEvent* msg) {
+  return *msg->_impl_.maxs_;
+}
+const ::CMsgVector&
+CMsgMoveWorldDecalsEvent::_Internal::offset(const CMsgMoveWorldDecalsEvent* msg) {
+  return *msg->_impl_.offset_;
+}
+void CMsgMoveWorldDecalsEvent::clear_mins() {
+  if (_impl_.mins_ != nullptr) _impl_.mins_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+void CMsgMoveWorldDecalsEvent::clear_maxs() {
+  if (_impl_.maxs_ != nullptr) _impl_.maxs_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+void CMsgMoveWorldDecalsEvent::clear_offset() {
+  if (_impl_.offset_ != nullptr) _impl_.offset_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000004u;
+}
+CMsgMoveWorldDecalsEvent::CMsgMoveWorldDecalsEvent(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CMsgMoveWorldDecalsEvent)
+}
+CMsgMoveWorldDecalsEvent::CMsgMoveWorldDecalsEvent(const CMsgMoveWorldDecalsEvent& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CMsgMoveWorldDecalsEvent* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.mins_){nullptr}
+    , decltype(_impl_.maxs_){nullptr}
+    , decltype(_impl_.offset_){nullptr}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_mins()) {
+    _this->_impl_.mins_ = new ::CMsgVector(*from._impl_.mins_);
+  }
+  if (from._internal_has_maxs()) {
+    _this->_impl_.maxs_ = new ::CMsgVector(*from._impl_.maxs_);
+  }
+  if (from._internal_has_offset()) {
+    _this->_impl_.offset_ = new ::CMsgVector(*from._impl_.offset_);
+  }
+  // @@protoc_insertion_point(copy_constructor:CMsgMoveWorldDecalsEvent)
+}
+
+inline void CMsgMoveWorldDecalsEvent::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.mins_){nullptr}
+    , decltype(_impl_.maxs_){nullptr}
+    , decltype(_impl_.offset_){nullptr}
+  };
+}
+
+CMsgMoveWorldDecalsEvent::~CMsgMoveWorldDecalsEvent() {
+  // @@protoc_insertion_point(destructor:CMsgMoveWorldDecalsEvent)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CMsgMoveWorldDecalsEvent::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete _impl_.mins_;
+  if (this != internal_default_instance()) delete _impl_.maxs_;
+  if (this != internal_default_instance()) delete _impl_.offset_;
+}
+
+void CMsgMoveWorldDecalsEvent::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CMsgMoveWorldDecalsEvent::Clear() {
+// @@protoc_insertion_point(message_clear_start:CMsgMoveWorldDecalsEvent)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000007u) {
+    if (cached_has_bits & 0x00000001u) {
+      GOOGLE_DCHECK(_impl_.mins_ != nullptr);
+      _impl_.mins_->Clear();
+    }
+    if (cached_has_bits & 0x00000002u) {
+      GOOGLE_DCHECK(_impl_.maxs_ != nullptr);
+      _impl_.maxs_->Clear();
+    }
+    if (cached_has_bits & 0x00000004u) {
+      GOOGLE_DCHECK(_impl_.offset_ != nullptr);
+      _impl_.offset_->Clear();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CMsgMoveWorldDecalsEvent::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional .CMsgVector mins = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          ptr = ctx->ParseMessage(_internal_mutable_mins(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional .CMsgVector maxs = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr = ctx->ParseMessage(_internal_mutable_maxs(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional .CMsgVector offset = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_offset(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CMsgMoveWorldDecalsEvent::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CMsgMoveWorldDecalsEvent)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional .CMsgVector mins = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(1, _Internal::mins(this),
+        _Internal::mins(this).GetCachedSize(), target, stream);
+  }
+
+  // optional .CMsgVector maxs = 2;
+  if (cached_has_bits & 0x00000002u) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(2, _Internal::maxs(this),
+        _Internal::maxs(this).GetCachedSize(), target, stream);
+  }
+
+  // optional .CMsgVector offset = 3;
+  if (cached_has_bits & 0x00000004u) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(3, _Internal::offset(this),
+        _Internal::offset(this).GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CMsgMoveWorldDecalsEvent)
+  return target;
+}
+
+size_t CMsgMoveWorldDecalsEvent::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CMsgMoveWorldDecalsEvent)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000007u) {
+    // optional .CMsgVector mins = 1;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.mins_);
+    }
+
+    // optional .CMsgVector maxs = 2;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.maxs_);
+    }
+
+    // optional .CMsgVector offset = 3;
+    if (cached_has_bits & 0x00000004u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.offset_);
+    }
+
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CMsgMoveWorldDecalsEvent::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CMsgMoveWorldDecalsEvent::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgMoveWorldDecalsEvent::GetClassData() const { return &_class_data_; }
+
+
+void CMsgMoveWorldDecalsEvent::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CMsgMoveWorldDecalsEvent*>(&to_msg);
+  auto& from = static_cast<const CMsgMoveWorldDecalsEvent&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CMsgMoveWorldDecalsEvent)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000007u) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_internal_mutable_mins()->::CMsgVector::MergeFrom(
+          from._internal_mins());
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_internal_mutable_maxs()->::CMsgVector::MergeFrom(
+          from._internal_maxs());
+    }
+    if (cached_has_bits & 0x00000004u) {
+      _this->_internal_mutable_offset()->::CMsgVector::MergeFrom(
+          from._internal_offset());
+    }
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CMsgMoveWorldDecalsEvent::CopyFrom(const CMsgMoveWorldDecalsEvent& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CMsgMoveWorldDecalsEvent)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CMsgMoveWorldDecalsEvent::IsInitialized() const {
+  return true;
+}
+
+void CMsgMoveWorldDecalsEvent::InternalSwap(CMsgMoveWorldDecalsEvent* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CMsgMoveWorldDecalsEvent, _impl_.offset_)
+      + sizeof(CMsgMoveWorldDecalsEvent::_impl_.offset_)
+      - PROTOBUF_FIELD_OFFSET(CMsgMoveWorldDecalsEvent, _impl_.mins_)>(
+          reinterpret_cast<char*>(&_impl_.mins_),
+          reinterpret_cast<char*>(&other->_impl_.mins_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CMsgMoveWorldDecalsEvent::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
+      file_level_metadata_gameevents_2eproto[3]);
+}
+
+// ===================================================================
+
 class CMsgClearEntityDecalsEvent::_Internal {
  public:
   using HasBits = decltype(std::declval<CMsgClearEntityDecalsEvent>()._impl_._has_bits_);
@@ -2074,7 +2427,7 @@ void CMsgClearEntityDecalsEvent::InternalSwap(CMsgClearEntityDecalsEvent* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClearEntityDecalsEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[3]);
+      file_level_metadata_gameevents_2eproto[4]);
 }
 
 // ===================================================================
@@ -2306,7 +2659,7 @@ void CMsgClearDecalsForEntityEvent::InternalSwap(CMsgClearDecalsForEntityEvent* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClearDecalsForEntityEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[4]);
+      file_level_metadata_gameevents_2eproto[5]);
 }
 
 // ===================================================================
@@ -2563,7 +2916,7 @@ void CMsgSource1LegacyGameEventList_key_t::InternalSwap(CMsgSource1LegacyGameEve
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSource1LegacyGameEventList_key_t::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[5]);
+      file_level_metadata_gameevents_2eproto[6]);
 }
 
 // ===================================================================
@@ -2854,7 +3207,7 @@ void CMsgSource1LegacyGameEventList_descriptor_t::InternalSwap(CMsgSource1Legacy
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSource1LegacyGameEventList_descriptor_t::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[6]);
+      file_level_metadata_gameevents_2eproto[7]);
 }
 
 // ===================================================================
@@ -3039,7 +3392,7 @@ void CMsgSource1LegacyGameEventList::InternalSwap(CMsgSource1LegacyGameEventList
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSource1LegacyGameEventList::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[7]);
+      file_level_metadata_gameevents_2eproto[8]);
 }
 
 // ===================================================================
@@ -3267,7 +3620,7 @@ void CMsgSource1LegacyListenEvents::InternalSwap(CMsgSource1LegacyListenEvents* 
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSource1LegacyListenEvents::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[8]);
+      file_level_metadata_gameevents_2eproto[9]);
 }
 
 // ===================================================================
@@ -3703,7 +4056,7 @@ void CMsgSource1LegacyGameEvent_key_t::InternalSwap(CMsgSource1LegacyGameEvent_k
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSource1LegacyGameEvent_key_t::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[9]);
+      file_level_metadata_gameevents_2eproto[10]);
 }
 
 // ===================================================================
@@ -4061,7 +4414,7 @@ void CMsgSource1LegacyGameEvent::InternalSwap(CMsgSource1LegacyGameEvent* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSource1LegacyGameEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[10]);
+      file_level_metadata_gameevents_2eproto[11]);
 }
 
 // ===================================================================
@@ -4436,7 +4789,7 @@ void CMsgSosStartSoundEvent::InternalSwap(CMsgSosStartSoundEvent* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSosStartSoundEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[11]);
+      file_level_metadata_gameevents_2eproto[12]);
 }
 
 // ===================================================================
@@ -4627,7 +4980,7 @@ void CMsgSosStopSoundEvent::InternalSwap(CMsgSosStopSoundEvent* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSosStopSoundEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[12]);
+      file_level_metadata_gameevents_2eproto[13]);
 }
 
 // ===================================================================
@@ -4859,7 +5212,7 @@ void CMsgSosStopSoundEventHash::InternalSwap(CMsgSosStopSoundEventHash* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSosStopSoundEventHash::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[13]);
+      file_level_metadata_gameevents_2eproto[14]);
 }
 
 // ===================================================================
@@ -5109,7 +5462,7 @@ void CMsgSosSetSoundEventParams::InternalSwap(CMsgSosSetSoundEventParams* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSosSetSoundEventParams::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[14]);
+      file_level_metadata_gameevents_2eproto[15]);
 }
 
 // ===================================================================
@@ -5359,7 +5712,7 @@ void CMsgSosSetLibraryStackFields::InternalSwap(CMsgSosSetLibraryStackFields* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSosSetLibraryStackFields::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[15]);
+      file_level_metadata_gameevents_2eproto[16]);
 }
 
 // ===================================================================
@@ -5710,7 +6063,7 @@ void CMsgClothStiffenAnimEvent::InternalSwap(CMsgClothStiffenAnimEvent* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClothStiffenAnimEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[16]);
+      file_level_metadata_gameevents_2eproto[17]);
 }
 
 // ===================================================================
@@ -6114,7 +6467,7 @@ void CMsgClothEffectAnimEvent::InternalSwap(CMsgClothEffectAnimEvent* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgClothEffectAnimEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_gameevents_2eproto_getter, &descriptor_table_gameevents_2eproto_once,
-      file_level_metadata_gameevents_2eproto[17]);
+      file_level_metadata_gameevents_2eproto[18]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -6130,6 +6483,10 @@ Arena::CreateMaybeMessage< ::CMsgPlaceDecalEvent >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::CMsgClearWorldDecalsEvent*
 Arena::CreateMaybeMessage< ::CMsgClearWorldDecalsEvent >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CMsgClearWorldDecalsEvent >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CMsgMoveWorldDecalsEvent*
+Arena::CreateMaybeMessage< ::CMsgMoveWorldDecalsEvent >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CMsgMoveWorldDecalsEvent >(arena);
 }
 template<> PROTOBUF_NOINLINE ::CMsgClearEntityDecalsEvent*
 Arena::CreateMaybeMessage< ::CMsgClearEntityDecalsEvent >(Arena* arena) {
